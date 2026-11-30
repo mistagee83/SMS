@@ -14,47 +14,42 @@
   <link rel="stylesheet" href="/css/login.css">
 </head>
 <body>
-  <div class="login">
-    <section class="login-brand">
-      <a class="logo" href="/"><img src="/img/logo.svg" alt=""><span><b>SMS</b><small>Social Marketing Simulator</small></span></a>
-      <div class="brand-copy">
-        <h1>Kampányt építesz. A pénz kitalált, a döntések valódiak.</h1>
-        <p>Célt választasz, közönséget szabsz, hirdetést írsz, és napról napra figyeled, mire megy a keret. A végén megtudod, mi működött és miért.</p>
-      </div>
-      <dl class="brand-stats" aria-label="Példa egy szimulált kampány számaiból">
-        <div><dt>Elköltött összeg</dt><dd class="num">38 520 Ft</dd></div>
-        <div><dt>Linkkattintás</dt><dd class="num">612</dd></div>
-        <div><dt>Eredményenkénti költség</dt><dd class="num">63 Ft</dd></div>
-      </dl>
-      <p class="brand-foot">Oktatási szimulátor. Nem kapcsolódik a Metához, a Facebookhoz vagy az Instagramhoz.</p>
-    </section>
+  <!-- The ads manager itself, locked: a static, non-interactive picture of a running campaign behind the sign-in. -->
+  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
 
-    <section class="login-panel">
-      <div class="login-card card">
-        <h2>Belépés</h2>
-        <div class="tabs" role="tablist" aria-label="Ki lép be?">
-          <button class="tab" role="tab" id="tab-student" aria-controls="pane-student" aria-selected="true" type="button">Diák</button>
-          <button class="tab" role="tab" id="tab-teacher" aria-controls="pane-teacher" aria-selected="false" type="button" tabindex="-1">Tanár</button>
-        </div>
-
-        <form id="pane-student" role="tabpanel" aria-labelledby="tab-student" class="pane" novalidate>
-          <label class="field"><span>Felhasználónév</span>
-            <input class="input" id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="pl. 11b-kata" required></label>
-          <label class="field"><span>Jelszó</span>
-            <input class="input" id="password" name="password" type="password" autocomplete="current-password" required></label>
-          <p class="alert alert-bad" id="student-error" role="alert" hidden></p>
-          <button class="btn btn-primary btn-block" type="submit" id="student-submit">Belépés</button>
-          <p class="hint muted">A felhasználónevet és a jelszót a tanárodtól kapod. Elfelejtetted? Kérj tőle újat.</p>
-        </form>
-
-        <div id="pane-teacher" role="tabpanel" aria-labelledby="tab-teacher" class="pane" hidden>
-          <p class="muted">A tanári felületre a tanári Google-fiókkal lehet belépni.</p>
-          <p class="alert alert-bad" id="teacher-error" role="alert" hidden></p>
-          <button class="btn btn-secondary btn-block" type="button" id="teacher-submit">Belépés Google-fiókkal</button>
+  <main class="gate">
+    <div class="login-card card">
+      <div class="card-head">
+        <img src="/img/logo.svg" alt="" width="40" height="40">
+        <div>
+          <h1>Belépés az SMS-be</h1>
+          <p class="muted">Social Marketing Simulator</p>
         </div>
       </div>
-    </section>
-  </div>
+
+      <div class="tabs" role="tablist" aria-label="Ki lép be?">
+        <button class="tab" role="tab" id="tab-student" aria-controls="pane-student" aria-selected="true" type="button">Diák</button>
+        <button class="tab" role="tab" id="tab-teacher" aria-controls="pane-teacher" aria-selected="false" type="button" tabindex="-1">Tanár</button>
+      </div>
+
+      <form id="pane-student" role="tabpanel" aria-labelledby="tab-student" class="pane" novalidate>
+        <label class="field"><span>Felhasználónév</span>
+          <input class="input" id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="pl. 11b-kata" required></label>
+        <label class="field"><span>Jelszó</span>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" required></label>
+        <p class="alert alert-bad" id="student-error" role="alert" hidden></p>
+        <button class="btn btn-primary btn-block" type="submit" id="student-submit">Belépés</button>
+        <p class="hint muted">A felhasználónevet és a jelszót a tanárodtól kapod. Elfelejtetted? Kérj tőle újat.</p>
+      </form>
+
+      <div id="pane-teacher" role="tabpanel" aria-labelledby="tab-teacher" class="pane" hidden>
+        <p class="muted">A tanári felületre a tanári Google-fiókkal lehet belépni.</p>
+        <p class="alert alert-bad" id="teacher-error" role="alert" hidden></p>
+        <button class="btn btn-secondary btn-block" type="button" id="teacher-submit">Belépés Google-fiókkal</button>
+      </div>
+    </div>
+    <p class="gate-foot">Oktatási szimulátor. Nem kapcsolódik a Metához, a Facebookhoz vagy az Instagramhoz.</p>
+  </main>
   <script type="module" src="/js/login.js"></script>
 </body>
 </html>

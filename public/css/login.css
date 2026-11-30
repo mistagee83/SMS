@@ -1,33 +1,56 @@
-/* Sign-in page: petrol brand panel on the left, the form on the right; stacked on narrow screens. */
-.login { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); min-height: 100%; }
-.login-brand {
-  background: var(--sms-side); color: var(--sms-side-fg);
-  padding: 32px 48px; display: flex; flex-direction: column; gap: 40px;
-}
-.brand-copy { margin-top: auto; display: flex; flex-direction: column; gap: 14px; max-width: 34rem; }
-.brand-copy h1 { color: var(--sms-side-active-fg); font-size: clamp(26px, 3vw, 36px); line-height: 1.15; letter-spacing: -0.02em; }
-.brand-copy p { font-size: 16px; line-height: 1.55; }
-.brand-stats { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--sms-side-active); border: 1px solid var(--sms-side-active); border-radius: var(--sms-r-card); overflow: hidden; max-width: 34rem; }
-.brand-stats div { background: var(--sms-side); padding: 12px 14px; }
-.brand-stats dt { font-size: 12px; }
-.brand-stats dd { margin: 2px 0 0; font-size: 18px; color: var(--sms-side-active-fg); }
-.brand-stats div:last-child dd { color: var(--sms-accent); }
-.brand-foot { margin-top: auto; font-size: 12px; opacity: 0.8; }
+/* Sign-in: the ads manager fills the screen, dimmed and locked; the sign-in card sits on top of it. */
+body { min-height: 100%; background: var(--sms-side); overflow-x: hidden; }
 
-.login-panel { display: grid; place-items: center; padding: 32px 24px; }
-.login-card { width: 100%; max-width: 400px; padding: 28px; display: flex; flex-direction: column; gap: 18px; }
-.login-card h2 { font-size: 22px; }
+/* ---------- locked backdrop ---------- */
+.backdrop { position: fixed; inset: 0; overflow: hidden; pointer-events: none; user-select: none; }
+.backdrop::after { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--sms-side) 74%, transparent); }
+.bd-app { display: grid; grid-template-columns: 232px minmax(0, 1fr); width: max(100%, 1280px); height: 100%; background: var(--sms-app-bg); }
+.bd-side { background: var(--sms-side); padding: 18px 12px; display: flex; flex-direction: column; gap: 2px; }
+.bd-side .logo { padding: 2px 8px 20px; }
+.bd-main { display: flex; flex-direction: column; min-width: 0; }
+.bd-top { display: flex; align-items: center; gap: 14px; padding: 12px 24px; background: var(--sms-surface); border-bottom: 1px solid var(--sms-line); }
+.bd-top .simday { margin-left: auto; }
+.bd-content { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.bd-head { display: flex; align-items: center; gap: 12px; }
+.bd-head h2 { font-size: 24px; margin-right: auto; }
+.bd-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.bd-kpi { padding: 14px 16px; }
+.bd-kpi span { display: block; font-size: 12px; font-weight: 600; color: var(--sms-muted); }
+.bd-kpi b { display: block; font-size: 22px; font-weight: 500; margin-top: 2px; }
+.bd-table { overflow: hidden; }
+.bd-table table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.bd-table th { text-align: left; font-size: 12px; font-weight: 600; color: var(--sms-muted); padding: 10px 14px; border-bottom: 1px solid var(--sms-line); }
+.bd-table td { padding: 12px 14px; border-bottom: 1px solid var(--sms-line); white-space: nowrap; }
+.bd-table td.r, .bd-table th.r { text-align: right; }
+.bd-table .nm { color: var(--sms-primary); font-weight: 600; }
+.bd-chart { padding: 14px 16px; }
+.bd-chart svg { display: block; width: 100%; height: 150px; }
+.tg { display: inline-block; width: 34px; height: 20px; border-radius: 999px; background: var(--sms-line); position: relative; vertical-align: middle; }
+.tg::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--sms-surface); }
+.tg.on { background: var(--sms-primary); }
+.tg.on::after { left: 17px; }
+
+/* ---------- the gate ---------- */
+.gate {
+  position: relative; z-index: 1; min-height: 100vh; min-height: 100dvh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  padding-block: 32px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.login-card { width: 100%; max-width: 420px; padding: 28px; display: flex; flex-direction: column; gap: 18px; border-color: transparent; }
+.card-head { display: flex; align-items: center; gap: 14px; }
+.card-head img { flex: none; }
+.card-head h1 { font-size: 22px; line-height: 1.2; }
+.card-head p { font-size: 13px; }
 .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: var(--sms-app-bg); border-radius: var(--sms-r-btn); }
 .tab { font: inherit; font-weight: 600; border: 0; background: transparent; padding: 8px; border-radius: 6px; cursor: pointer; color: var(--sms-muted); }
 .tab[aria-selected="true"] { background: var(--sms-surface); color: var(--sms-ink); box-shadow: inset 0 0 0 1px var(--sms-line); }
 .pane { display: flex; flex-direction: column; gap: 14px; }
 .hint { font-size: 12.5px; }
+.gate-foot { font-size: 12px; color: var(--sms-side-fg); text-align: center; max-width: 420px; }
 
-@media (max-width: 860px) {
-  .login { grid-template-columns: 1fr; }
-  .login-brand { padding: 20px 16px 24px; gap: 20px; }
-  .brand-copy { margin-top: 0; }
-  .brand-copy h1 { font-size: 24px; }
-  .brand-stats, .brand-foot { display: none; }
-  .login-panel { place-items: start center; padding: 20px 16px 32px; }
+@media (max-width: 560px) {
+  .bd-app { grid-template-columns: minmax(0, 1fr); width: 980px; }
+  .bd-side { display: none; }
+  .gate { justify-content: flex-start; padding-block: 24px; }
+  .login-card { padding: 22px; }
 }

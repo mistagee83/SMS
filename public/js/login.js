@@ -6,6 +6,9 @@ import {
 } from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js';
 import { auth, call } from './firebase.js';
 import { currentUser, roleOf } from './session.js';
+import { renderBackdrop } from './login-backdrop.js';
+
+renderBackdrop(document.getElementById('backdrop'));
 
 const HOME = { student: '/app', teacher: '/tanar' };
 
