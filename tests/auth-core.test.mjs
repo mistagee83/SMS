@@ -40,3 +40,24 @@ test('five failures inside ten minutes lock the username; old failures expire', 
   assert.equal(isLocked(old, now), false);
   assert.deepEqual(recentFailures([now - WINDOW_MS - 1, now - 5, 'x'], now), [now - 5]);
 });
+
+import { buildTree, stepsToRun } from '../functions/lib/tree.js';
+
+test('buildTree keeps only published items and nests them', () => {
+  const tree = buildTree(
+    [{ id: 'c1', name: 'K', objective: 'sales', status: 'published' }, { id: 'c2', status: 'draft' }],
+    [{ id: 's1', campaignId: 'c1', status: 'published', targeting: {} }, { id: 's2', campaignId: 'c1', status: 'draft' }],
+    [{ id: 'a1', adsetId: 's1', status: 'published', format: 'image_square' }, { id: 'a2', adsetId: 's1', status: 'draft' }],
+  );
+  assert.equal(tree.length, 1);
+  assert.deepEqual(tree[0].adsets.map((s) => s.id), ['s1']);
+  assert.deepEqual(tree[0].adsets[0].ads.map((a) => a.id), ['a1']);
+  assert.equal(tree[0].adsets[0].ads[0].q, 0.5);
+});
+
+test('stepsToRun never runs past the last day', () => {
+  assert.equal(stepsToRun(1, 0, 14), 1);
+  assert.equal(stepsToRun(7, 10, 14), 4);
+  assert.equal(stepsToRun('end', 3, 14), 11);
+  assert.equal(stepsToRun(1, 14, 14), 0);
+});

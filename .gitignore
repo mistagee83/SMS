@@ -34,3 +34,6 @@ desktop.ini
 # Generated copies (from F2: scripts/sync-engines.mjs)
 functions/engines/
 public/engines/
+
+# Local credentials written by scripts
+*.local.txt

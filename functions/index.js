@@ -1,12 +1,15 @@
 // SMS Cloud Functions (codebase `sms`, europe-west1).
 // F1: studentSignIn – username + password -> custom token (SPEC 11.). Student accounts are created by the
 // teacher's functions in F6; until then scripts/dev-seed.mjs makes a test student in the emulator.
+// F3: advanceDay – runs the simulation for the workspace's next day(s) and stores the results (SPEC 6.1, 10.).
 import { initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { getFirestore, FieldValue } from 'firebase-admin/firestore';
 import { onCall, HttpsError } from 'firebase-functions/v2/https';
 import { setGlobalOptions } from 'firebase-functions/v2';
 import { normalizeUsername, verifyPassword, recentFailures, isLocked } from './lib/auth-core.js';
+import { buildTree, stepsToRun } from './lib/tree.js';
+import { simulateDay, dateOf } from './engines/sim/index.js';
 
 initializeApp();
 setGlobalOptions({ region: 'europe-west1', maxInstances: 10 });
@@ -43,4 +46,60 @@ export const studentSignIn = onCall(async (req) => {
   await student.ref.update({ lastLoginAt: FieldValue.serverTimestamp() });
   const token = await getAuth().createCustomToken(student.id, { role: 'student', classId: classId ?? null });
   return { token };
+});
+
+/**
+ * advanceDay({ workspaceId, steps: 1 | 7 | 'end' }) – SPEC 6.1. Only a member of the workspace may step it.
+ * Settings are read once; every day writes workspaces/{id}/days/{date}; state, budget and the simulated date
+ * are updated in one transaction, so two members clicking at once cannot run the same day twice.
+ */
+export const advanceDay = onCall({ memory: '512MiB', timeoutSeconds: 120 }, async (req) => {
+  const uid = req.auth?.uid;
+  if (!uid || req.auth.token.role !== 'student') refuse('not-allowed');
+  const wsId = String(req.data?.workspaceId ?? '');
+  if (!wsId) refuse('not-found');
+  const wsRef = db.doc(`workspaces/${wsId}`);
+
+  const [campaigns, adsets, ads] = await Promise.all(['campaigns', 'adsets', 'ads'].map(async (c) =>
+    (await wsRef.collection(c).get()).docs.map((d) => ({ id: d.id, ...d.data() }))));
+  const tree = buildTree(campaigns, adsets, ads);
+
+  return db.runTransaction(async (tx) => {
+    const wsSnap = await tx.get(wsRef);
+    if (!wsSnap.exists) refuse('not-found');
+    const ws = wsSnap.data();
+    if (!(ws.memberUids ?? []).includes(uid)) refuse('not-allowed');
+    if (ws.status !== 'active' && ws.status !== 'reopened') refuse('not-active');
+    const assignment = (await tx.get(db.doc(`assignments/${ws.assignmentId}`))).data();
+    if (!assignment) refuse('not-found');
+    const market = assignment.market;
+    const days = assignment.days ?? 14;
+    if (req.data?.steps === 'end' && assignment.options?.allowRunToEnd === false) refuse('run-to-end-off');
+    const stateRef = wsRef.collection('sim').doc('state');
+    let state = (await tx.get(stateRef)).data()?.state ?? {};
+
+    let simDay = ws.simDay ?? 0;
+    let budgetLeft = ws.budgetLeft ?? assignment.budget ?? null;
+    const n = stepsToRun(req.data?.steps ?? 1, simDay, days);
+    if (!n) refuse('finished');
+
+    let spent = 0;
+    for (let i = 0; i < n; i++) {
+      const r = simulateDay({ market, workspaceId: wsId, day: simDay, campaigns: tree, state, budgetLeft });
+      tx.set(wsRef.collection('days').doc(r.date), {
+        day: r.day, date: r.date, rows: r.rows, totals: r.totals, createdAt: FieldValue.serverTimestamp(),
+      });
+      state = r.state;
+      spent += r.totals.spend;
+      if (budgetLeft != null) budgetLeft = Math.max(0, budgetLeft - r.totals.spend);
+      simDay += 1;
+    }
+    tx.set(stateRef, { state, updatedAt: FieldValue.serverTimestamp() });
+    tx.update(wsRef, {
+      simDay, simDate: dateOf(market, simDay), budgetLeft,
+      log: FieldValue.arrayUnion({ uid, action: 'advance', days: n, toDay: simDay, at: Date.now() }),
+      updatedAt: FieldValue.serverTimestamp(),
+    });
+    return { simDay, simDate: dateOf(market, simDay), spent, budgetLeft, ran: n };
+  });
 });

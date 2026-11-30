@@ -1,6 +1,6 @@
 # SMS – Social Marketing Simulator · Specifikáció
 
-Állapot: **F2 kész (2026-11-30)** – élesben: https://smsimulator.web.app; következik az F3. Minden döntés itt van; a `CLAUDE.md` csak a munkaszabályokat rögzíti.
+Állapot: **F3 kész (2026-11-30)** – élesben: https://smsimulator.web.app; következik az F4. Minden döntés itt van; a `CLAUDE.md` csak a munkaszabályokat rögzíti.
 A még *(javaslat)* jelölésű két apró pont (4.3 hasonmás közönség, 11. adatmegőrzés) a saját fázisában dől el.
 
 ---
@@ -48,6 +48,7 @@ A bal oldali sáv menüpontjai. A zárójeles kifejezés a Meta magyar felület�
 | **Statisztikák** | Az oldal organikus eredményei: elérés, interakció, követők alakulása; posztonkénti bontás. | 5.3 |
 | **Hirdetéskezelő** | Kampányok / Hirdetéssorozatok / Hirdetések, létrehozó varázsló, futtatás, jelentések. | 4. |
 | **Közönségek** | Mentett közönségek (hely, kor, nem, részletes célzás), becsült méret. | 4.3 |
+| **Fogalomtár** *(SMS-saját)* | Kereshető lista minden szakkifejezéssel, csoportosítva, példával. | 4.6 |
 | **Beállítások** | Az oldal adatai (név, kategória, profilkép, borítókép, bemutatkozás), a hirdetési fiók adatai (pénznem: Ft). | 8.3 |
 
 A felső sávban: a munkaterület neve és a feladat váltója, a szimulált dátum (6.1), az értesítések, a fiók menü.
@@ -101,6 +102,16 @@ Közzétételkor az MI a hirdetés szövegét és a beállításokat a szimulát
 Napi grafikon (költés, eredmény, eredményenkénti költség, gyakoriság), lebontás táblázat, CSV-letöltés. Minden számhoz „Miért?” gomb: a modell aznapi tényezői (6.7).
 
 ---
+
+### 4.6 Fogalmak magyarázata (András döntése, 2026-11-30)
+
+A diákok többsége először lát CPC-t vagy ROAS-t, ezért minden szakkifejezés magyarázható, három helyen, **egyetlen közös forrásból** (`public/js/glossary.js`), hogy mindenhol ugyanaz a szöveg álljon:
+
+1. **ⓘ ikon** minden mutató-oszlopfejléc és varázsló-fogalom mellett (egér fölé vitele vagy koppintás): a fogalom neve és rövid neve, egy-két mondatos magyarázat, a képlet, és ha van adat, **„Nálad:”** sor a diák saját számaival (pl. „22 260 Ft ÷ 412 = 54 Ft”), végül hogy kisebb vagy nagyobb érték a jobb, és a szokásos tartomány.
+2. **Fogalomtár menüpont:** kereshető lista csoportokban (Mutatók, Célzás, Kampány-beállítások, Organikus), minden fogalomhoz példa a mintafeladatból.
+3. **A „Miért?” mondatokban** a fogalmak linkek, amelyek a magyarázatot nyitják.
+
+Kb. 40 fogalom; az F3-mal készül.
 
 ## 5. Tervező, Tartalom, Statisztikák (organikus rész)
 
@@ -276,11 +287,12 @@ Saját, új Firebase-projekt (András döntése, 2026-11-30): elkülönül a ker
 - `classes/{classId}`: teacherUid, name, year, code, archived, createdAt
 - `students/{uid}`: classId, username, displayName, createdAt – csak function írja (fiók-létrehozás custom tokennel, jelszó hash a function oldalán: `studentSecrets/{uid}`, kliensről tiltva)
 - `assignments/{id}`: teacherUid, classId, targets[], title, company{}, brief (md), market{} (6.2), goals{}, requirements[], budget, days, deadline, options{}, status (draft|published|closed), createdAt
-- `workspaces/{id}`: assignmentId, memberUids[] (1–3), log[] (ki mit léptetett/módosított), simDate, page{}, budgetLeft, status (active|submitted|reopened), submission{text, at}, grade{score, comment, rubric{}}
+- `workspaces/{id}`: assignmentId, memberUids[] (1–3), log[] (ki mit léptetett/módosított), simDay (a következő lefuttatandó nap indexe), simDate, page{name, category, bio, profile{path,url}, cover{path,url}}, budgetLeft, status (active|submitted|reopened), submission{text, at}, grade{score, comment, rubric{}}
+- `workspaces/{id}/sim/state`: a motor állapota (tanulás, kumulált megjelenítések, előző napi eredmények) – csak function írja
 - `workspaces/{id}/posts/{postId}`: surface, text, media[], scheduledAt, publishedAt, status, q, qDetail{}, organic{}
 - `workspaces/{id}/audiences/{id}`: name, targeting{}
-- `workspaces/{id}/campaigns/{id}`, `…/adsets/{id}`, `…/ads/{id}`: a 4.2 mezői, status, review{}
-- `workspaces/{id}/days/{yyyy-mm-dd}`: soronként (hirdetéssorozat/hirdetés) a napi számok és a 6.7 tényezők – **csak function írja** (a léptetés functionben fut, hogy a diák ne írhassa át az eredményt)
+- `workspaces/{id}/campaigns/{id}`, `…/adsets/{id}`, `…/ads/{id}`: a 4.2 mezői, on, status (draft|published), review{} és q (csak function); az adsets campaignId-t, az ads campaignId-t és adsetId-t tárol, a start/end a feladat napindexe. Csak a közzétett elem fut a szimulációban.
+- `workspaces/{id}/days/{yyyy-mm-dd}`: day, date, rows{campaigns, adsets, ads} (napi számok, a 6.7 tényezők és hirdetéssorozatonként a lebontás kor, nem, elhelyezés szerint), totals – **csak function írja** (`advanceDay`)
 - `workspaces/{id}/inbox/{id}`: kind (comment|message), refId, author, text, simDay, reply{text, simDay, score}
 - `creativeScores/{hash}`: q, detail{}, promptVersion, createdAt – csak function
 - `aiUsage/{uid_yyyymmdd}`: count – csak function

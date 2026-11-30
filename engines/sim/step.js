@@ -12,8 +12,9 @@ import { audience } from './audience.js';
 import { placementMix, cpm, reachAfter, frequency, fatigue, impressionCap, afterDelivery } from './delivery.js';
 import { expectedResults, optimizedEvent, TASK_METRIC } from './results.js';
 import { adsetDailyBudget, splitCampaignBudget, splitAbBudget, fitToAccount } from './budget.js';
-import { lognormal } from './rng.js';
+import { lognormal, roundStochastic } from './rng.js';
 import { followersFromAds } from './organic.js';
+import { breakdown } from './breakdown.js';
 
 const METRICS = ['clicks', 'engagements', 'leads', 'purchases', 'installs'];
 const stable = (x) => JSON.stringify(x, Object.keys(flatKeys(x)).sort());
@@ -123,6 +124,7 @@ export function simulateDay({ market, workspaceId, day, campaigns, state = {}, b
     const capK = planned_imps > cap ? cap / planned_imps : 1;
 
     let setImps = 0;
+    const byPlacement = {}; // expected values per placement, the weights of the placement breakdown
     for (const p of plans) {
       const impressions = p.impressions * capK;
       const ad = p.ad;
@@ -140,8 +142,13 @@ export function simulateDay({ market, workspaceId, day, campaigns, state = {}, b
         const imps = impressions * pl.share;
         const r = expectedResults({ placement: pl.placement, impressions: imps, Q: pl.Q, F: aud.F, fatigue: fat, optimized, location: adset.location, product: market.product, weekday, tracked }, market);
         for (const m of METRICS) exp[m] += r[m];
+        const bp = (byPlacement[pl.placement] ??= { impressions: 0, spend: 0, clicks: 0, result: 0 });
+        bp.impressions += imps;
+        bp.spend += spend * pl.share * (pl.cpm / p.blended);
+        bp.clicks += r.clicks;
+        bp.result += optimized === 'reach' ? imps : (r[optimized] ?? 0);
       }
-      const noisy = Object.fromEntries(METRICS.map((m) => [m, Math.round(exp[m] * lognormal(`${workspaceId}|${ad.id}|${day}|${m}`, MODEL.noiseSigma))]));
+      const noisy = Object.fromEntries(METRICS.map((m) => [m, roundStochastic(exp[m] * lognormal(`${workspaceId}|${ad.id}|${day}|${m}`, MODEL.noiseSigma), `${workspaceId}|${ad.id}|${day}|${m}|round`)]));
       const imps = Math.round(impressions);
       setImps += imps;
       next.ads[ad.id] = { creativeKey, audienceKey, I_cre: I_cre0 + imps };
@@ -166,7 +173,6 @@ export function simulateDay({ market, workspaceId, day, campaigns, state = {}, b
     const learningAfter = setImps > 0 ? afterDelivery(learning, day, events, { awareness }) : learning;
     const spentBefore = prev?.spent ?? 0;
 
-    // Impression-weighted averages for the explanation.
     // Impression-weighted; a plain average when nothing was shown today.
     const w = (f) => (setImps ? myAds.reduce((s, r) => s + r.impressions * f(r), 0) / setImps : (myAds.length ? myAds.reduce((s, r) => s + f(r), 0) / myAds.length : 0));
     const misfitShare = w((r) => r.factors.placements.reduce((s, x) => s + (x.qPenalty ? x.share : 0), 0));
@@ -182,6 +188,7 @@ export function simulateDay({ market, workspaceId, day, campaigns, state = {}, b
       status: learningAfter.status, ...totals, reach: reachToday,
       cumReach: Math.round(reachAfter(I_aud, N)), frequency: frequency(I_aud, N),
       result: optimized === 'reach' ? reachToday : totals[optimized],
+      breakdown: breakdown({ ...totals, result: optimized === 'reach' ? reachToday : totals[optimized] }, byPlacement, market, adset.targeting ?? {}, `${workspaceId}|${adset.id}|${day}`),
       factors: {
         N, F: aud.F, audience: aud.parts, Qavg: w((r) => r.factors.Q), fatigue: w((r) => r.factors.fatigue),
         frequency: frequency(I_aud, N), learning: learning.status, learningAfter: learningAfter.status, restarted: restart && Boolean(prev),

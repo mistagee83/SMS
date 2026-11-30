@@ -37,6 +37,39 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // Tasks (SPEC 8.2): the teacher writes; a student reads the ones given to their class.
+    match /assignments/{id} {
+      allow read: if isTeacher() || (isStudent() && request.auth.token.classId == resource.data.classId);
+      allow write: if isTeacher();
+    }
+
+    // Workspaces (SPEC 2., 10.). Created by functions (F6) or the seed. Members edit their settings;
+    // the numbers (days, sim state, budget, simulated date) are written only by advanceDay.
+    function ws(wsId) { return get(/databases/$(database)/documents/workspaces/$(wsId)).data; }
+    function isMember(wsId) { return isStudent() && request.auth.uid in ws(wsId).memberUids; }
+    function canEdit(wsId) { return isMember(wsId) && ws(wsId).status in ['active', 'reopened']; }
+    // Fields only the server may set on a student's document (the AI review and score, SPEC 7.).
+    function noServerFields() {
+      return !request.resource.data.keys().hasAny(['q', 'qDetail', 'review']);
+    }
+    function serverFieldsUnchanged() {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(['q', 'qDetail', 'review']);
+    }
+
+    match /workspaces/{wsId} {
+      allow read: if isTeacher() || (isStudent() && request.auth.uid in resource.data.memberUids);
+      allow update: if canEdit(wsId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['page', 'updatedAt']);
+      allow create, delete: if false;
+
+      match /{coll}/{docId} {
+        allow read: if isTeacher() || isMember(wsId);
+        allow create: if coll in ['campaigns', 'adsets', 'ads', 'audiences'] && canEdit(wsId) && noServerFields();
+        allow update: if coll in ['campaigns', 'adsets', 'ads', 'audiences'] && canEdit(wsId) && serverFieldsUnchanged();
+        allow delete: if coll in ['campaigns', 'adsets', 'ads', 'audiences'] && canEdit(wsId);
+      }
+    }
+
     // Server-only collections.
     match /studentSecrets/{uid} { allow read, write: if false; }
     match /loginAttempts/{username} { allow read, write: if false; }

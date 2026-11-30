@@ -5,7 +5,7 @@ import { STUDENT_NAV, TEACHER_NAV, routeFor } from '../public/js/nav.js';
 test('the student menu follows SPEC 3. in order', () => {
   assert.deepEqual(STUDENT_NAV.map((n) => n.label), [
     'Kezdőlap', 'Feladatok', 'Tervező', 'Tartalom', 'Beérkezett üzenetek',
-    'Statisztikák', 'Hirdetéskezelő', 'Közönségek', 'Beállítások',
+    'Statisztikák', 'Hirdetéskezelő', 'Közönségek', 'Fogalomtár', 'Beállítások',
   ]);
 });
 

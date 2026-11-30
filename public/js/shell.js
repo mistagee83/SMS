@@ -30,7 +30,7 @@ export function mountShell(root, opts) {
           ? `<b>${esc(workspace.title)}</b><small>${esc(workspace.sub)}</small>`
           : `<b>${esc(opts.roleLabel)}</b><small>${esc(opts.noWorkspace ?? '')}</small>`}</div>
         <div class="top-right">
-          ${opts.simDay ? `<span class="simday">Szimulált nap: <strong class="num">${esc(opts.simDay)}</strong></span>` : ''}
+          <div class="top-extra" id="top-extra"></div>
           <div class="user">
             <button class="user-btn" type="button" id="user-btn" aria-haspopup="menu" aria-expanded="false">
               <span class="avatar">${esc(initials(user.name))}</span><span>${esc(user.name)}</span>
@@ -74,6 +74,17 @@ export function mountShell(root, opts) {
   };
   window.addEventListener('hashchange', show);
   show();
+
+  return {
+    /** Re-renders the current view (after data changes). */
+    refresh: show,
+    /** Updates the workspace line of the top bar. */
+    setWorkspace(title, sub) {
+      root.querySelector('.ws').innerHTML = `<b>${esc(title)}</b><small>${esc(sub)}</small>`;
+    },
+    topExtra: root.querySelector('#top-extra'),
+    page,
+  };
 }
 
 /** A designed empty state for a view whose content arrives in a later phase. */

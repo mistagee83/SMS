@@ -4,6 +4,7 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.6.0/firebas
 import { getAuth, connectAuthEmulator } from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js';
 import { getFirestore, connectFirestoreEmulator } from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js';
 import { getFunctions, connectFunctionsEmulator, httpsCallable } from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-functions.js';
+import { getStorage, connectStorageEmulator } from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-storage.js';
 import { firebaseConfig, FUNCTIONS_REGION } from './config.js';
 
 const host = location.hostname;
@@ -14,12 +15,14 @@ export const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 const fns = getFunctions(app, FUNCTIONS_REGION);
+export const storage = getStorage(app);
 
 if (USE_EMULATORS) {
   connectAuthEmulator(auth, `http://${host}:9109`, { disableWarnings: true });
   const emu = host === 'localhost' ? '127.0.0.1' : host;
   connectFirestoreEmulator(db, emu, 8090);
   connectFunctionsEmulator(fns, emu, 5011);
+  connectStorageEmulator(storage, emu, 9209);
 }
 
 /** Calls a Cloud Function. A refusal throws an Error with `reason` (from details) and a short `code`. */

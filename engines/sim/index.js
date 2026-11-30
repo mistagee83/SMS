@@ -9,4 +9,5 @@ export * from './abtest.js';
 export * from './organic.js';
 export * from './explain.js';
 export * from './step.js';
+export * from './breakdown.js';
 export * as fmt from './format.js';

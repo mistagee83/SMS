@@ -13,6 +13,7 @@
     "dev:seed": "node scripts/dev-seed.mjs",
     "seed:teacher": "node scripts/seed-teacher.mjs",
     "sync:engines": "node scripts/sync-engines.mjs",
-    "sim": "node scripts/sim-run.mjs"
+    "sim": "node scripts/sim-run.mjs",
+    "seed:demo": "node scripts/seed-demo.mjs"
   }
 }

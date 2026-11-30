@@ -35,3 +35,9 @@ export function normal(seed) {
 export function lognormal(seed, sigma) {
   return Math.exp(sigma * normal(seed) - (sigma * sigma) / 2);
 }
+
+/** Rounds x to an integer at random in proportion to its fraction (1.3 -> 1 seven times out of ten, else 2). */
+export function roundStochastic(x, seed) {
+  const f = Math.floor(x);
+  return f + (generator(seed)() < x - f ? 1 : 0);
+}

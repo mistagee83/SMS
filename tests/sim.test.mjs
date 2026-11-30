@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import {
   audience, scarcity, relevance, reachAfter, frequency, fatigue, placementMix, cpm,
   splitCampaignBudget, fitToAccount, adsetDailyBudget, compare, normalCdf, postResults,
-  simulateDay, simulateDays, explainAdset, lognormal, dateOf, weekdayOf, MODEL, fmt,
+  simulateDay, simulateDays, explainAdset, lognormal, dateOf, weekdayOf, MODEL, fmt, apportion,
 } from '../engines/sim/index.js';
 
 const market = JSON.parse(readFileSync(new URL('../samples/tasks/morzsa-pekseg.json', import.meta.url), 'utf8'));
@@ -241,4 +241,24 @@ test('organic: reels beat images, text is weakest; a fourth post the same day re
   assert.ok(r('image', { sameDayIndex: 4 }) < r('image', { sameDayIndex: 1 }) * 0.7);
   const off = postResults({ id: 'p1', surface: 'ig', type: 'image', hour: 3, q: 0.6 }, ctx).reach;
   assert.ok(off < r('image'));
+});
+
+/* ---------- breakdowns ---------- */
+
+test('apportion keeps integer totals exact', () => {
+  assert.deepEqual(apportion(10, { a: 1, b: 1, c: 1 }), { a: 4, b: 3, c: 3 });
+  assert.deepEqual(apportion(0, { a: 1 }), { a: 0 });
+});
+
+test('breakdowns sum to the ad set totals and favour the persona', () => {
+  const d = simulateDay({ market, workspaceId: 'ws', day: 2, campaigns: [campaign()] });
+  const row = d.rows.adsets[0];
+  for (const dim of ['placement', 'age', 'gender']) {
+    const parts = Object.values(row.breakdown[dim]);
+    assert.equal(parts.reduce((s, x) => s + x.impressions, 0), row.impressions, dim);
+    assert.equal(parts.reduce((s, x) => s + x.clicks, 0), row.clicks, dim);
+  }
+  assert.deepEqual(Object.keys(row.breakdown.age), ['25-34', '35-44', '45-54']);
+  const g = row.breakdown.gender;
+  assert.ok(g.f.clicks / g.f.impressions > g.m.clicks / g.m.impressions); // the persona leans female
 });

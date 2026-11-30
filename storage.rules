@@ -1,7 +1,28 @@
 rules_version = '2';
-// F1: no uploads yet. Media uploads (SPEC 10.: workspaces/{id}/media, templates/) open in F3–F4.
+// SMS Storage rules (SPEC 10.). Workspace media: members upload images (max 2 MB), members and the teacher read.
 service firebase.storage {
   match /b/{bucket}/o {
+    function wsData(wsId) {
+      return firestore.get(/databases/(default)/documents/workspaces/$(wsId)).data;
+    }
+    function isTeacher() {
+      return request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email == firestore.get(/databases/(default)/documents/settings/teacher).data.email;
+    }
+    function isMember(wsId) {
+      return request.auth != null && request.auth.token.role == 'student'
+        && request.auth.uid in wsData(wsId).memberUids;
+    }
+
+    match /workspaces/{wsId}/media/{file} {
+      allow read: if isMember(wsId) || isTeacher();
+      allow create: if isMember(wsId)
+        && wsData(wsId).status in ['active', 'reopened']
+        && request.resource.size < 2 * 1024 * 1024
+        && request.resource.contentType.matches('image/(webp|jpeg|png)');
+      allow delete: if isMember(wsId);
+    }
+
     match /{allPaths=**} {
       allow read, write: if false;
     }
