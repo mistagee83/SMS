@@ -3,10 +3,32 @@
     "public": "public",
     "cleanUrls": true,
     "trailingSlash": false,
-    "ignore": ["firebase.json", "**/.*"],
+    "ignore": [
+      "firebase.json",
+      "**/.*"
+    ],
     "headers": [
-      { "source": "**/*.@(html|js|css)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
-      { "source": "/", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+      {
+        "source": "**/*.@(html|js|css)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      }
+    ],
+    "predeploy": [
+      "node scripts/sync-engines.mjs"
     ]
   },
   "firestore": {
@@ -21,18 +43,52 @@
       "source": "functions",
       "codebase": "sms",
       "runtime": "nodejs22",
-      "ignore": ["node_modules", ".git", "firebase-debug.log", "firebase-debug.*.log", "*.local"]
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        "*.local"
+      ],
+      "predeploy": [
+        "node scripts/sync-engines.mjs"
+      ]
     }
   ],
   "emulators": {
     "singleProjectMode": true,
-    "auth": { "host": "127.0.0.1", "port": 9109 },
-    "functions": { "host": "127.0.0.1", "port": 5011 },
-    "firestore": { "host": "127.0.0.1", "port": 8090 },
-    "storage": { "host": "127.0.0.1", "port": 9209 },
-    "ui": { "enabled": true, "host": "127.0.0.1", "port": 4010 },
-    "hub": { "host": "127.0.0.1", "port": 4410 },
-    "logging": { "host": "127.0.0.1", "port": 4510 },
-    "eventarc": { "host": "127.0.0.1", "port": 9310 }
+    "auth": {
+      "host": "127.0.0.1",
+      "port": 9109
+    },
+    "functions": {
+      "host": "127.0.0.1",
+      "port": 5011
+    },
+    "firestore": {
+      "host": "127.0.0.1",
+      "port": 8090
+    },
+    "storage": {
+      "host": "127.0.0.1",
+      "port": 9209
+    },
+    "ui": {
+      "enabled": true,
+      "host": "127.0.0.1",
+      "port": 4010
+    },
+    "hub": {
+      "host": "127.0.0.1",
+      "port": 4410
+    },
+    "logging": {
+      "host": "127.0.0.1",
+      "port": 4510
+    },
+    "eventarc": {
+      "host": "127.0.0.1",
+      "port": 9310
+    }
   }
 }

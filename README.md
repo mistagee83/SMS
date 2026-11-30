@@ -9,7 +9,7 @@ Iskolai, nem kereskedelmi használatra. Nem kapcsolódik a Metához, a Facebookh
 
 Élesben: https://smsimulator.web.app (Firebase-projekt `smsimulator`).
 
-Állapot: F1 kész (2026-11-30), következik az F2 (szimulációs motor).
+Állapot: F2 kész (2026-11-30), következik az F3 (Hirdetéskezelő).
 
 ## Helyi fejlesztés
 
@@ -19,6 +19,7 @@ npm run emulators      # külön terminálban
 npm run dev:seed       # teszttanár: tanar@example.com (Google-emulátor), tesztdiák: proba-diak / proba-jelszo
 npm run serve          # http://localhost:5180
 npm test
+npm run sim -- samples/tasks/morzsa-pekseg.json samples/campaigns/morzsa-sales.json 14 --explain
 ```
 
 Deploy: `firebase deploy --only firestore,functions:sms,hosting`.

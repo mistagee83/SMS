@@ -1,6 +1,6 @@
 # SMS – Social Marketing Simulator · Specifikáció
 
-Állapot: **F1 kész (2026-11-30)** – élesben: https://smsimulator.web.app; következik az F2. Minden döntés itt van; a `CLAUDE.md` csak a munkaszabályokat rögzíti.
+Állapot: **F2 kész (2026-11-30)** – élesben: https://smsimulator.web.app; következik az F3. Minden döntés itt van; a `CLAUDE.md` csak a munkaszabályokat rögzíti.
 A még *(javaslat)* jelölésű két apró pont (4.3 hasonmás közönség, 11. adatmegőrzés) a saját fázisában dől el.
 
 ---
@@ -179,6 +179,23 @@ Minden napi sorhoz eltároljuk a tényezőket (`N`, `F`, `Q`, CPM-összetevők, 
 - **Organikus elérés** = követők × alapráta (FB 2–6%, IG 5–12%, feladat-paraméter) × időpont-szorzó (a persona aktív napszakai) × `Q`-szorzó (0,6 + 0,8·Q) × gyakorisági büntetés (napi 2+ poszt felett csökken).
 - **Interakció** és **követőváltozás** az elérésből, `Q` és a poszttípus szerint (Reels > körhinta > kép > csak szöveg; feladatonként felülírható).
 - A hirdetések interakciója kis mértékben növeli a követőket (Interakció célnál erősebben).
+
+### 6.9 Megvalósítási részletek (F2, 2026-11-30)
+
+Ahol a fenti leírás nem mondott számot vagy szabályt, a motor így dönt (mind az `engines/sim/defaults.js`-ben, egy helyen hangolható):
+
+- A paraméterfájl JS-modul (`defaults.js`, nem `.json`), hogy a böngésző és a Node ugyanúgy importálja.
+- **Hely:** a piac régiókra is bomlik (`regions`: népességarány); a persona régiósúlya a régió-illeszkedés, `F` = cella-illeszkedés × régió-illeszkedés + érdeklődés-bónusz (0,35 · relevancia · maradék). Egy helyi pékségnél az egész ország célzása így rossz illeszkedést ad.
+- **Érdeklődés-lefedettség:** VAGY = 1 − Π(1 − arány), a szűkítés ÉS-sel szoroz (függetlenséget feltételezve).
+- **Advantage+ közönség:** a megadott és a régió teljes népessége közti rés felét is eléri.
+- **Advantage+ elhelyezés:** az elhelyezések súlya = elérhetőség × illeszkedés²; kézi elhelyezésnél 0,5 alatti illeszkedés a „nem illő” formátum.
+- **Hirdetések egy sorozaton belül:** a megjelenítés (0,2 + Q)² arányban oszlik (a jobb kreatív többet kap).
+- **Költés:** a költés a keretet követi; a zaj a megjelenítés árát mozgatja, nem a pénzt. A közönség-plafon (N × 1,5 / nap) miatt maradhat elköltetlen keret.
+- **Zaj:** log-normális, 1-es várható értékkel: exp(σZ − σ²/2), σ = 0,12; a mag `munkaterület|hirdetés|nap|mutató`.
+- **Tanulás:** legalább 3 nap, és 50 esemény 7 napon belül; Ismertség-célnál 2 nap. Lényeges módosítás: célzás, optimalizálás, elhelyezés, kreatív, vagy a beállított keret ±20%-nál nagyobb változása.
+- **Ismertség/elérés-optimalizálás:** a megjelenítés 45%-kal olcsóbb, de az így elért emberek 70%-kal ritkábban kattintanak (alacsony szándék).
+- **Mért konverziók:** csak az optimalizált esemény és a feladat céleseménye számít (egy pékség a vásárlást méri, nem a leadet).
+- **Ellenőrzés:** `npm test` (képlet- és történet-tesztek), `npm run sim -- samples/tasks/morzsa-pekseg.json samples/campaigns/morzsa-sales.json 14 --explain`.
 
 ---
 

@@ -1,4 +1,4 @@
-// Dependency-free local server for public/, with the same clean URLs as Firebase Hosting (/app, /tanar).
+// Dependency-free local server for public/ (and engines/ at /engines/), with the same clean URLs as Firebase Hosting.
 // Usage: node scripts/serve.mjs [port]
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
@@ -20,9 +20,14 @@ const TYPES = {
   '.ico': 'image/x-icon',
 };
 
+const repo = resolve(root, '..');
+
 async function resolveFile(urlPath) {
-  const full = normalize(join(root, decodeURIComponent(urlPath)));
-  if (!full.startsWith(root + sep) && full !== root) return null; // no path traversal
+  // /engines/ comes straight from the repo (the deploy copies it into public/engines/).
+  const engines = urlPath.startsWith('/engines/');
+  const base = engines ? join(repo, 'engines') : root;
+  const full = normalize(join(base, decodeURIComponent(engines ? urlPath.slice('/engines'.length) : urlPath)));
+  if (!full.startsWith(base + sep) && full !== base) return null; // no path traversal
   for (const candidate of [full, `${full}.html`, join(full, 'index.html')]) {
     try { if ((await stat(candidate)).isFile()) return candidate; } catch { /* next */ }
   }

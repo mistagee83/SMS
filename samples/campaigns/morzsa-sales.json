@@ -1,0 +1,18 @@
+[
+  {
+    "id": "c1", "name": "Tavaszi előrendelés – Értékesítés", "objective": "sales", "on": true,
+    "adsets": [
+      {
+        "id": "s1", "name": "Kalászd 25–54", "on": true,
+        "budget": { "type": "daily", "amount": 4000 },
+        "optimization": "purchases", "location": "website",
+        "targeting": { "regions": ["Kalászd"], "ages": ["25-34", "35-44", "45-54"] },
+        "placements": { "advantage": true },
+        "ads": [
+          { "id": "a1", "name": "Friss kenyér – kép", "on": true, "format": "image_square", "q": 0.72 },
+          { "id": "a2", "name": "Sütés reggel – álló videó", "on": true, "format": "video_vertical", "q": 0.62 }
+        ]
+      }
+    ]
+  }
+]

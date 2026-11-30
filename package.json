@@ -3,12 +3,16 @@
   "private": true,
   "type": "module",
   "description": "SMS - Social Marketing Simulator. Dev tooling only; the front end has no framework and no bundler.",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "serve": "node scripts/serve.mjs",
     "test": "node --test tests/*.test.mjs",
-    "emulators": "firebase emulators:start --only auth,firestore,functions,storage",
+    "emulators": "node scripts/sync-engines.mjs && firebase emulators:start --only auth,firestore,functions,storage",
     "dev:seed": "node scripts/dev-seed.mjs",
-    "seed:teacher": "node scripts/seed-teacher.mjs"
+    "seed:teacher": "node scripts/seed-teacher.mjs",
+    "sync:engines": "node scripts/sync-engines.mjs",
+    "sim": "node scripts/sim-run.mjs"
   }
 }

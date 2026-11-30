@@ -1,0 +1,27 @@
+[
+  {
+    "id": "c2", "name": "Ismertség az egész országban", "objective": "awareness", "on": true,
+    "adsets": [
+      {
+        "id": "s2", "name": "Mindenki", "on": true,
+        "budget": { "type": "daily", "amount": 4000 },
+        "targeting": {},
+        "placements": { "advantage": true },
+        "ads": [{ "id": "a3", "name": "Logó", "on": true, "format": "image_square", "q": 0.35 }]
+      }
+    ]
+  },
+  {
+    "id": "c3", "name": "Szűk közönség, kézi elhelyezés", "objective": "sales", "on": true,
+    "adsets": [
+      {
+        "id": "s3", "name": "Kalászd, kenyérrajongók", "on": true,
+        "budget": { "type": "daily", "amount": 4000 },
+        "optimization": "purchases", "location": "website",
+        "targeting": { "regions": ["Kalászd"], "ages": ["25-34", "35-44"], "genders": ["f"], "interests": ["Kenyér és pékáru"] },
+        "placements": { "advantage": false, "list": ["fb_reels", "ig_reels"] },
+        "ads": [{ "id": "a4", "name": "Fekvő kép a Reelsben", "on": true, "format": "image_landscape", "q": 0.6 }]
+      }
+    ]
+  }
+]
