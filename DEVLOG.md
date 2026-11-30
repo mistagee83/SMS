@@ -69,3 +69,11 @@
 - **Infra**: Eventarc service agent szerep (az első trigger-telepítéshez kellett), secret-hozzáférés a compute fióknak.
 - **Ellenőrzés**: `npm test` 51/51 (sémák, Q-számítás, debrief-számellenőrzés, kommentslotok, közösségi szorzó, feladat-konverzió, kamu MI). Valódi MI-vel emulátorban: „Te is túlsúlyos vagy?…” → elutasítva (személyes tulajdonság), konkrét magyar pontindoklások (a képet is látta); jó hirdetés publikálva; 8 nap hozzászólásai változatosak; válasz pontozása 8,4/10 hasznos visszajelzéssel; kampányértékelés helyes számokkal; feladat-generálás 22 mp alatt kitalált virágbolttal. Élesben: demófiókkal hirdetés felülvizsgálata és pontozása (publikálva, Q 0,48), utána a demó nullázva. **Nem próbáltam élesben**: hozzászólás-generálást, válaszpontozást és debriefet (emulátorban a valódi MI-vel igen).
 - Következik: F6 – tanári felület.
+
+## Modellváltás: Opus 5.5 → Haiku 5.5 (2026-11-30)
+
+- András kérése: az Opus túl drága, derüljön ki, elég-e a Haiku. `scripts/ai-eval.mjs`: 19 rögzített eset (8 hirdetés, köztük 4 szabálysértő; 4 poszt; 4 válasz; hozzászólások; kampányértékelés a motor valódi futásából; feladat-generálás) a production promptokkal és ellenőrzésekkel, Haiku 2×, Opus 1×. Eredmény: `docs/ai-eval/README.md`.
+- Haiku: felülvizsgálat 16/16 helyes, rangsorok 3/3, debrief átmegy a számellenőrzésen, hozzászólások jók; a feladat-generálás elsőre kevés érdeklődési kört adott → prompt pontosítva (4–6 város, 10–14 érdeklődés, 12 persona-cella), utána 2/2 jó. Kb. 35–40× olcsóbb, gyorsabb.
+- Közben javítva: a persona-összegzésben az „ár” átlagos kosárértékként szerepel (a modellek kenyérárnak hitték). Prompt-verzió: `v3-2026-11-30` (az elutasítás indoklása a szabály magyar nevét használja, nem az azonosítóját). Élesben Haikuval próbálva: a „Te is túlsúlyos vagy?” hirdetést elutasította.
+- `client.js`: modell feladatonként (`MODELS`), Haikunál nincs `fallbacks` (nem támogatja), a debrief bemenete külön modulban (`ai/facts.js`), hogy a mérés ugyanazt küldje.
+- Költség a méréssel: kb. 0,39 $ (szinte mind az Opus-kör).

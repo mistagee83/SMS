@@ -3,7 +3,7 @@
 import { POLICIES } from './policies.js';
 import { SCORE_KEYS, SCORE_LABELS } from './schemas.js';
 
-export const PROMPT_VERSION = 'v1-2026-11-30';
+export const PROMPT_VERSION = 'v3-2026-11-30';
 
 const OBJ = { awareness: 'Ismertség', traffic: 'Forgalom', engagement: 'Interakció', leads: 'Potenciális ügyfelek', app: 'Alkalmazás-promóció', sales: 'Értékesítés' };
 const HU_RULES = 'Write every text field in Hungarian, in plain, friendly sentences a 16-year-old vocational student understands. No emojis, no exclamation marks. Address the student informally (te).';
@@ -14,7 +14,7 @@ export function personaSummary(market = {}) {
     .map(([k, w]) => `${k.replace('|f', ' nők').replace('|m', ' férfiak')} (${Math.round(w * 100)}%)`);
   const interests = Object.entries(market.persona?.interests ?? {}).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k]) => k);
   const home = Object.entries(market.persona?.regions ?? {}).sort((a, b) => b[1] - a[1])[0]?.[0];
-  return `Ideal customers: ${cells.join(', ')}. Interests: ${interests.join(', ')}.${home ? ` They live mainly in ${home}.` : ''} Product price: ${market.product?.price ?? '?'} Ft.`;
+  return `Ideal customers: ${cells.join(', ')}. Interests: ${interests.join(', ')}.${home ? ` They live mainly in ${home}.` : ''} Average order value: ${market.product?.price ?? '?'} Ft (not the price of a single item).`;
 }
 
 export function creativeRequest({ market, brief, company, objective, ad, placements, withReview, image }) {
@@ -23,7 +23,7 @@ export function creativeRequest({ market, brief, company, objective, ad, placeme
     'Score the creative 0–10 on each criterion against the task and its audience, strictly but fairly: 5 = average, 8+ = genuinely good, 3- = clearly weak.',
     `Criteria: ${SCORE_KEYS.map((k) => `${k} (${SCORE_LABELS[k]})`).join('; ')}.`,
     'Each reason is one Hungarian sentence that says what to keep or change, concretely.',
-    withReview ? `Also review the ad against these rules and reject only a clear violation:\n${POLICIES.map((p) => `- ${p.id}: ${p.text}`).join('\n')}\nIf approved, policy_id is null and reason is one short Hungarian sentence. If rejected, name the rule and quote the problem.` : 'review is not needed: set approved true, policy_id null, reason "".',
+    withReview ? `Also review the ad against these rules and reject only a clear violation:\n${POLICIES.map((p) => `- ${p.id} („${p.title}”): ${p.text}`).join('\n')}\nIf approved, policy_id is null and reason is one short Hungarian sentence. If rejected, put the rule id in policy_id; in reason refer to rules only by their Hungarian title in quotes, never by id, and quote the problem.` : 'review is not needed: set approved true, policy_id null, reason "".',
     HU_RULES,
   ].join('\n');
   const text = [
@@ -105,7 +105,8 @@ export function assignmentRequest({ input }) {
     'You design a realistic practice task for a Hungarian vocational marketing class, set in a fictional country with fictional towns.',
     'Invent a small local business, a short brief (3–4 sentences, what they sell, the goal, the budget and time frame), and the market parameters as asked.',
     'Town names must be invented Hungarian-sounding names (e.g. Kalászd, Révhalom), never real towns. The business name must be invented.',
-    'Shares are percentages of the national adult population. persona weights: 0–10, how well a group fits the ideal customer.',
+    'Give 4–6 towns (home_region is one of them, the business is there), and 10–14 interests: about 6 that fit the business and 4–6 unrelated ones (e.g. football, video games), so students can make targeting mistakes. Give persona_cells for all 12 age × gender groups.',
+    'Shares are percentages of the national adult population (an interest typically 3–20%). persona weights: 0–10, how well a group fits the ideal customer. active_hours: 4–8 hours of the day when the audience is online. weekday_conversion_percent: 7 values, Monday first, around 100.',
     HU_RULES,
   ].join('\n');
   return { system, content: `Teacher's request: ${JSON.stringify(input)}` };

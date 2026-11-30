@@ -213,11 +213,11 @@ Ahol a fenti leírás nem mondott számot vagy szabályt, a motor így dönt (mi
 
 ## 7. Az MI szerepe
 
-Szolgáltató: **Claude (Anthropic API)** (András döntése, 2026-11-30; a Gemini API feltételei a 18 év alattiak által használt appokat tiltják). Modell: `claude-opus-5-5`, a hivatalos `@anthropic-ai/sdk` csomaggal a functionsben (telepítés az F5-ben), szerveroldali tartalék-modellel (`fallbacks`) elutasítás esetére. A kötött kimenet structured outputs (`output_config.format`) JSON-sémával. Csak Cloud Functionből, kötött JSON-sémájú kimenettel; a promptok verziózott fájlok (`functions/prompts/`). Minden kimenet sémaellenőrzésen megy át mentés előtt; hibánál a modell egy semleges alapértéket használ (`Q = 0,5`) és ezt jelzi a felületen.
+Szolgáltató: **Claude (Anthropic API)** (András döntése, 2026-11-30; a Gemini API feltételei a 18 év alattiak által használt appokat tiltják). Modell: **`claude-haiku-5-5`** (7.0; eredetileg `claude-opus-5-5`), a hivatalos `@anthropic-ai/sdk` csomaggal a functionsben (telepítés az F5-ben), szerveroldali tartalék-modellel (`fallbacks`) elutasítás esetére. A kötött kimenet structured outputs (`output_config.format`) JSON-sémával. Csak Cloud Functionből, kötött JSON-sémájú kimenettel; a promptok verziózott fájlok (`functions/prompts/`). Minden kimenet sémaellenőrzésen megy át mentés előtt; hibánál a modell egy semleges alapértéket használ (`Q = 0,5`) és ezt jelzi a felületen.
 
 ### 7.0 Megvalósítás (F5, 2026-11-30)
 
-- Egy hívás = egy `client.beta.messages.create` a `claude-opus-5-5` modellel, `output_config.format` JSON-sémával, `fallbacks: "default"` (`server-side-fallback-2026-07-01`) elutasítás esetére; erőfeszítés: pontozás, kommentek, válaszpontozás `low`, debrief és feladat-generálás `medium`. Kulcs: Secret Manager `ANTHROPIC_API_KEY` (a repóba nem kerül).
+- **Modell: Claude Haiku 5.5** (`claude-haiku-5-5`) minden feladatra (András, 2026-11-30; az Opus 5.5 túl drága – mérés: `docs/ai-eval/README.md`, a Haiku döntései megegyeztek, kb. 35–40× olcsóbb). Egy hívás = egy `client.messages.create`, `output_config.format` JSON-sémával; Opus/Sonnet esetén `fallbacks: "default"` is (a Haikunak nincs szerveroldali tartaléka, ott az elutasítás a semleges hibaágra fut); erőfeszítés: pontozás, kommentek, válaszpontozás `low`, debrief és feladat-generálás `medium`. Kulcs: Secret Manager `ANTHROPIC_API_KEY` (a repóba nem kerül).
 - A kép a Storage-ból base64-ként megy a modellnek (nem nyilvános URL-ként).
 - A hirdetés közzétételkor `pending` állapotba kerül; a `onAdWritten` trigger egy hívással felülvizsgál és pontoz, majd `published` vagy `rejected` lesz. Azonos kreatív (tartalom-hash) eredménye gyorsítótárból jön (`creativeScores`). A poszt ütemezéskor kap pontszámot (`onPostWritten`), felülvizsgálat nélkül.
 - Hozzászólások: a nap lefutása után (`onDayCreated`) a kód választja ki a célpontot, a szerzőt (kitalált név + kezdőbetű, ismétlés nélkül), a szándékot (kérdés 32%, dicséret 24%, vásárlási szándék 18%, panasz 18%, troll 8%) és a formát; a modell csak a szöveget írja, és megkapja a korábbi hozzászólásokat, hogy ne ismételjen. Napi 1–5 darab az interakciók arányában.
@@ -397,4 +397,4 @@ Rules: diák csak a saját munkaterületét olvassa és a beállításait írja 
 6. ~~**Pénznem és piac**~~ – **eldöntve (2026-11-30): Ft és kitalált magyar városok.**
 7. ~~**Videó**~~ – **eldöntve (2026-11-30): videó-helyettesítő** (borító + hossz + leírás), valódi videófeltöltés nincs.
 8. ~~**MI-költség**~~ – **eldöntve (2026-11-30): diákonként napi 40 MI-hívás**, a tanár módosíthatja (7.6).
-9. ~~**MI-szolgáltató**~~ – **eldöntve (2026-11-30): Claude (Anthropic API)**, `claude-opus-5-5` (7.).
+9. ~~**MI-szolgáltató**~~ – **eldöntve (2026-11-30): Claude (Anthropic API)**, `claude-haiku-5-5` (7.0, az Opus helyett, mérés után).

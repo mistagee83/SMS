@@ -29,7 +29,7 @@ Minden döntés: `SPEC.md` – ez a fájl csak a munkaszabályokat rögzíti. Ha
 - Vanilla JS (ES modulok), HTML, CSS; nincs framework, nincs bundler. Grafikonok saját SVG-vel.
 - `engines/sim/` tiszta, böngészőben és functionben közös; tesztek `node --test`-tel.
 - Firebase: **saját, új projekt** (nem a `mrashub`; SPEC 10.): Auth, Firestore, Storage, Functions (Node 22, europe-west1).
-- MI: **Claude (Anthropic API)**, modell `claude-opus-5-5`, `@anthropic-ai/sdk` a functionsben (SPEC 7.). Gemini nem (a hub „Gemini minden projektben” szabálya itt nem érvényes). Más modellre csak András kérésére válts. Emulátoros teszthez `SMS_FAKE_AI=1` (functions/.env.local), különben a valódi kulcs fogy.
+- MI: **Claude (Anthropic API)**, modell **`claude-haiku-5-5`** minden feladatra (`functions/ai/client.js` → `MODELS`; mérés: `docs/ai-eval/`), `@anthropic-ai/sdk` a functionsben (SPEC 7.). Prompt- vagy modellváltás előtt futtasd a `scripts/ai-eval.mjs`-t. Gemini nem (a hub „Gemini minden projektben” szabálya itt nem érvényes). Más modellre csak András kérésére válts. Emulátoros teszthez `SMS_FAKE_AI=1` (functions/.env.local), különben a valódi kulcs fogy.
 - Új függőséget ne telepíts kérdés nélkül.
 
 ## Arculat

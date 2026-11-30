@@ -11,7 +11,7 @@ Iskolai, nem kereskedelmi használatra. Nem kapcsolódik a Metához, a Facebookh
 
 Állapot: F5 kész (2026-11-30), következik az F6 (tanári felület).
 
-MI: Claude (`claude-opus-5-5`), kulcs a Secret Managerben (`firebase functions:secrets:set ANTHROPIC_API_KEY`). Emulátorban költség nélkül: `functions/.env.local` → `SMS_FAKE_AI=1`.
+MI: Claude Haiku 5.5 (`claude-haiku-5-5`; mérés: `docs/ai-eval/`), kulcs a Secret Managerben (`firebase functions:secrets:set ANTHROPIC_API_KEY`). Emulátorban költség nélkül: `functions/.env.local` → `SMS_FAKE_AI=1`.
 
 Éles demó (amíg az F6 tanári oldala el nem készül): `npm run seed:demo` – a `demo-diak` jelszava a `demo-belepes.local.txt`-be kerül (gitignore); újrafuttatva a demó munkaterület nullázódik.
 
