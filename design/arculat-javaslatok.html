@@ -1,0 +1,363 @@
+<title>SMS arculati javaslatok</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: a neutral review page; four direction cards, then a mixer with a full app preview. */
+:root{
+  --bg:#f4f4f6; --card:#ffffff; --fg:#18181f; --muted:#62626f; --line:#e1e1e8; --accent:#3d3dc4; --accent-fg:#fff; --soft:#ececf3;
+  --f-ui:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111116; --card:#1a1a21; --fg:#ececf2; --muted:#a2a2b2; --line:#2e2e39; --accent:#8f8fff; --accent-fg:#111116; --soft:#24242d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111116; --card:#1a1a21; --fg:#ececf2; --muted:#a2a2b2; --line:#2e2e39; --accent:#8f8fff; --accent-fg:#111116; --soft:#24242d; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-ui);font-size:15px;line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.wrap{padding-block:40px 8px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:22px;margin:0 0 6px;letter-spacing:-.01em}
+.lead{color:var(--muted);max-width:68ch;margin:0}
+section.wrap{padding-block:28px}
+.sub{color:var(--muted);margin:0 0 18px;max-width:70ch}
+
+/* ---------- direction cards ---------- */
+.dirs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px}
+.dir{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.dir-head{display:flex;gap:12px;align-items:flex-start}
+.letter{flex:none;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;font-weight:700;background:var(--soft)}
+.dir-head h3{margin:0;font-size:18px}
+.dir-head p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px;font-weight:600}
+.swatches{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.sw{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sw i{display:block;height:40px;border-radius:6px;border:1px solid var(--line)}
+.sw b{font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw code{font-size:10.5px;color:var(--muted);font-family:'IBM Plex Mono',ui-monospace,monospace}
+.pick{align-self:flex-start;font:inherit;font-weight:600;font-size:14px;background:var(--accent);color:var(--accent-fg);border:0;border-radius:8px;padding:9px 14px;cursor:pointer}
+.pick:focus-visible,.seg input:focus-visible+span,.copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- specimen: everything inside .sk uses the proposal's own tokens ---------- */
+.sk{
+  --side:#1b1a3a; --side-fg:#d9d8f0; --side-active:#2c2a5c; --side-active-fg:#fff;
+  --primary:#4338ca; --primary-fg:#fff; --accent2:#ff6a4d;
+  --app-bg:#f6f6fb; --surface:#fff; --line2:#e4e3f0; --ink:#17162e; --muted2:#6b6a85;
+  --ok-bg:#e2f4e9; --ok:#17603a; --warn-bg:#fff1d6; --warn:#7f5200; --bad-bg:#fde4e4; --bad:#a01f1f;
+  --f-head:'Manrope',sans-serif; --f-body:'Manrope',sans-serif; --f-num:'Manrope',sans-serif; --w-head:800;
+  --r-btn:8px; --r-input:8px; --r-card:12px; --r-chip:6px;
+  --row:11px; --fs:14px;
+  color:var(--ink); font-family:var(--f-body); font-size:var(--fs);
+}
+.spec{background:var(--app-bg);border:1px solid var(--line2);border-radius:var(--r-card);padding:16px;display:flex;flex-direction:column;gap:14px}
+.type-h{font-family:var(--f-head);font-weight:var(--w-head);font-size:24px;line-height:1.15;letter-spacing:-.015em;margin:0;color:var(--ink)}
+.type-b{margin:0;color:var(--muted2);max-width:58ch}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.type-n{font-size:20px;font-weight:600;color:var(--ink)}
+.type-n small{font-size:13px;color:var(--muted2);font-weight:500;margin-left:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font-family:var(--f-body);font-size:13.5px;font-weight:600;border-radius:var(--r-btn);padding:8px 14px;border:1px solid transparent;cursor:default;line-height:1.2;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn-p{background:var(--primary);color:var(--primary-fg)}
+.btn-a{background:var(--accent2);color:#14121f}
+.btn-s{background:var(--surface);color:var(--ink);border-color:var(--line2)}
+.btn-g{background:transparent;color:var(--primary)}
+.btn-d{background:var(--surface);color:var(--bad);border-color:var(--bad-bg)}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 180px}
+.field span{font-size:12px;font-weight:600;color:var(--muted2)}
+.inp{font-family:var(--f-body);font-size:13.5px;color:var(--ink);background:var(--surface);border:1px solid var(--line2);border-radius:var(--r-input);padding:8px 12px;min-width:0;width:100%}
+.inp.focus{border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 18%,transparent)}
+.chip{font-size:12px;font-weight:600;border-radius:var(--r-chip);padding:3px 9px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.c-ok{background:var(--ok-bg);color:var(--ok)}
+.c-learn{background:color-mix(in srgb,var(--primary) 12%,var(--surface));color:var(--primary)}
+.c-bad{background:var(--bad-bg);color:var(--bad)}
+.c-plan{background:var(--warn-bg);color:var(--warn)}
+.tg{width:34px;height:20px;border-radius:999px;background:var(--line2);position:relative;flex:none;display:inline-block}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.tg.on{background:var(--primary)}
+.tg.on::after{left:17px}
+
+/* ---------- app preview ---------- */
+.scroll{overflow-x:auto;border-radius:var(--r-card);border:1px solid var(--line2)}
+.app{display:grid;grid-template-columns:210px 1fr;min-width:900px;background:var(--app-bg)}
+.app.mini{grid-template-columns:150px 1fr;min-width:620px}
+.side{background:var(--side);color:var(--side-fg);padding:16px 10px;display:flex;flex-direction:column;gap:2px}
+.logo{display:flex;align-items:center;gap:9px;padding:2px 8px 16px}
+.logo svg{flex:none}
+.logo b{font-family:var(--f-head);font-weight:var(--w-head);font-size:19px;letter-spacing:.02em;color:var(--side-active-fg)}
+.side.light .logo b{color:var(--ink)}
+.logo small{display:block;font-size:10px;opacity:.7;letter-spacing:.02em;margin-top:-2px}
+.nav{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--r-btn);font-size:13.5px;font-weight:500;white-space:nowrap}
+.nav svg{flex:none;width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav.on{background:var(--side-active);color:var(--side-active-fg);font-weight:600}
+.main{min-width:0;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--surface);border-bottom:1px solid var(--line2);flex-wrap:wrap}
+.ws{font-weight:600;color:var(--ink)}
+.ws small{display:block;font-weight:500;color:var(--muted2);font-size:12px}
+.simday{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted2)}
+.simday strong{color:var(--ink)}
+.content{padding:18px 20px;display:flex;flex-direction:column;gap:16px}
+.ph{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ph h4{font-family:var(--f-head);font-weight:var(--w-head);font-size:21px;margin:0 auto 0 0;letter-spacing:-.01em}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{background:var(--surface);border:1px solid var(--line2);border-radius:var(--r-card);padding:12px 14px}
+.kpi span{display:block;font-size:12px;color:var(--muted2);font-weight:600}
+.kpi b{display:block;font-size:20px;font-weight:600;margin-top:2px}
+.kpi small{font-size:12px;color:var(--muted2)}
+.bar{height:5px;border-radius:9px;background:var(--line2);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--primary)}
+.panel{background:var(--surface);border:1px solid var(--line2);border-radius:var(--r-card);overflow:hidden}
+.tabs{display:flex;gap:4px;padding:6px 12px 0;border-bottom:1px solid var(--line2)}
+.tab{padding:9px 12px;font-size:13.5px;font-weight:600;color:var(--muted2);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--primary);border-color:var(--primary)}
+.tools{display:flex;gap:8px;padding:10px 12px;flex-wrap:wrap;align-items:center}
+.tools .inp{width:220px;flex:none;margin-left:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11.5px;font-weight:600;color:var(--muted2);padding:8px 12px;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);background:color-mix(in srgb,var(--app-bg) 60%,var(--surface));white-space:nowrap}
+td{padding:var(--row) 12px;border-bottom:1px solid var(--line2);white-space:nowrap;color:var(--ink)}
+td.r,th.r{text-align:right}
+td .nm{font-weight:600;color:var(--primary)}
+td .sm{display:block;font-size:11.5px;color:var(--muted2)}
+tr:last-child td{border-bottom:0}
+.chart{background:var(--surface);border:1px solid var(--line2);border-radius:var(--r-card);padding:12px 14px}
+.chart-h{display:flex;gap:16px;align-items:center;font-size:12px;color:var(--muted2);font-weight:600;flex-wrap:wrap}
+.chart-h b{color:var(--ink);font-size:13.5px;margin-right:auto}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.lg i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.chart svg{display:block;width:100%;height:auto;margin-top:8px}
+
+/* ---------- mixer ---------- */
+.mixer{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.mixer{grid-template-columns:1fr}}
+.ctrl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:16px}
+.ctrl fieldset{border:0;margin:0;padding:0;min-width:0}
+.ctrl legend{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;margin-bottom:6px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+.seg input:checked+span{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card));font-weight:600}
+.dot{width:12px;height:12px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.1)}
+.summary{background:var(--soft);border-radius:10px;padding:12px;font-size:13px;line-height:1.55}
+.summary p{margin:0 0 8px}
+.copy{font:inherit;font-weight:600;font-size:13.5px;background:var(--accent);color:var(--accent-fg);border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
+.copied{font-size:12.5px;color:var(--muted);margin-left:8px}
+.preview-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.note{font-size:13px;color:var(--muted);margin:0}
+footer.wrap{padding-block:12px 48px;color:var(--muted);font-size:13px}
+@media (max-width:560px){.swatches{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:no-preference){.sk,.sk *{transition:background-color .2s,color .2s,border-radius .2s}}
+</style>
+
+<header class="wrap">
+  <h1>Arculati javaslatok az SMS-hez</h1>
+  <p class="lead">Négy irány a Social Marketing Simulatorhoz: modern, céges, szoftveres kinézet, egyik sem Meta-kék. Mindegyiknél látod a színeket, a betűket, a gombokat, az űrlapelemeket, a jelzéseket és egy darab hirdetéskezelőt. Lent a keverőben bármelyik elemet bármelyik irányból összerakhatod.</p>
+</header>
+
+<section class="wrap" aria-labelledby="h-dirs">
+  <h2 id="h-dirs">A négy irány</h2>
+  <p class="sub">A kártyák alján a „Ezt választom egészben” gomb az irány összes elemét a keverőbe teszi.</p>
+  <div class="dirs" id="dirs"></div>
+</section>
+
+<section class="wrap" id="kevero" aria-labelledby="h-mix">
+  <h2 id="h-mix">Keverő</h2>
+  <p class="sub">Válassz elemenként. Az előnézet a Hirdetéskezelő kampánylistája, ahogy a diák látná az 5. szimulált napon.</p>
+  <div class="mixer">
+    <form class="ctrl" id="ctrl" onsubmit="return false">
+      <fieldset><legend>Színpaletta</legend><div class="seg" id="seg-pal"></div></fieldset>
+      <fieldset><legend>Betűtípus</legend><div class="seg" id="seg-font"></div></fieldset>
+      <fieldset><legend>Formák (gomb, mező, kártya)</legend><div class="seg" id="seg-shape"></div></fieldset>
+      <fieldset><legend>Menüsáv</legend><div class="seg" id="seg-side"></div></fieldset>
+      <fieldset><legend>Sűrűség</legend><div class="seg" id="seg-dens"></div></fieldset>
+      <div class="summary">
+        <p id="sum"></p>
+        <button type="button" class="copy" id="copy">Választás másolása</button><span class="copied" id="copied" aria-live="polite"></span>
+      </div>
+    </form>
+    <div class="preview-col">
+      <div class="sk" id="mix"></div>
+      <p class="note">A táblázat széles; telefonon oldalra görgethető. A számok kitaláltak (Morzsa Pékség, 3. feladat).</p>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">A választást másold be a chatbe, és ez alapján készül az SMS design systemje (tokenek, komponensek, logó).</footer>
+
+<script>
+const PAL = {
+  A:{name:'Éjkék és korall', mood:'Nyugodt, pénzügyi szoftveres hatás. Mély éjkék menü, indigó fő szín, korall kiemelés a grafikonokon és a figyelmeztető pontokon.',
+     v:{side:'#1b1a3a','side-fg':'#c9c8e6','side-active':'#2f2c66','side-active-fg':'#ffffff',primary:'#4338ca','primary-fg':'#ffffff',accent2:'#ff6a4d','app-bg':'#f6f6fb',surface:'#ffffff',line2:'#e4e3f0',ink:'#17162e',muted2:'#66657f'}},
+  B:{name:'Petrol és borostyán', mood:'Elemzői, „irányítópult” hangulat. Petrolkék, borostyán kiemelés, hűvös szürkék. Mértéktartó, hosszú munkához pihentető.',
+     v:{side:'#0d3540','side-fg':'#bcd3d8','side-active':'#15505f','side-active-fg':'#ffffff',primary:'#0f6e7e','primary-fg':'#ffffff',accent2:'#f2a516','app-bg':'#f2f5f5',surface:'#ffffff',line2:'#d8e1e3',ink:'#10262b',muted2:'#56696e'}},
+  C:{name:'Szilva és magenta', mood:'Ügynökségi, kreatív, de rendezett. Mély szilva, élénk magenta fő szín, türkiz kiemelés. Ez a legbátrabb a négyből.',
+     v:{side:'#2a1330','side-fg':'#dcc6dd','side-active':'#47214f','side-active-fg':'#ffffff',primary:'#cf1f66','primary-fg':'#ffffff',accent2:'#14b8a6','app-bg':'#fbf7f9',surface:'#ffffff',line2:'#eedfe6',ink:'#24121f',muted2:'#74606d'}},
+  D:{name:'Grafit és ibolya', mood:'Modern techcég. Szinte fekete grafit menü, ibolya fő szín, ciánkék kiemelés. Letisztult, kicsit „startupos”.',
+     v:{side:'#18181b','side-fg':'#b9b9c2','side-active':'#2c2c33','side-active-fg':'#ffffff',primary:'#6d28d9','primary-fg':'#ffffff',accent2:'#22c3e6','app-bg':'#f7f7f8',surface:'#ffffff',line2:'#e4e4e7',ink:'#18181b',muted2:'#6b6b76'}}
+};
+const FONT = {
+  A:{name:'Manrope', note:'kerek, barátságos geometrikus', head:"'Manrope',system-ui,sans-serif", body:"'Manrope',system-ui,sans-serif", num:"'Manrope',system-ui,sans-serif", w:800},
+  B:{name:'IBM Plex Sans + Plex Mono', note:'mérnöki, a számok írógépesek', head:"'IBM Plex Sans',system-ui,sans-serif", body:"'IBM Plex Sans',system-ui,sans-serif", num:"'IBM Plex Mono',ui-monospace,monospace", w:600},
+  C:{name:'Plus Jakarta Sans', note:'modern, magabiztos, széles', head:"'Plus Jakarta Sans',system-ui,sans-serif", body:"'Plus Jakarta Sans',system-ui,sans-serif", num:"'Plus Jakarta Sans',system-ui,sans-serif", w:800},
+  D:{name:'Space Grotesk + Inter', note:'karakteres cím, semleges szöveg', head:"'Space Grotesk',system-ui,sans-serif", body:"'Inter',system-ui,sans-serif", num:"'Inter',system-ui,sans-serif", w:700}
+};
+const SHAPE = {
+  round:{name:'Lekerekített', btn:'8px', input:'8px', card:'12px', chip:'6px'},
+  sharp:{name:'Szögletes', btn:'3px', input:'3px', card:'4px', chip:'3px'},
+  pill:{name:'Pirula', btn:'999px', input:'999px', card:'16px', chip:'999px'},
+  soft:{name:'Enyhén lekerekített', btn:'6px', input:'6px', card:'8px', chip:'4px'}
+};
+const SIDE = {dark:{name:'Sötét'}, light:{name:'Világos'}};
+const DENS = {comfy:{name:'Kényelmes', row:'12px', fs:'14px'}, compact:{name:'Tömör', row:'7px', fs:'13px'}};
+const DIR = {
+  A:{pal:'A',font:'A',shape:'round',side:'dark',dens:'comfy'},
+  B:{pal:'B',font:'B',shape:'sharp',side:'dark',dens:'compact'},
+  C:{pal:'C',font:'C',shape:'pill',side:'light',dens:'comfy'},
+  D:{pal:'D',font:'D',shape:'soft',side:'dark',dens:'comfy'}
+};
+
+function applyVars(el, s){
+  const p = PAL[s.pal].v, f = FONT[s.font], sh = SHAPE[s.shape], d = DENS[s.dens];
+  for (const k in p) el.style.setProperty('--'+k, p[k]);
+  if (s.side === 'light'){
+    el.style.setProperty('--side', p.surface);
+    el.style.setProperty('--side-fg', p.muted2);
+    el.style.setProperty('--side-active', 'color-mix(in srgb,'+p.primary+' 11%,'+p.surface+')');
+    el.style.setProperty('--side-active-fg', p.primary);
+  }
+  el.style.setProperty('--f-head', f.head); el.style.setProperty('--f-body', f.body);
+  el.style.setProperty('--f-num', f.num); el.style.setProperty('--w-head', f.w);
+  el.style.setProperty('--r-btn', sh.btn); el.style.setProperty('--r-input', sh.input);
+  el.style.setProperty('--r-card', sh.card); el.style.setProperty('--r-chip', sh.chip);
+  el.style.setProperty('--row', d.row); el.style.setProperty('--fs', d.fs);
+}
+
+const ICON = {
+  home:'<path d="M5 12l7-7 7 7"/><path d="M7 10v9h10v-9"/>',
+  task:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>',
+  cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>',
+  file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+  inbox:'<path d="M4 13l2.5-7h11L20 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 13h4l1 2h6l1-2h4"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
+  mega:'<path d="M4 10v4a1 1 0 0 0 1 1h2l6 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6"/>',
+  users:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5a3 3 0 0 1 0 6M21 20a5 5 0 0 0-4-5"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.4.9a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-.9-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.4-.9a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/>'
+};
+const NAV = [['home','Kezdőlap'],['task','Feladatok'],['cal','Tervező'],['file','Tartalom'],['inbox','Beérkezett üzenetek'],['chart','Statisztikák'],['mega','Hirdetéskezelő',1],['users','Közönségek'],['gear','Beállítások']];
+const ico = n => '<svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[n]+'</svg>';
+
+function logo(sub){
+  return '<div class="logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">'+
+    '<path d="M6 3h18a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H13l-6 5v-5H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" fill="var(--primary)"/>'+
+    '<rect x="9" y="13" width="3" height="5" rx="1" fill="#fff"/><rect x="14" y="10" width="3" height="8" rx="1" fill="#fff"/><rect x="19" y="7" width="3" height="11" rx="1" fill="var(--accent2)"/></svg>'+
+    '<div><b>SMS</b>'+(sub?'<small>Social Marketing Simulator</small>':'')+'</div></div>';
+}
+
+const ROWS = [
+  {on:1,n:'Tavaszi akció – Forgalom',sub:'2 hirdetéssorozat',st:['c-ok','Aktív'],res:'412',rl:'Linkkattintás',reach:'18 940',cpm:'742 Ft',cpr:'54 Ft',spent:'22 260 Ft',end:'márc. 21.'},
+  {on:1,n:'Kifli-hét – Ismertség',sub:'1 hirdetéssorozat',st:['c-learn','Tanulási szakasz'],res:'25 240',rl:'Elérés',reach:'25 240',cpm:'518 Ft',cpr:'0,65 Ft',spent:'16 260 Ft',end:'márc. 18.'},
+  {on:0,n:'Tortarendelés – Potenciális ügyfelek',sub:'Szabálysértés: személyes tulajdonság',st:['c-bad','Elutasítva'],res:'–',rl:'Űrlapkitöltés',reach:'–',cpm:'–',cpr:'–',spent:'0 Ft',end:'–'},
+  {on:1,n:'Hétvégi reggeli – Interakció',sub:'Indul: márc. 14.',st:['c-plan','Ütemezve'],res:'–',rl:'Interakció',reach:'–',cpm:'–',cpr:'–',spent:'0 Ft',end:'márc. 16.'}
+];
+
+function chart(){
+  const spend=[6200,7400,8100,7900,8920], cpa=[71,62,57,55,54];
+  const W=560,H=150,pl=44,pr=40,pt=10,pb=24, iw=W-pl-pr, ih=H-pt-pb, bw=iw/5;
+  const ys=v=>pt+ih-(v/10000)*ih, yc=v=>pt+ih-((v-40)/40)*ih;
+  let g='';
+  [0,5000,10000].forEach(t=>{g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+ys(t)+'" y2="'+ys(t)+'" stroke="var(--line2)"/><text x="'+(pl-6)+'" y="'+(ys(t)+4)+'" text-anchor="end" font-size="10" fill="var(--muted2)">'+(t/1000)+' e Ft</text>';});
+  [40,60,80].forEach(t=>{g+='<text x="'+(W-pr+6)+'" y="'+(yc(t)+4)+'" font-size="10" fill="var(--muted2)">'+t+' Ft</text>';});
+  spend.forEach((v,i)=>{const x=pl+i*bw+bw*.22;g+='<rect x="'+x+'" y="'+ys(v)+'" width="'+(bw*.56)+'" height="'+(ys(0)-ys(v))+'" rx="3" fill="var(--primary)" opacity="'+(i===4?1:.55)+'"/><text x="'+(pl+i*bw+bw/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="var(--muted2)">'+(i+1)+'. nap</text>';});
+  const pts=cpa.map((v,i)=>(pl+i*bw+bw/2)+','+yc(v)).join(' ');
+  g+='<polyline points="'+pts+'" fill="none" stroke="var(--accent2)" stroke-width="2.5" stroke-linejoin="round"/>';
+  cpa.forEach((v,i)=>{g+='<circle cx="'+(pl+i*bw+bw/2)+'" cy="'+yc(v)+'" r="'+(i===4?4.5:3)+'" fill="var(--surface)" stroke="var(--accent2)" stroke-width="2"/>';});
+  return '<div class="chart"><div class="chart-h"><b>Tavaszi akció – napi bontás</b><span class="lg"><i style="background:var(--primary)"></i>Elköltött összeg</span><span class="lg"><i style="background:var(--accent2)"></i>Eredményenkénti költség</span></div>'+
+    '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Napi költés és eredményenkénti költség az 1–5. napon">'+g+'</svg></div>';
+}
+
+function app(full, side){
+  const nav = NAV.filter(x=>full||['home','cal','mega','users'].includes(x[0]))
+    .map(x=>'<div class="nav'+(x[2]?' on':'')+'">'+ico(x[0])+'<span>'+x[1]+'</span></div>').join('');
+  const rows = (full?ROWS:ROWS.slice(0,3)).map(r=>
+    '<tr><td><span class="tg'+(r.on?' on':'')+'"></span></td><td><span class="nm">'+r.n+'</span><span class="sm">'+r.sub+'</span></td><td><span class="chip '+r.st[0]+'">'+r.st[1]+'</span></td>'+
+    '<td class="r num">'+r.res+'<span class="sm">'+r.rl+'</span></td>'+
+    (full?'<td class="r num">'+r.reach+'</td><td class="r num">'+r.cpm+'</td>':'')+
+    '<td class="r num">'+r.cpr+'</td><td class="r num">'+r.spent+'</td>'+(full?'<td class="r num">'+r.end+'</td>':'')+'</tr>').join('');
+  const head = '<tr><th style="width:44px">Be/Ki</th><th>Kampány</th><th>Teljesítés</th><th class="r">Eredmények</th>'+(full?'<th class="r">Elérés</th><th class="r">CPM</th>':'')+'<th class="r">Eredményenkénti költség</th><th class="r">Elköltött összeg</th>'+(full?'<th class="r">Befejeződés</th>':'')+'</tr>';
+  return '<div class="scroll"><div class="app'+(full?'':' mini')+'"><aside class="side'+(side==='light'?' light':'')+'" style="'+(side==='light'?'border-right:1px solid var(--line2)':'')+'">'+logo(full)+nav+'</aside><div class="main">'+
+    '<div class="top"><div class="ws">Morzsa Pékség<small>3. feladat · Tavaszi kampány</small></div><div class="simday"><span>Szimulált nap: <strong class="num">márc. 12.</strong> · 5/14</span>'+
+    '<span class="btn btn-p">Következő nap</span>'+(full?'<span class="btn btn-s">+7 nap</span>':'')+'</div></div>'+
+    '<div class="content"><div class="ph"><h4>Hirdetéskezelő</h4>'+(full?'<span class="btn btn-s">Jelentések</span>':'')+'<span class="btn btn-p">+ Létrehozás</span></div>'+
+    (full?'<div class="kpis"><div class="kpi"><span>Elköltött összeg</span><b class="num">38 520 Ft</b><small class="num">a 60 000 Ft keretből</small><div class="bar"><i style="width:64%"></i></div></div>'+
+      '<div class="kpi"><span>Elérés</span><b class="num">44 180</b><small>egyedi ember</small></div><div class="kpi"><span>Linkkattintás</span><b class="num">612</b><small class="num">CTR 1,38%</small></div><div class="kpi"><span>Átlagos CPM</span><b class="num">688 Ft</b><small>ezer megjelenítés</small></div></div>':'')+
+    '<div class="panel"><div class="tabs"><span class="tab on">Kampányok</span><span class="tab">Hirdetéssorozatok</span><span class="tab">Hirdetések</span></div>'+
+    (full?'<div class="tools"><span class="btn btn-s">Szerkesztés</span><span class="btn btn-s">Másolás</span><span class="btn btn-g">Lebontás</span><input class="inp" value="" placeholder="Keresés név szerint" aria-label="Keresés" tabindex="-1"></div>':'')+
+    '<div style="overflow-x:auto"><table>'+head+rows+'</table></div></div>'+(full?chart():'')+'</div></div></div></div>';
+}
+
+function specimen(){
+  return '<div class="spec">'+
+    '<p class="type-h">Kampány létrehozása</p>'+
+    '<p class="type-b">Válaszd ki a kampánycélt. A Forgalom cél a weboldaladra küldi az embereket, az Értékesítés a vásárlásokra optimalizál.</p>'+
+    '<div class="type-n num">12 480 Ft<small>CTR 1,38% · CPM 742 Ft</small></div>'+
+    '<div class="row"><span class="btn btn-p">Közzététel</span><span class="btn btn-s">Szerkesztés</span><span class="btn btn-g">Mégse</span><span class="btn btn-d">Törlés</span><span class="btn btn-a">Következő nap</span></div>'+
+    '<div class="row"><label class="field"><span>Kampány neve</span><input class="inp focus" value="Tavaszi akció – Forgalom" tabindex="-1" readonly></label>'+
+    '<label class="field"><span>Napi költségkeret</span><input class="inp num" value="4 000 Ft" tabindex="-1" readonly></label></div>'+
+    '<div class="row"><span class="chip c-ok">Aktív</span><span class="chip c-learn">Tanulási szakasz</span><span class="chip c-plan">Ütemezve</span><span class="chip c-bad">Elutasítva</span>'+
+    '<span style="display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-size:13px"><span class="tg on"></span>Advantage+ közönség</span></div>'+
+    '</div>';
+}
+
+const ROLE = [['side','Menüsáv'],['primary','Fő szín'],['accent2','Kiemelés'],['app-bg','Háttér'],['ink','Szöveg'],['line2','Vonal']];
+
+const dirsEl = document.getElementById('dirs');
+Object.keys(DIR).forEach(k=>{
+  const d = DIR[k], p = PAL[d.pal];
+  const card = document.createElement('article');
+  card.className = 'dir';
+  card.innerHTML = '<div class="dir-head"><span class="letter">'+k+'</span><div><h3>'+p.name+'</h3><p>'+p.mood+'</p></div></div>'+
+    '<div><p class="lbl">Színek</p><div class="swatches">'+ROLE.map(r=>'<div class="sw"><i style="background:'+p.v[r[0]]+'"></i><b>'+r[1]+'</b><code>'+p.v[r[0]]+'</code></div>').join('')+'</div></div>'+
+    '<div><p class="lbl">Betű: '+FONT[d.font].name+' ('+FONT[d.font].note+') · Forma: '+SHAPE[d.shape].name.toLowerCase()+' · Menüsáv: '+SIDE[d.side].name.toLowerCase()+'</p>'+
+    '<div class="sk" data-k="'+k+'">'+specimen()+'<div style="height:12px"></div>'+app(false,d.side)+'</div></div>'+
+    '<button type="button" class="pick" data-pick="'+k+'">Ezt választom egészben</button>';
+  dirsEl.appendChild(card);
+  applyVars(card.querySelector('.sk'), d);
+});
+
+/* mixer */
+let state = Object.assign({}, DIR.A);
+try { const s = JSON.parse(localStorage.getItem('sms-arculat')||'null'); if (s && PAL[s.pal] && FONT[s.font] && SHAPE[s.shape] && SIDE[s.side] && DENS[s.dens]) state = s; } catch(e){}
+
+function seg(id, key, obj, swatch){
+  document.getElementById(id).innerHTML = Object.keys(obj).map(k=>
+    '<label><input type="radio" name="'+key+'" id="'+key+'-'+k+'" value="'+k+'"><span>'+
+    (swatch?'<i class="dot" style="background:'+obj[k].v.primary+'"></i><i class="dot" style="background:'+obj[k].v.accent2+'"></i>':'')+
+    (key==='pal'||key==='font'?'<b>'+k+'</b> ':'')+obj[k].name+'</span></label>').join('');
+}
+seg('seg-pal','pal',PAL,true); seg('seg-font','font',FONT); seg('seg-shape','shape',SHAPE); seg('seg-side','side',SIDE); seg('seg-dens','dens',DENS);
+
+const mix = document.getElementById('mix');
+function summaryText(){
+  return 'SMS arculat – színek: '+state.pal+' ('+PAL[state.pal].name+'), betű: '+state.font+' ('+FONT[state.font].name+'), forma: '+SHAPE[state.shape].name.toLowerCase()+', menüsáv: '+SIDE[state.side].name.toLowerCase()+', sűrűség: '+DENS[state.dens].name.toLowerCase()+'.';
+}
+function render(){
+  mix.innerHTML = app(true, state.side);
+  applyVars(mix, state);
+  ['pal','font','shape','side','dens'].forEach(k=>{ const el=document.getElementById(k+'-'+state[k]); if(el) el.checked=true; });
+  document.getElementById('sum').textContent = summaryText();
+  try { localStorage.setItem('sms-arculat', JSON.stringify(state)); } catch(e){}
+}
+document.getElementById('ctrl').addEventListener('change', e=>{ if (e.target.name){ state[e.target.name]=e.target.value; document.getElementById('copied').textContent=''; render(); } });
+dirsEl.addEventListener('click', e=>{
+  const b = e.target.closest('[data-pick]'); if(!b) return;
+  state = Object.assign({}, DIR[b.dataset.pick]); render();
+  document.getElementById("kevero").scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+});
+document.getElementById('copy').addEventListener('click', ()=>{
+  const out = document.getElementById('copied'), t = summaryText();
+  const fallback = ()=>{ const r=document.createRange(); r.selectNodeContents(document.getElementById('sum')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); out.textContent='Kijelöltem, másold ki (Ctrl+C).'; };
+  try { navigator.clipboard.writeText(t).then(()=>{ out.textContent='Kimásolva.'; }, fallback); } catch(e){ fallback(); }
+});
+render();
+</script>
