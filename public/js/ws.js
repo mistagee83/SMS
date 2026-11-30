@@ -5,7 +5,7 @@ import {
 } from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js';
 import { db, call } from './firebase.js';
 
-const LISTS = ['campaigns', 'adsets', 'ads', 'audiences'];
+const LISTS = ['campaigns', 'adsets', 'ads', 'audiences', 'posts'];
 
 export function createStore(uid) {
   const s = {

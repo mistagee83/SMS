@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import {
   audience, scarcity, relevance, reachAfter, frequency, fatigue, placementMix, cpm,
   splitCampaignBudget, fitToAccount, adsetDailyBudget, compare, normalCdf, postResults,
-  simulateDay, simulateDays, explainAdset, lognormal, dateOf, weekdayOf, MODEL, fmt, apportion,
+  simulateDay, simulateDays, explainAdset, lognormal, dateOf, weekdayOf, MODEL, fmt, apportion, organicDay,
 } from '../engines/sim/index.js';
 
 const market = JSON.parse(readFileSync(new URL('../samples/tasks/morzsa-pekseg.json', import.meta.url), 'utf8'));
@@ -261,4 +261,17 @@ test('breakdowns sum to the ad set totals and favour the persona', () => {
   assert.deepEqual(Object.keys(row.breakdown.age), ['25-34', '35-44', '45-54']);
   const g = row.breakdown.gender;
   assert.ok(g.f.clicks / g.f.impressions > g.m.clicks / g.m.impressions); // the persona leans female
+});
+
+test('organic day: per-post results, interaction kinds add up, followers grow', () => {
+  const posts = [
+    { id: 'p1', surface: 'fb', type: 'image', hour: 18, q: 0.6 },
+    { id: 'p2', surface: 'ig', type: 'reels', hour: 19, q: 0.6 },
+  ];
+  const a = organicDay({ market, workspaceId: 'ws', day: 2, posts, followers: market.organic.followers, adFollowers: 10 });
+  const b = organicDay({ market, workspaceId: 'ws', day: 2, posts, followers: market.organic.followers, adFollowers: 10 });
+  assert.deepEqual(a, b);
+  for (const r of a.posts) assert.equal(r.reactions + r.comments + r.shares + r.saves, r.engagements);
+  assert.ok(a.followers.fb >= market.organic.followers.fb + 6 && a.followers.ig >= market.organic.followers.ig + 4);
+  assert.equal(organicDay({ market, workspaceId: 'ws', day: 2, posts: [], followers: { fb: 10, ig: 5 } }).followers.fb, 10);
 });

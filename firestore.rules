@@ -62,6 +62,20 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['page', 'updatedAt']);
       allow create, delete: if false;
 
+      // Posts (SPEC 5.): students write drafts and scheduled posts; advanceDay publishes them and writes the
+      // results (organic). A published post can be deleted but no longer edited.
+      match /posts/{postId} {
+        allow read: if isTeacher() || isMember(wsId);
+        allow create: if canEdit(wsId) && noServerFields()
+          && !request.resource.data.keys().hasAny(['organic', 'publishedDay'])
+          && request.resource.data.status in ['draft', 'scheduled'];
+        allow update: if canEdit(wsId) && resource.data.status != 'published'
+          && serverFieldsUnchanged()
+          && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['organic', 'publishedDay'])
+          && request.resource.data.status in ['draft', 'scheduled'];
+        allow delete: if canEdit(wsId);
+      }
+
       match /{coll}/{docId} {
         allow read: if isTeacher() || isMember(wsId);
         allow create: if coll in ['campaigns', 'adsets', 'ads', 'audiences'] && canEdit(wsId) && noServerFields();

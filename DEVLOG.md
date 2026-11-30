@@ -44,3 +44,14 @@
 - **F5-re vár**: a kreatív minőségét (`Q`) még nem az MI adja – minden hirdetés 0,5-tel fut; a felülvizsgálat sincs még (közzétételkor nincs elutasítás).
 - **Ellenőrzés**: `npm test` 40/40. Emulátorban böngészőben végig: belépés, kampányépítés mindhárom szinten (képfeltöltéssel), közzététel, +7 nap, lista, jelentés, „Miért?”, lebontás, fogalom-buborék „Nálad:” sorral, a többi oldal; jogosultság diákként (napot, `q`-t, keretet nem írhat; oldalt és közönséget igen). Élesben: demófiókkal belépés, kampány közzététele képpel, egy nap léptetése – működik; utána a demó nullázva, a próbakép törölve. Telefonon nincs vízszintes görgetés. **Nem próbáltam végig**: a Másolás és Törlés gombot élesben, a CSV-t Excelben megnyitva, és az A/B tesztet a felületről (a motorban tesztelve).
 - Következik: F4 – organikus rész.
+
+## F4 – Organikus rész (2026-11-30) · kész
+
+- **Posztszerkesztő** (`pages/composer.js`): Facebook-bejegyzés, Instagram-bejegyzés, Facebook- és Instagram-történet, Reels; bejegyzésnél kép, körhinta (2–5 kép) vagy csak szöveg; szöveg, link (FB) vagy hashtagek (IG), helyszín, téma, nap és időpont (csak a szimulált mától), „Közzététel ma” / „Ütemezés” / piszkozat; Reelsnél borító + hossz + leírás; előnézet felületenként; a „Legjobb időpontok” jelzés a feladat personájából.
+- **Tartalom**: lista szűrőkkel (összes, közzétett, ütemezett, piszkozat), eredményekkel, szerkesztés és törlés; figyelmeztet, ha egy ütemezett poszt napja már lefutott.
+- **Tervező**: heti nézet (lapozható hetek), havi nézet, tartalomterv-lista CSV-letöltéssel, felületszűrő, a legjobb időpontok zölddel, húzással átütemezés (lefutott napra nem), + gomb a napokon, dupla kattintás = szerkesztés.
+- **Statisztikák**: organikus elérés, interakciók fajtánként, interakciós arány, követők (FB/IG, változás), napi grafikon (elérés + követők), poszttípusonkénti átlag, posztonkénti tábla.
+- **Motor**: `organicDay` (posztok egy napja: elérés, interakció-fajták, új követők, a hirdetésekből jövő követők), követőnövekedés a kis oldalakhoz hangolva (SPEC 6.9); `advanceDay` közzéteszi a nap posztjait, az eredményt a posztra és a napra írja, a követőket a munkaterületre.
+- **Szabályok**: diák csak piszkozatot és ütemezett posztot írhat, a közzétett posztot nem szerkesztheti, `organic`/`publishedDay`/`q` mezőt nem állíthat.
+- **Ellenőrzés**: `npm test` 42/42. Emulátorban böngészőben: három poszt (FB kép ma 18:00, Reels holnap 19:00, IG szöveg hajnali 3:00), két nap léptetés – a Reels érte el a legtöbb embert, a hajnali a legkevesebbet; Statisztikák, havi és lista nézet, húzásos átütemezés; szabályok (közzétett poszt szerkesztése, kamu eredmény, közzétett állapot létrehozása tiltva). Élesben a demófiókkal: poszt ütemezése ma, egy nap léptetése, statisztika – működik; utána a demó nullázva. **Nem próbáltam**: CSV megnyitása Excelben, körhinta 5 képpel, telefonos húzás (érintéssel a húzás nem működik, ott a szerkesztésben lehet napot váltani).
+- Következik: F5 – MI.

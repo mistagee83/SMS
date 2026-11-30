@@ -181,6 +181,30 @@ textarea.input { min-height: 84px; resize: vertical; line-height: 1.45; }
 .gl-group { display: flex; flex-direction: column; gap: 10px; }
 .gl-group h2 { font-size: 17px; }
 
+/* ---------- planner ---------- */
+.plan-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.plan-day { background: var(--sms-surface); border: 1px solid var(--sms-line); border-radius: var(--sms-r-input); padding: 8px; min-height: 180px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.plan-grid.month .plan-day { min-height: 120px; }
+.plan-day.out { background: transparent; border-style: dashed; opacity: 0.45; }
+.plan-day.past { background: color-mix(in srgb, var(--sms-app-bg) 60%, var(--sms-surface)); }
+.plan-day.today { border-color: var(--sms-primary); box-shadow: inset 0 0 0 1px var(--sms-primary); }
+.plan-day.drop { background: color-mix(in srgb, var(--sms-primary) 10%, var(--sms-surface)); }
+.plan-day-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 12px; font-weight: 600; color: var(--sms-muted); min-height: 26px; }
+.plan-day-head .btn { padding: 2px 4px; }
+.plan-post { display: flex; flex-direction: column; gap: 3px; border: 1px solid var(--sms-line); border-radius: 8px; padding: 6px 7px; background: var(--sms-surface); cursor: grab; font-size: 12px; min-width: 0; }
+.plan-post.fixed { cursor: default; background: var(--sms-app-bg); }
+.plan-post:focus-visible { outline: 2px solid var(--sms-primary); }
+.plan-time { font-size: 11.5px; color: var(--sms-muted); }
+.plan-time.good { color: var(--sms-ok); font-weight: 600; }
+.plan-text { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.plan-text b { display: block; font-size: 11px; color: var(--sms-primary); }
+.plan-post .chip { align-self: flex-start; }
+@media (max-width: 900px) {
+  .plan-grid { grid-template-columns: 1fr; }
+  .plan-day.out { display: none; }
+  .plan-day { min-height: 0; }
+}
+
 /* ---------- home ---------- */
 .home-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 .brief { padding: 18px; display: flex; flex-direction: column; gap: 10px; }

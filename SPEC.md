@@ -1,6 +1,6 @@
 # SMS – Social Marketing Simulator · Specifikáció
 
-Állapot: **F3 kész (2026-11-30)** – élesben: https://smsimulator.web.app; következik az F4. Minden döntés itt van; a `CLAUDE.md` csak a munkaszabályokat rögzíti.
+Állapot: **F4 kész (2026-11-30)** – élesben: https://smsimulator.web.app; következik az F5. Minden döntés itt van; a `CLAUDE.md` csak a munkaszabályokat rögzíti.
 A még *(javaslat)* jelölésű két apró pont (4.3 hasonmás közönség, 11. adatmegőrzés) a saját fázisában dől el.
 
 ---
@@ -206,6 +206,7 @@ Ahol a fenti leírás nem mondott számot vagy szabályt, a motor így dönt (mi
 - **Tanulás:** legalább 3 nap, és 50 esemény 7 napon belül; Ismertség-célnál 2 nap. Lényeges módosítás: célzás, optimalizálás, elhelyezés, kreatív, vagy a beállított keret ±20%-nál nagyobb változása.
 - **Ismertség/elérés-optimalizálás:** a megjelenítés 45%-kal olcsóbb, de az így elért emberek 70%-kal ritkábban kattintanak (alacsony szándék).
 - **Mért konverziók:** csak az optimalizált esemény és a feladat céleseménye számít (egy pékség a vásárlást méri, nem a leadet).
+- **Organikus (F4):** a poszt a napja lefuttatásakor jelenik meg; az interakciók reakció / hozzászólás / megosztás / mentés arányban oszlanak (típusonként más arány); új követő = interakció × 0,05 + elérés × 0,002 (Reelsnél dupla), véletlen kerekítéssel; a hirdetések interakcióiból jövő követők 60/40 arányban oszlanak Facebook és Instagram között.
 - **Ellenőrzés:** `npm test` (képlet- és történet-tesztek), `npm run sim -- samples/tasks/morzsa-pekseg.json samples/campaigns/morzsa-sales.json 14 --explain`.
 
 ---
@@ -288,8 +289,9 @@ Saját, új Firebase-projekt (András döntése, 2026-11-30): elkülönül a ker
 - `students/{uid}`: classId, username, displayName, createdAt – csak function írja (fiók-létrehozás custom tokennel, jelszó hash a function oldalán: `studentSecrets/{uid}`, kliensről tiltva)
 - `assignments/{id}`: teacherUid, classId, targets[], title, company{}, brief (md), market{} (6.2), goals{}, requirements[], budget, days, deadline, options{}, status (draft|published|closed), createdAt
 - `workspaces/{id}`: assignmentId, memberUids[] (1–3), log[] (ki mit léptetett/módosított), simDay (a következő lefuttatandó nap indexe), simDate, page{name, category, bio, profile{path,url}, cover{path,url}}, budgetLeft, status (active|submitted|reopened), submission{text, at}, grade{score, comment, rubric{}}
+- `workspaces/{id}.followers`: { fb, ig } – a követők száma, a feladat `market.organic.followers`-éből indul, csak function írja
 - `workspaces/{id}/sim/state`: a motor állapota (tanulás, kumulált megjelenítések, előző napi eredmények) – csak function írja
-- `workspaces/{id}/posts/{postId}`: surface, text, media[], scheduledAt, publishedAt, status, q, qDetail{}, organic{}
+- `workspaces/{id}/posts/{postId}`: surface (fb|ig), kind (post|story|reels), type (image|carousel|text|story|reels), text, media[{path,url}], link, hashtags, location, topic, day (napindex), time ("18:00"), hour, video{length, note}, status (draft|scheduled|published), publishedDay, q, qDetail{}, organic{reach, engagements, reactions, comments, shares, saves, newFollowers} – a `published` állapotot, a `publishedDay`-t és az `organic`-ot csak `advanceDay` írja; közzétett poszt nem szerkeszthető
 - `workspaces/{id}/audiences/{id}`: name, targeting{}
 - `workspaces/{id}/campaigns/{id}`, `…/adsets/{id}`, `…/ads/{id}`: a 4.2 mezői, on, status (draft|published), review{} és q (csak function); az adsets campaignId-t, az ads campaignId-t és adsetId-t tárol, a start/end a feladat napindexe. Csak a közzétett elem fut a szimulációban.
 - `workspaces/{id}/days/{yyyy-mm-dd}`: day, date, rows{campaigns, adsets, ads} (napi számok, a 6.7 tényezők és hirdetéssorozatonként a lebontás kor, nem, elhelyezés szerint), totals – **csak function írja** (`advanceDay`)

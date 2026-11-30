@@ -98,7 +98,8 @@ export const MODEL = {
     sameDayFreePosts: 2, sameDayPenalty: 0.75,
     type: { reels: 1.4, carousel: 1.15, image: 1.0, text: 0.7, story: 0.9 },
     engRate: { reels: 0.07, carousel: 0.06, image: 0.05, text: 0.03, story: 0.02 },
-    followPerEngagement: 0.02,
+    followPerEngagement: 0.05,
+    followPerReach: 0.002,         // people outside the followers who see a post and follow (reels reach most of them)
     followPerAdEngagement: 0.005,
     followPerAdEngagementEngagementGoal: 0.01,
   },

@@ -9,7 +9,7 @@ Iskolai, nem kereskedelmi használatra. Nem kapcsolódik a Metához, a Facebookh
 
 Élesben: https://smsimulator.web.app (Firebase-projekt `smsimulator`).
 
-Állapot: F3 kész (2026-11-30), következik az F4 (organikus rész: Tartalom, Tervező, Statisztikák).
+Állapot: F4 kész (2026-11-30), következik az F5 (MI: kreatív-értékelés, felülvizsgálat, debrief, kommentek, feladat-generálás).
 
 Éles demó (amíg az F6 tanári oldala el nem készül): `npm run seed:demo` – a `demo-diak` jelszava a `demo-belepes.local.txt`-be kerül (gitignore); újrafuttatva a demó munkaterület nullázódik.
 

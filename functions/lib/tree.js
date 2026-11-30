@@ -41,3 +41,17 @@ export function stepsToRun(steps, simDay, days) {
   const n = Number(steps);
   return Math.min(left, Number.isInteger(n) && n > 0 ? n : 1);
 }
+
+/** Engine post type of a stored post (SPEC 5.1): stories and reels by their kind, feed posts by their format. */
+export function postType(p) {
+  if (p.kind === 'story') return 'story';
+  if (p.kind === 'reels') return 'reels';
+  return ['carousel', 'text'].includes(p.type) ? p.type : 'image';
+}
+
+/** The scheduled posts of one simulated day, in the engine's shape. */
+export function postsForDay(posts, day) {
+  return posts
+    .filter((p) => p.status === 'scheduled' && p.day === day)
+    .map((p) => ({ id: p.id, surface: p.surface === 'ig' ? 'ig' : 'fb', type: postType(p), hour: Number.isInteger(p.hour) ? p.hour : 12, q: typeof p.q === 'number' ? p.q : 0.5 }));
+}

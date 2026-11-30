@@ -61,3 +61,15 @@ test('stepsToRun never runs past the last day', () => {
   assert.equal(stepsToRun('end', 3, 14), 11);
   assert.equal(stepsToRun(1, 14, 14), 0);
 });
+
+import { postsForDay } from '../functions/lib/tree.js';
+
+test('postsForDay picks the day\'s scheduled posts and maps their type', () => {
+  const posts = [
+    { id: 'a', status: 'scheduled', day: 3, surface: 'ig', kind: 'reels', hour: 19 },
+    { id: 'b', status: 'scheduled', day: 3, surface: 'fb', kind: 'post', type: 'carousel' },
+    { id: 'c', status: 'draft', day: 3, surface: 'fb', kind: 'post' },
+    { id: 'd', status: 'scheduled', day: 4, surface: 'fb', kind: 'story' },
+  ];
+  assert.deepEqual(postsForDay(posts, 3).map((p) => [p.id, p.surface, p.type, p.hour]), [['a', 'ig', 'reels', 19], ['b', 'fb', 'carousel', 12]]);
+});

@@ -13,6 +13,7 @@ import { fmt } from '/engines/sim/index.js';
 import { render as renderAdsManager } from './pages/ads-manager.js';
 import { openWizard } from './pages/wizard.js';
 import { renderHome, renderAudiences, renderSettings, renderGlossary } from './pages/other.js';
+import { renderContent, renderPlanner, renderInsights } from './pages/organic.js';
 
 const user = await currentUser();
 const role = await roleOf(user);
@@ -30,6 +31,7 @@ async function start() {
   const VIEWS = {
     kezdolap: renderHome, hirdeteskezelo: renderAdsManager, kozonsegek: renderAudiences,
     beallitasok: renderSettings, fogalomtar: renderGlossary,
+    tartalom: renderContent, tervezo: renderPlanner, statisztikak: renderInsights,
   };
   const ctx = {
     store,
