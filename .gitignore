@@ -1,6 +1,36 @@
+# Dependencies
 node_modules/
+
+# Firebase
 .firebase/
-*.log
+firebase-debug.log*
+firestore-debug.log*
+storage-debug.log*
+ui-debug.log*
+emulator-data/
+.runtimeconfig.json
+
+# Secrets / env (the repo is public: no keys, ever)
+.env
+.env.*
+!.env.example
+functions/.env
+functions/.env.*
 functions/.secret.local
-functions/.env.local
-dist/
+*.key
+service-account*.json
+
+# Logs
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.claude/settings.local.json
+
+# Generated copies (from F2: scripts/sync-engines.mjs)
+functions/engines/
+public/engines/

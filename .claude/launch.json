@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "sms-emulators",
+      "runtimeExecutable": "firebase",
+      "runtimeArgs": ["emulators:start", "--only", "auth,firestore,functions,storage", "--project", "smsimulator"],
+      "port": 4010
+    },
+    {
+      "name": "sms-web",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/serve.mjs", "5180"],
+      "port": 5180
+    }
+  ]
+}

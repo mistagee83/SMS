@@ -1,0 +1,40 @@
+/* SMS design tokens – "Petrol és borostyán" (SPEC 12.). The only place raw colours may live. */
+:root {
+  /* sidebar */
+  --sms-side: #0d3540;
+  --sms-side-fg: #bcd3d8;
+  --sms-side-active: #15505f;
+  --sms-side-active-fg: #ffffff;
+
+  /* brand */
+  --sms-primary: #0f6e7e;
+  --sms-primary-hover: #0c5b68;
+  --sms-primary-fg: #ffffff;
+  --sms-accent: #f2a516;          /* highlight only, never text */
+
+  /* surfaces and text */
+  --sms-app-bg: #f2f5f5;
+  --sms-surface: #ffffff;
+  --sms-line: #d8e1e3;
+  --sms-ink: #10262b;
+  --sms-muted: #56696e;
+
+  /* status pairs (background + ink) */
+  --sms-ok-bg: #e2f4e9;   --sms-ok: #17603a;
+  --sms-warn-bg: #fff1d6; --sms-warn: #7f5200;
+  --sms-bad-bg: #fde4e4;  --sms-bad: #a01f1f;
+
+  /* type */
+  --sms-font: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sms-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* shape */
+  --sms-r-btn: 8px;
+  --sms-r-input: 8px;
+  --sms-r-card: 12px;
+  --sms-r-chip: 6px;
+
+  /* density: comfortable */
+  --sms-fs: 14px;
+  --sms-row: 12px;
+}

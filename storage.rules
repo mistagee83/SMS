@@ -1,0 +1,9 @@
+rules_version = '2';
+// F1: no uploads yet. Media uploads (SPEC 10.: workspaces/{id}/media, templates/) open in F3–F4.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -7,4 +7,18 @@ Iskolai, nem kereskedelmi használatra. Nem kapcsolódik a Metához, a Facebookh
 - Specifikáció: [SPEC.md](SPEC.md)
 - Munkaszabályok: [CLAUDE.md](CLAUDE.md)
 
-Állapot: F0 kész (2026-11-30), következik az F1 (váz és arculat).
+Élesben: https://smsimulator.web.app (Firebase-projekt `smsimulator`).
+
+Állapot: F1 kész (2026-11-30), következik az F2 (szimulációs motor).
+
+## Helyi fejlesztés
+
+```
+cd functions && npm install && cd ..
+npm run emulators      # külön terminálban
+npm run dev:seed       # teszttanár: tanar@example.com (Google-emulátor), tesztdiák: proba-diak / proba-jelszo
+npm run serve          # http://localhost:5180
+npm test
+```
+
+Deploy: `firebase deploy --only firestore,functions:sms,hosting`.

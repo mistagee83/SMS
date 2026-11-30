@@ -1,0 +1,47 @@
+rules_version = '2';
+// SMS Firestore rules (SPEC 10.). F1: teacher check, student profile, classes. Later phases add their blocks.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isStudent() { return signedIn() && request.auth.token.role == 'student'; }
+    // The one teacher (SPEC 2.): verified Google account whose email is in settings/teacher.
+    function isTeacher() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == get(/databases/$(database)/documents/settings/teacher).data.email;
+    }
+
+    // settings/teacher: written only by the seed script (Admin SDK). Only the teacher can read it,
+    // so a successful read is the client's teacher check (public/js/session.js).
+    match /settings/teacher {
+      allow read: if signedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == resource.data.email;
+      allow write: if false;
+    }
+    // settings/sim: model parameters (SPEC 6.2) – everyone signed in reads, the teacher writes.
+    match /settings/sim {
+      allow read: if signedIn();
+      allow write: if isTeacher();
+    }
+
+    match /classes/{classId} {
+      allow read: if isTeacher() || (isStudent() && request.auth.token.classId == classId);
+      allow write: if isTeacher();
+    }
+
+    // Student profiles are written only by functions (account creation, F6).
+    match /students/{uid} {
+      allow read: if isTeacher() || (isStudent() && request.auth.uid == uid);
+      allow write: if false;
+    }
+
+    // Server-only collections.
+    match /studentSecrets/{uid} { allow read, write: if false; }
+    match /loginAttempts/{username} { allow read, write: if false; }
+
+    // Everything else is closed until its phase opens it.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

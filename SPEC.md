@@ -1,6 +1,6 @@
 # SMS – Social Marketing Simulator · Specifikáció
 
-Állapot: **F0 kész (2026-11-30)** – a spec jóváhagyva, következik az F1. Minden döntés itt van; a `CLAUDE.md` csak a munkaszabályokat rögzíti.
+Állapot: **F1 kész (2026-11-30)** – élesben: https://smsimulator.web.app; következik az F2. Minden döntés itt van; a `CLAUDE.md` csak a munkaszabályokat rögzíti.
 A még *(javaslat)* jelölésű két apró pont (4.3 hasonmás közönség, 11. adatmegőrzés) a saját fázisában dől el.
 
 ---
@@ -267,6 +267,7 @@ Saját, új Firebase-projekt (András döntése, 2026-11-30): elkülönül a ker
 - `workspaces/{id}/inbox/{id}`: kind (comment|message), refId, author, text, simDay, reply{text, simDay, score}
 - `creativeScores/{hash}`: q, detail{}, promptVersion, createdAt – csak function
 - `aiUsage/{uid_yyyymmdd}`: count – csak function
+- `loginAttempts/{username}`: failures[] (időbélyegek), updatedAt – a diákbelépés zárolása (11.), csak function
 - Storage: `workspaces/{id}/media/…` (feltöltött képek, WebP-re konvertálva, max. 2 MB), `templates/…` (képtár)
 
 Rules: diák csak a saját munkaterületét olvassa és a beállításait írja (kampány, poszt, közönség), a számokat (`days`, `q`, `review`, `inbox` generált részei) nem; tanár a saját osztályainak munkaterületét olvassa, a `grade`-et írja.
@@ -319,6 +320,7 @@ Rules: diák csak a saját munkaterületét olvassa és a beállításait írja 
 - Front end: vanilla JS (ES modulok), HTML, CSS; nincs framework, nincs bundler (ahogy a hubnál). Grafikonok: saját, könnyű SVG-rajzoló (`public/js/chart.js`) – függőség nélkül.
 - `engines/sim/`: a szimulációs modell, tiszta függvények, böngészőben (becslés, előnézet) és functionben (a hivatalos napi léptetés) ugyanaz a kód.
 - Firebase: Auth (Google a tanárnak, custom token a diáknak), Firestore, Storage, Cloud Functions (Node 22, europe-west1). Hosting: **Firebase Hosting, `<projekt-azonosító>.web.app` címen** (András döntése, 2026-11-30); saját domain nincs, a hub márkájához nem kötjük.
+- Helyi fejlesztés: `npm run emulators` (saját portok, hogy a testvérappok emulátoraival ne ütközzön: Auth 9109, Firestore 8090, Functions 5011, Storage 9209, UI 4010), `npm run dev:seed` (teszttanár és tesztdiák), `npm run serve` (http://localhost:5180). Útvonalak: `/` belépés, `/app` diák, `/tanar` tanár.
 - Tesztek: `node --test`, a modellre képletenkénti tesztek és „történet-tesztek” (pl. „szűk közönség → drágább CPM”, „túl gyakori módosítás → elhúzódó tanulás”, „ugyanaz a mag → ugyanaz az eredmény”).
 - Új függőség csak kérdés után.
 
