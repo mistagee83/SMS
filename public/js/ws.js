@@ -5,12 +5,12 @@ import {
 } from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js';
 import { db, call } from './firebase.js';
 
-const LISTS = ['campaigns', 'adsets', 'ads', 'audiences', 'posts'];
+const LISTS = ['campaigns', 'adsets', 'ads', 'audiences', 'posts', 'inbox', 'debriefs'];
 
 export function createStore(uid) {
   const s = {
     loading: true, error: null, workspaces: [], ws: null, assignment: null,
-    campaigns: [], adsets: [], ads: [], audiences: [], days: [],
+    campaigns: [], adsets: [], ads: [], audiences: [], posts: [], inbox: [], debriefs: [], days: [],
   };
   const listeners = new Set();
   const emit = () => listeners.forEach((f) => f(s));
@@ -62,5 +62,8 @@ export function createStore(uid) {
     remove: (kind, id) => deleteDoc(doc(db, path(kind), id)),
     updatePage: (page) => updateDoc(doc(db, `workspaces/${s.ws.id}`), { page, updatedAt: serverTimestamp() }),
     advance: (steps) => call('advanceDay', { workspaceId: s.ws.id, steps }),
+    reply: (id, reply) => updateDoc(doc(db, path('inbox'), id), { reply }),
+    debrief: (campaignId) => call('debrief', { workspaceId: s.ws.id, campaignId }),
+    uid,
   };
 }

@@ -132,7 +132,8 @@ export function render(el, ctx) {
       return `${OBJECTIVES[item.objective]?.label ?? ''} · ${n} hirdetéssorozat`;
     }
     if (view.level === 'adsets') return camp(item.campaignId)?.name ?? '';
-    return set(item.adsetId)?.name ?? '';
+    if (item.status === 'rejected') return `Elutasítva: ${item.review?.reason ?? ''}`;
+    return `${set(item.adsetId)?.name ?? ''}${typeof item.q === 'number' && item.status === 'published' ? ` · minőség ${Math.round(item.q * 100)}%` : ''}`;
   };
 
   const cols = COLSETS[view.colset].cols;
@@ -291,24 +292,24 @@ async function action(act, ctx, ids) {
   }
 }
 
-const strip = ({ id, createdAt, updatedAt, ...rest }) => rest;
+const strip = ({ id, createdAt, updatedAt, q, qDetail, review, ...rest }) => rest;
 
 async function duplicate(store, state, level, id) {
   if (level === 'ads') {
     const a = state.ads.find((x) => x.id === id);
-    return store.add('ads', { ...strip(a), name: `${a.name} – másolat`, status: 'draft' });
+    return store.add('ads', { ...strip(a), name: `${a.name} – másolat`, status: 'draft', by: store.uid });
   }
   if (level === 'adsets') {
     const s = state.adsets.find((x) => x.id === id);
     const newSet = await store.add('adsets', { ...strip(s), name: `${s.name} – másolat`, status: 'draft' });
-    for (const a of state.ads.filter((x) => x.adsetId === id)) await store.add('ads', { ...strip(a), adsetId: newSet, status: 'draft' });
+    for (const a of state.ads.filter((x) => x.adsetId === id)) await store.add('ads', { ...strip(a), adsetId: newSet, status: 'draft', by: store.uid });
     return newSet;
   }
   const c = state.campaigns.find((x) => x.id === id);
   const newC = await store.add('campaigns', { ...strip(c), name: `${c.name} – másolat`, status: 'draft' });
   for (const s of state.adsets.filter((x) => x.campaignId === id)) {
     const newSet = await store.add('adsets', { ...strip(s), campaignId: newC, status: 'draft' });
-    for (const a of state.ads.filter((x) => x.adsetId === s.id)) await store.add('ads', { ...strip(a), campaignId: newC, adsetId: newSet, status: 'draft' });
+    for (const a of state.ads.filter((x) => x.adsetId === s.id)) await store.add('ads', { ...strip(a), campaignId: newC, adsetId: newSet, status: 'draft', by: store.uid });
   }
   return newC;
 }
@@ -373,6 +374,8 @@ function openReport(ctx, level, id, focusBreakdown = false) {
         barLabel: 'Elköltött összeg', lineLabel: 'Eredményenkénti költség',
         barFmt: (v) => `${fmt.int(v)} Ft`, lineFmt: (v) => `${fmt.int(v)} Ft`,
       }) : '<p class="help">Még nincs adat: léptesd a szimulációt a „Következő nap” gombbal.</p>'}
+      ${level === 'ads' ? qualityBlock(item) : ''}
+      ${level === 'campaigns' ? debriefBlock(state.debriefs.find((x) => x.id === id), days.length) : ''}
       ${whyRows.length ? `<section><h3 class="section-title">Miért? <span class="help">(${huDate(lastDay.date)})</span></h3>
         ${whyRows.map((r) => `${whyRows.length > 1 ? `<p class="help" style="margin:8px 0 4px">${esc(r.name)}</p>` : ''}
           <ul class="why">${explainAdset(r, { market, campaign: camp(r.campaignId) }).map((e) => `<li class="why-${e.tone}"><span>${linkTerms(e.text)}</span></li>`).join('')}</ul>`).join('')}
@@ -388,6 +391,15 @@ function openReport(ctx, level, id, focusBreakdown = false) {
         ${daily.map((d) => `<tr><td>${huDate(d.date)}</td><td class="r num">${show.int(d.r?.impressions)}</td><td class="r num">${show.int(d.r?.clicks)}</td><td class="r num">${show.int(d.r?.result)}</td><td class="r num">${show.ft(d.r?.spend)}</td><td class="r num">${show.ft(d.r?.result ? d.r.spend / d.r.result : null)}</td></tr>`).join('')}
         </tbody></table></div></section>` : ''}`;
 
+    body.querySelector('#debrief-btn')?.addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      btn.disabled = true; btn.querySelector('span').textContent = 'Az értékelés készül…';
+      try { await ctx.store.debrief(id); toast('Elkészült a kampányértékelés.'); }
+      catch (err) {
+        toast({ 'ai-limit': 'Mára elfogyott az MI-keret. Holnap újra kérheted.', 'no-data': 'Előbb futtasd a kampányt legalább egy napig.' }[err.reason] ?? 'Az értékelés most nem sikerült. Próbáld újra később.');
+        btn.disabled = false; btn.querySelector('span').textContent = 'Kampányértékelés kérése';
+      }
+    });
     body.querySelectorAll('[data-dim]').forEach((b) => b.addEventListener('click', () => { dim = b.dataset.dim; draw(); body.querySelector('#bd')?.scrollIntoView({ block: 'nearest' }); }));
     body.querySelector('#csv')?.addEventListener('click', () => {
       const rows = [['Nap', 'Megjelenítések', 'Elérés', 'Kattintások', 'Interakciók', 'Eredmények', 'Elköltött összeg (Ft)', 'Bevétel (Ft)']];
@@ -397,6 +409,43 @@ function openReport(ctx, level, id, focusBreakdown = false) {
     if (focusBreakdown) { body.querySelector('#bd')?.scrollIntoView(); focusBreakdown = false; }
   };
   draw();
+  const stop = ctx.store.onChange(() => { if (document.body.contains(body)) draw(); else stop(); });
+}
+
+const SCORE_LABELS = {
+  hook: 'Figyelemfelkeltés', clarity: 'Érthetőség', offer: 'Ajánlat és előny',
+  cta_fit: 'Gomb és cél illeszkedése', audience_fit: 'Közönséghez illeszkedés', format_fit: 'Formátum és elhelyezés',
+};
+const REVIEW_NOTE = { limit: 'Mára elfogyott az MI-keret, ezért a hirdetés átlagos minőséggel fut.', 'no-key': 'Az MI most nem érhető el, a hirdetés átlagos minőséggel fut.', unavailable: 'Az MI most nem érhető el, a hirdetés átlagos minőséggel fut.' };
+
+function qualityBlock(ad) {
+  if (ad.status === 'pending') return '<section class="card brief"><h3 class="section-title">Felülvizsgálat alatt</h3><p class="muted">A hirdetést most ellenőrzi és pontozza a rendszer. Pár másodperc.</p></section>';
+  const review = ad.review;
+  const rejected = ad.status === 'rejected';
+  return `<section class="card brief"><h3 class="section-title">Hirdetés minősége${info('creative')}</h3>
+    ${rejected ? `<p class="alert alert-bad"><b>Elutasítva.</b> ${esc(review?.reason ?? '')} Javítsd, és küldd be újra a Szerkesztés gombbal.</p>` : ''}
+    ${review?.note ? `<p class="alert alert-warn">${esc(REVIEW_NOTE[review.note] ?? 'Ezt a hirdetést most nem tudtuk értékelni, átlagos minőséggel fut.')}</p>` : ''}
+    ${typeof ad.q === 'number' ? `<div class="kpi" style="border:0;padding:0"><span>Összesített minőség</span><b>${Math.round(ad.q * 100)}%</b><small>Ez befolyásolja a megjelenítés árát és a kattintásokat.</small></div>` : ''}
+    ${ad.qDetail ? `<ul class="why">${Object.entries(SCORE_LABELS).filter(([k]) => ad.qDetail[k]).map(([k, l]) => { const d = ad.qDetail[k]; return `<li class="why-${d.score >= 7 ? 'good' : d.score <= 4 ? 'bad' : 'info'}"><span><b>${l}: ${d.score}/10.</b> ${esc(d.reason)}</span></li>`; }).join('')}</ul>` : ''}
+  </section>`;
+}
+
+function debriefBlock(d, hasDays) {
+  if (!d) {
+    return `<section class="card brief"><h3 class="section-title">Kampányértékelés</h3>
+      <p class="muted">Az MI a kampány számai és a „Miért?” tényezők alapján értékeli a munkádat: mi ment jól, min javíts, és mit csinálnál másképp.</p>
+      <div><button class="btn btn-primary" type="button" id="debrief-btn"${hasDays ? '' : ' disabled'}>${icon('award')}<span>Kampányértékelés kérése</span></button></div>
+      ${hasDays ? '' : '<p class="help">Előbb futtasd a kampányt legalább egy napig.</p>'}</section>`;
+  }
+  return `<section class="card brief"><h3 class="section-title">Kampányértékelés</h3>
+    <p>${esc(d.summary)}</p>
+    <h4 class="section-title" style="font-size:14px">Ami jól ment</h4>
+    <ul class="why">${d.strengths.map((s) => `<li class="why-good"><span>${esc(s.text)}</span></li>`).join('')}</ul>
+    <h4 class="section-title" style="font-size:14px">Min javíts</h4>
+    <ul class="why">${d.improvements.map((s) => `<li class="why-bad"><span><b>${esc(s.problem)}</b> ${esc(s.step)}</span></li>`).join('')}</ul>
+    <p class="alert alert-ok"><b>Ha újrakezdenéd:</b> ${esc(d.restart)}</p>
+    <div><button class="btn btn-secondary btn-sm" type="button" id="debrief-btn">${icon('award')}<span>Új értékelés kérése</span></button></div>
+  </section>`;
 }
 
 const AGE_LABEL = (k) => k;

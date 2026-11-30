@@ -2,6 +2,7 @@
 // F1: studentSignIn – username + password -> custom token (SPEC 11.). Student accounts are created by the
 // teacher's functions in F6; until then scripts/dev-seed.mjs makes a test student in the emulator.
 // F3: advanceDay – runs the simulation for the workspace's next day(s) and stores the results (SPEC 6.1, 10.).
+// F5: AI functions live in ai-functions.js (SPEC 7.).
 import { initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { getFirestore, FieldValue } from 'firebase-admin/firestore';
@@ -10,6 +11,8 @@ import { setGlobalOptions } from 'firebase-functions/v2';
 import { normalizeUsername, verifyPassword, recentFailures, isLocked } from './lib/auth-core.js';
 import { buildTree, stepsToRun, postsForDay } from './lib/tree.js';
 import { simulateDay, organicDay, dateOf } from './engines/sim/index.js';
+import { communityFactor } from './ai/schemas.js';
+export { onAdWritten, onPostWritten, debrief, onDayCreated, onInboxWritten, generateAssignment } from './ai-functions.js';
 
 initializeApp();
 setGlobalOptions({ region: 'europe-west1', maxInstances: 10 });
@@ -60,7 +63,7 @@ export const advanceDay = onCall({ memory: '512MiB', timeoutSeconds: 120 }, asyn
   if (!wsId) refuse('not-found');
   const wsRef = db.doc(`workspaces/${wsId}`);
 
-  const [campaigns, adsets, ads, posts] = await Promise.all(['campaigns', 'adsets', 'ads', 'posts'].map(async (c) =>
+  const [campaigns, adsets, ads, posts, inbox] = await Promise.all(['campaigns', 'adsets', 'ads', 'posts', 'inbox'].map(async (c) =>
     (await wsRef.collection(c).get()).docs.map((d) => ({ id: d.id, ...d.data() }))));
   const tree = buildTree(campaigns, adsets, ads);
 
@@ -88,7 +91,7 @@ export const advanceDay = onCall({ memory: '512MiB', timeoutSeconds: 120 }, asyn
     for (let i = 0; i < n; i++) {
       const r = simulateDay({ market, workspaceId: wsId, day: simDay, campaigns: tree, state, budgetLeft });
       // Organic posts of the day (SPEC 6.8): published now, results onto the post and into the day.
-      const o = organicDay({ market, workspaceId: wsId, day: simDay, posts: postsForDay(posts, simDay), followers, adFollowers: r.totals.adFollowers });
+      const o = organicDay({ market, workspaceId: wsId, day: simDay, posts: postsForDay(posts, simDay), followers, adFollowers: r.totals.adFollowers, community: communityFactor(inbox, simDay) });
       for (const pr of o.posts) {
         const { factors, id, ...results } = pr;
         tx.update(wsRef.collection('posts').doc(id), { status: 'published', publishedDay: simDay, organic: results });

@@ -67,26 +67,50 @@ service cloud.firestore {
       match /posts/{postId} {
         allow read: if isTeacher() || isMember(wsId);
         allow create: if canEdit(wsId) && noServerFields()
-          && !request.resource.data.keys().hasAny(['organic', 'publishedDay'])
+          && !request.resource.data.keys().hasAny(['organic', 'publishedDay', 'scoredHash', 'qNote'])
           && request.resource.data.status in ['draft', 'scheduled'];
         allow update: if canEdit(wsId) && resource.data.status != 'published'
           && serverFieldsUnchanged()
-          && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['organic', 'publishedDay'])
+          && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['organic', 'publishedDay', 'scoredHash', 'qNote'])
           && request.resource.data.status in ['draft', 'scheduled'];
         allow delete: if canEdit(wsId);
       }
 
+      // Ads (SPEC 4.4): students save drafts or send for review ('pending', with their uid in `by`); only the
+      // review function sets 'published' or 'rejected'. Switching a reviewed ad on or off keeps its status.
+      match /ads/{adId} {
+        allow read: if isTeacher() || isMember(wsId);
+        allow create: if canEdit(wsId) && noServerFields() && request.resource.data.status in ['draft', 'pending']
+          && request.resource.data.by == request.auth.uid;
+        allow update: if canEdit(wsId) && serverFieldsUnchanged() && (
+          (request.resource.data.status in ['draft', 'pending'] && request.resource.data.by == request.auth.uid)
+          || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['on', 'updatedAt']));
+        allow delete: if canEdit(wsId);
+      }
+
+      // Comments and messages (SPEC 7.4): written by the AI; a member adds one reply, the function scores it.
+      match /inbox/{msgId} {
+        allow read: if isTeacher() || isMember(wsId);
+        allow update: if canEdit(wsId) && resource.data.reply == null
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reply'])
+          && request.resource.data.reply.keys().hasOnly(['text', 'simDay', 'by', 'at'])
+          && request.resource.data.reply.by == request.auth.uid
+          && request.resource.data.reply.text is string && request.resource.data.reply.text.size() <= 1000;
+      }
+
       match /{coll}/{docId} {
         allow read: if isTeacher() || isMember(wsId);
-        allow create: if coll in ['campaigns', 'adsets', 'ads', 'audiences'] && canEdit(wsId) && noServerFields();
-        allow update: if coll in ['campaigns', 'adsets', 'ads', 'audiences'] && canEdit(wsId) && serverFieldsUnchanged();
-        allow delete: if coll in ['campaigns', 'adsets', 'ads', 'audiences'] && canEdit(wsId);
+        allow create: if coll in ['campaigns', 'adsets', 'audiences'] && canEdit(wsId) && noServerFields();
+        allow update: if coll in ['campaigns', 'adsets', 'audiences'] && canEdit(wsId) && serverFieldsUnchanged();
+        allow delete: if coll in ['campaigns', 'adsets', 'audiences'] && canEdit(wsId);
       }
     }
 
     // Server-only collections.
     match /studentSecrets/{uid} { allow read, write: if false; }
     match /loginAttempts/{username} { allow read, write: if false; }
+    match /creativeScores/{hash} { allow read, write: if false; }
+    match /aiUsage/{id} { allow read, write: if false; }
 
     // Everything else is closed until its phase opens it.
     match /{document=**} { allow read, write: if false; }

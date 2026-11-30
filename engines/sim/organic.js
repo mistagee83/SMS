@@ -20,10 +20,11 @@ export function postResults(post, ctx) {
   const typeFactor = ({ ...O.type, ...(ctx.typeFactors ?? {}) })[post.type] ?? 1;
   const noise = lognormal(`${ctx.seed}|organic|${post.id}`, MODEL.noiseSigma);
 
-  const reach = Math.round(followers * rate * timeFactor * qFactor * freqPenalty * typeFactor * noise);
+  const community = ctx.community ?? 1; // replies to comments (SPEC 7.4)
+  const reach = Math.round(followers * rate * timeFactor * qFactor * freqPenalty * typeFactor * community * noise);
   const engagements = Math.round(reach * (O.engRate[post.type] ?? 0.04) * (0.3 + 1.4 * Q));
   const newFollowers = roundStochastic(engagements * O.followPerEngagement + reach * O.followPerReach * (post.type === 'reels' ? 2 : 1), `${ctx.seed}|follow|${post.id}`);
-  return { reach, engagements, newFollowers, factors: { rate, followers, timeFactor, qFactor, freqPenalty, typeFactor, noise } };
+  return { reach, engagements, newFollowers, factors: { rate, followers, timeFactor, qFactor, freqPenalty, typeFactor, community, noise } };
 }
 
 /** Followers gained from ad interactions (stronger with the Interakció objective). */
@@ -45,7 +46,7 @@ export const INTERACTION_MIX = {
  * day; followers: { fb, ig } at the start of the day; adFollowers: followers gained from ads that day
  * (split 60/40 between Facebook and Instagram). Returns per-post results and the followers at the end of the day.
  */
-export function organicDay({ market, workspaceId, day, posts = [], followers, adFollowers = 0 }) {
+export function organicDay({ market, workspaceId, day, posts = [], followers, adFollowers = 0, community = 1 }) {
   const start = { fb: followers?.fb ?? market.organic?.followers?.fb ?? 0, ig: followers?.ig ?? market.organic?.followers?.ig ?? 0 };
   const sorted = [...posts].sort((a, b) => (a.hour ?? 12) - (b.hour ?? 12) || String(a.id).localeCompare(String(b.id)));
   const count = { fb: 0, ig: 0 };
@@ -53,7 +54,7 @@ export function organicDay({ market, workspaceId, day, posts = [], followers, ad
     count[p.surface] = (count[p.surface] ?? 0) + 1;
     const r = postResults(p, {
       followers: start, activeHours: market.organic?.activeHours ?? [], sameDayIndex: count[p.surface],
-      rates: market.organic?.rates, typeFactors: market.organic?.typeFactors, seed: `${workspaceId}|${day}`,
+      rates: market.organic?.rates, typeFactors: market.organic?.typeFactors, seed: `${workspaceId}|${day}`, community,
     });
     const mix = INTERACTION_MIX[p.type] ?? INTERACTION_MIX.default;
     const kinds = distribute(r.engagements, mix, `${workspaceId}|${day}|${p.id}|kinds`);

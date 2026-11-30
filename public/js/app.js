@@ -14,6 +14,7 @@ import { render as renderAdsManager } from './pages/ads-manager.js';
 import { openWizard } from './pages/wizard.js';
 import { renderHome, renderAudiences, renderSettings, renderGlossary } from './pages/other.js';
 import { renderContent, renderPlanner, renderInsights } from './pages/organic.js';
+import { renderInbox } from './pages/inbox.js';
 
 const user = await currentUser();
 const role = await roleOf(user);
@@ -31,10 +32,11 @@ async function start() {
   const VIEWS = {
     kezdolap: renderHome, hirdeteskezelo: renderAdsManager, kozonsegek: renderAudiences,
     beallitasok: renderSettings, fogalomtar: renderGlossary,
-    tartalom: renderContent, tervezo: renderPlanner, statisztikak: renderInsights,
+    tartalom: renderContent, tervezo: renderPlanner, statisztikak: renderInsights, uzenetek: renderInbox,
   };
   const ctx = {
     store,
+    uid: user.uid,
     get state() { return store.state; },
     setTotals: (t) => { totals = t; },
     refresh: () => shell.refresh(),

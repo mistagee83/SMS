@@ -60,6 +60,8 @@ export const RESULT_LABEL = {
  * kind: 'campaigns' | 'adsets' | 'ads'; lastRow: the latest day row of the item's ad set (for learning).
  */
 export function statusOf(item, { simDay, days, parentOff, lastRow, budgetLeft }) {
+  if (item.status === 'pending') return ['chip-learn', 'Felülvizsgálat alatt'];
+  if (item.status === 'rejected') return ['chip-bad', 'Elutasítva'];
   if (item.status !== 'published') return ['chip-muted', 'Piszkozat'];
   if (item.on === false || parentOff) return ['chip-muted', 'Kikapcsolva'];
   if (item.review?.status === 'rejected') return ['chip-bad', 'Elutasítva'];

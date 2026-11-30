@@ -55,3 +55,17 @@
 - **Szabályok**: diák csak piszkozatot és ütemezett posztot írhat, a közzétett posztot nem szerkesztheti, `organic`/`publishedDay`/`q` mezőt nem állíthat.
 - **Ellenőrzés**: `npm test` 42/42. Emulátorban böngészőben: három poszt (FB kép ma 18:00, Reels holnap 19:00, IG szöveg hajnali 3:00), két nap léptetés – a Reels érte el a legtöbb embert, a hajnali a legkevesebbet; Statisztikák, havi és lista nézet, húzásos átütemezés; szabályok (közzétett poszt szerkesztése, kamu eredmény, közzétett állapot létrehozása tiltva). Élesben a demófiókkal: poszt ütemezése ma, egy nap léptetése, statisztika – működik; utána a demó nullázva. **Nem próbáltam**: CSV megnyitása Excelben, körhinta 5 képpel, telefonos húzás (érintéssel a húzás nem működik, ott a szerkesztésben lehet napot váltani).
 - Következik: F5 – MI.
+
+## F5 – MI (2026-11-30) · kész
+
+- **Claude** (`claude-opus-5-5`, `@anthropic-ai/sdk`), kulcs a Secret Managerben (András állította be, az értéket senki nem látta). Kötött JSON-séma, tartalék modell elutasításra, minden kimenet ellenőrzés után kerül mentésre (`functions/ai/schemas.js`), a promptok verziózottak (`functions/ai/prompts.js`, `v1-2026-11-30`).
+- **Felülvizsgálat + kreatív-értékelés** (`onAdWritten`): a közzétett hirdetés „Felülvizsgálat alatt” állapotba kerül; egy hívás ellenőrzi a 7 szabályt (`functions/ai/policies.js`) és pontoz 6 szempont szerint; a `Q`-t a kód számolja súlyozott átlagból; elutasításnál a szabály és az ok látszik, javítás után újraküldhető. Gyorsítótár azonos kreatívra. A kép base64-ként megy (az emulátor helyi URL-jét az API nem éri el – ez derült ki az első valódi hívásnál).
+- **Posztpontozás** (`onPostWritten`) ütemezéskor; „Minőség” oszlop a Tartalomban.
+- **Kampányértékelés** (`debrief` callable): a jelentésben „Kampányértékelés kérése”; csak a bemeneti számokra hivatkozhat (`checkDebrief`, egy újrapróba).
+- **Hozzászólások és üzenetek** (`onDayCreated`) + **Beérkezett üzenetek** oldal, válaszpontozás (`onInboxWritten`); a közösségi szorzó az organikus elérést módosítja. Az első valódi próbán minden hozzászólás ugyanolyan lett („Réka”, vásárlási szándék) – ezért most a kód választja a szerzőt, szándékot és célpontot, a modell csak a szöveget írja, a korábbiakat megkapva.
+- **Feladat-generálás** (`generateAssignment`, csak tanár): a modell kitöltött sémájából `toAssignment` épít érvényes piacot; a felület az F6-ban.
+- **Napi keret**: diákonként 40, osztályonként 600 hívás/nap (`settings/sim` felülírja); elfogyott keretnél átlagos minőség és felirat.
+- **Emulátor**: `functions/.env.local` `SMS_FAKE_AI=1` – kamu MI, költség nélkül (alapértelmezés a gépen).
+- **Infra**: Eventarc service agent szerep (az első trigger-telepítéshez kellett), secret-hozzáférés a compute fióknak.
+- **Ellenőrzés**: `npm test` 51/51 (sémák, Q-számítás, debrief-számellenőrzés, kommentslotok, közösségi szorzó, feladat-konverzió, kamu MI). Valódi MI-vel emulátorban: „Te is túlsúlyos vagy?…” → elutasítva (személyes tulajdonság), konkrét magyar pontindoklások (a képet is látta); jó hirdetés publikálva; 8 nap hozzászólásai változatosak; válasz pontozása 8,4/10 hasznos visszajelzéssel; kampányértékelés helyes számokkal; feladat-generálás 22 mp alatt kitalált virágbolttal. Élesben: demófiókkal hirdetés felülvizsgálata és pontozása (publikálva, Q 0,48), utána a demó nullázva. **Nem próbáltam élesben**: hozzászólás-generálást, válaszpontozást és debriefet (emulátorban a valódi MI-vel igen).
+- Következik: F6 – tanári felület.

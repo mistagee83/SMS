@@ -31,12 +31,13 @@ export function renderContent(el, ctx) {
     <section class="panel">
       <div class="level-tabs" role="tablist" aria-label="Szűrés">${tabs.map(([k, l]) => `<button class="level-tab" role="tab" type="button" data-f="${k}" aria-selected="${contentView.filter === k}">${l}<span class="count">${k === 'all' ? state.posts.length : state.posts.filter((p) => p.status === k).length}</span></button>`).join('')}</div>
       <div class="table-wrap">${posts.length ? `<table class="data"><thead><tr>
-        <th>Poszt</th><th>Felület</th><th>Időpont</th><th>Állapot</th>
+        <th>Poszt</th><th>Felület</th><th>Időpont</th><th>Állapot</th><th class="r">Minőség${info('creative')}</th>
         <th class="r">Elérés${info('organic-reach')}</th><th class="r">Interakciók${info('engagements')}</th><th class="r">Interakciós arány${info('engagement-rate')}</th><th></th></tr></thead><tbody>
         ${posts.map((p) => { const [chip, label] = POST_STATUS[p.status] ?? POST_STATUS.draft; const o = p.organic; const editable = can && p.status !== 'published';
           return `<tr><td><div style="display:flex;gap:10px;align-items:center">${thumb(p)}<div class="cell-name" style="min-width:180px"><span>${esc(excerpt(p) || 'Szöveg nélkül')}</span><small>${esc(typeLabel(p))}</small></div></div></td>
             <td>${esc(surfaceLabel(p))}</td><td class="num">${huDate(dateOf(market, p.day))} ${esc(p.time ?? '')}</td>
             <td><span class="chip ${chip}">${label}</span></td>
+            <td class="r num" title="${esc(p.qDetail ? Object.values(p.qDetail).map((d) => `${d.score}/10 – ${d.reason}`).join(' · ') : '')}">${typeof p.q === 'number' ? `${Math.round(p.q * 100)}%` : p.status === 'scheduled' ? 'Értékelés…' : '–'}</td>
             <td class="r num">${o ? show.int(o.reach) : '–'}</td><td class="r num">${o ? show.int(o.engagements) : '–'}</td>
             <td class="r num">${o?.reach ? show.pct(o.engagements / o.reach) : '–'}</td>
             <td class="r" style="white-space:nowrap">${editable ? `<button class="btn btn-text btn-sm" type="button" data-edit="${p.id}">${icon('edit')}<span>Szerkesztés</span></button>` : ''}

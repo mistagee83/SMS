@@ -1,6 +1,6 @@
 # SMS – Social Marketing Simulator · Specifikáció
 
-Állapot: **F4 kész (2026-11-30)** – élesben: https://smsimulator.web.app; következik az F5. Minden döntés itt van; a `CLAUDE.md` csak a munkaszabályokat rögzíti.
+Állapot: **F5 kész (2026-11-30)** – élesben: https://smsimulator.web.app; következik az F6. Minden döntés itt van; a `CLAUDE.md` csak a munkaszabályokat rögzíti.
 A még *(javaslat)* jelölésű két apró pont (4.3 hasonmás közönség, 11. adatmegőrzés) a saját fázisában dől el.
 
 ---
@@ -215,6 +215,16 @@ Ahol a fenti leírás nem mondott számot vagy szabályt, a motor így dönt (mi
 
 Szolgáltató: **Claude (Anthropic API)** (András döntése, 2026-11-30; a Gemini API feltételei a 18 év alattiak által használt appokat tiltják). Modell: `claude-opus-5-5`, a hivatalos `@anthropic-ai/sdk` csomaggal a functionsben (telepítés az F5-ben), szerveroldali tartalék-modellel (`fallbacks`) elutasítás esetére. A kötött kimenet structured outputs (`output_config.format`) JSON-sémával. Csak Cloud Functionből, kötött JSON-sémájú kimenettel; a promptok verziózott fájlok (`functions/prompts/`). Minden kimenet sémaellenőrzésen megy át mentés előtt; hibánál a modell egy semleges alapértéket használ (`Q = 0,5`) és ezt jelzi a felületen.
 
+### 7.0 Megvalósítás (F5, 2026-11-30)
+
+- Egy hívás = egy `client.beta.messages.create` a `claude-opus-5-5` modellel, `output_config.format` JSON-sémával, `fallbacks: "default"` (`server-side-fallback-2026-07-01`) elutasítás esetére; erőfeszítés: pontozás, kommentek, válaszpontozás `low`, debrief és feladat-generálás `medium`. Kulcs: Secret Manager `ANTHROPIC_API_KEY` (a repóba nem kerül).
+- A kép a Storage-ból base64-ként megy a modellnek (nem nyilvános URL-ként).
+- A hirdetés közzétételkor `pending` állapotba kerül; a `onAdWritten` trigger egy hívással felülvizsgál és pontoz, majd `published` vagy `rejected` lesz. Azonos kreatív (tartalom-hash) eredménye gyorsítótárból jön (`creativeScores`). A poszt ütemezéskor kap pontszámot (`onPostWritten`), felülvizsgálat nélkül.
+- Hozzászólások: a nap lefutása után (`onDayCreated`) a kód választja ki a célpontot, a szerzőt (kitalált név + kezdőbetű, ismétlés nélkül), a szándékot (kérdés 32%, dicséret 24%, vásárlási szándék 18%, panasz 18%, troll 8%) és a formát; a modell csak a szöveget írja, és megkapja a korábbi hozzászólásokat, hogy ne ismételjen. Napi 1–5 darab az interakciók arányában.
+- Válaszpontozás: hangnem és segítőkészség a modelltől, gyorsaság a szimulált napokból (aznap/másnap 10, 2. nap 7, 3. nap 4, később 1); összpontszám 0,35·hangnem + 0,45·segítőkészség + 0,2·gyorsaság. A „közösségi szorzó” (jó válaszok átlaga ±5%, 2 napnál régebben megválaszolatlan hozzászólásonként −2%, legfeljebb −10%) az organikus elérést módosítja.
+- Hiba vagy elfogyott keret esetén a hirdetés átlagos minőséggel (`Q = 0,5`) fut, és a felület ezt kiírja.
+- Emulátorban a `functions/.env.local` `SMS_FAKE_AI=1` sora kamu MI-t kapcsol (determinisztikus válaszok, költség nélkül); a valódi kulcsot az emulátor a Secret Managerből olvassa, ha nincs kikapcsolva.
+
 ### 7.1 Kreatív-értékelés → `Q`
 
 Bemenet: a hirdetés vagy poszt szövegei, CTA, formátum, elhelyezések, a kép rövid leírása (a képet is megkapja), a feladat briefje és personája, a kampány célja.
@@ -293,11 +303,12 @@ Saját, új Firebase-projekt (András döntése, 2026-11-30): elkülönül a ker
 - `workspaces/{id}/sim/state`: a motor állapota (tanulás, kumulált megjelenítések, előző napi eredmények) – csak function írja
 - `workspaces/{id}/posts/{postId}`: surface (fb|ig), kind (post|story|reels), type (image|carousel|text|story|reels), text, media[{path,url}], link, hashtags, location, topic, day (napindex), time ("18:00"), hour, video{length, note}, status (draft|scheduled|published), publishedDay, q, qDetail{}, organic{reach, engagements, reactions, comments, shares, saves, newFollowers} – a `published` állapotot, a `publishedDay`-t és az `organic`-ot csak `advanceDay` írja; közzétett poszt nem szerkeszthető
 - `workspaces/{id}/audiences/{id}`: name, targeting{}
-- `workspaces/{id}/campaigns/{id}`, `…/adsets/{id}`, `…/ads/{id}`: a 4.2 mezői, on, status (draft|published), review{} és q (csak function); az adsets campaignId-t, az ads campaignId-t és adsetId-t tárol, a start/end a feladat napindexe. Csak a közzétett elem fut a szimulációban.
+- `workspaces/{id}/campaigns/{id}`, `…/adsets/{id}`, `…/ads/{id}`: a 4.2 mezői, on, status (kampány, sorozat: draft|published; hirdetés: draft|pending|published|rejected – a diák csak draft/pending állapotot ír, a `by` mezőben a saját uid-jával; a felülvizsgálat teszi published/rejected állapotba), review{status, policyId, reason, note} és q, qDetail (csak function); az adsets campaignId-t, az ads campaignId-t és adsetId-t tárol, a start/end a feladat napindexe. Csak a közzétett elem fut a szimulációban.
 - `workspaces/{id}/days/{yyyy-mm-dd}`: day, date, rows{campaigns, adsets, ads} (napi számok, a 6.7 tényezők és hirdetéssorozatonként a lebontás kor, nem, elhelyezés szerint), totals – **csak function írja** (`advanceDay`)
-- `workspaces/{id}/inbox/{id}`: kind (comment|message), refId, author, text, simDay, reply{text, simDay, score}
+- `workspaces/{id}/inbox/{id}`: kind (comment|message), intent, refType (post|ad), refId, refText, author, text, simDay, date, reply{text, simDay, by, at, score, tone, helpfulness, speed, feedback} – a hozzászólást a function írja, a diák egyszer válaszol (`reply.text`), a pontszámot a function írja
+- `workspaces/{id}/debriefs/{campaignId}`: summary, strengths[], improvements[{problem, step}], restart, simDay, promptVersion – csak function
 - `creativeScores/{hash}`: q, detail{}, promptVersion, createdAt – csak function
-- `aiUsage/{uid_yyyymmdd}`: count – csak function
+- `aiUsage/{uid}_{yyyy-mm-dd}` és `aiUsage/class_{classId}_{yyyy-mm-dd}`: count – a napi MI-keret (7.6), csak function
 - `loginAttempts/{username}`: failures[] (időbélyegek), updatedAt – a diákbelépés zárolása (11.), csak function
 - Storage: `workspaces/{id}/media/…` (feltöltött képek, WebP-re konvertálva, max. 2 MB), `templates/…` (képtár)
 

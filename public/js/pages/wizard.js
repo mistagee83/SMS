@@ -437,15 +437,19 @@ export function openWizard(ctx, opts) {
       }
       if (writes.has('ad')) {
         const ad = d.ad;
+        // Ads go to review (SPEC 4.4): the server publishes or rejects them.
+        const adStatus = target === 'draft' && !wasPublished ? 'draft' : 'pending';
         const a = {
           name: ad.name.trim(), format: ad.format, media: ad.media, video: VIDEO(ad.format) ? ad.video : null,
           primaryText: ad.primaryText, headline: ad.headline, description: ad.description, cta: ad.cta, url: ad.url, utm: ad.utm,
-          on: ad.on !== false, campaignId: ids.campaign, adsetId: ids.adset, status,
+          on: ad.on !== false, campaignId: ids.campaign, adsetId: ids.adset, status: adStatus, by: ctx.uid,
         };
         if (ids.ad) await store.update('ads', ids.ad, a); else ids.ad = await store.add('ads', a);
       }
       close();
-      toast(status === 'published' ? (editing ? 'Mentve.' : 'Közzétéve. A „Következő nap” gombbal indul a szimuláció.') : 'Piszkozat mentve.');
+      toast(status !== 'published' ? 'Piszkozat mentve.'
+        : writes.has('ad') ? 'Beküldve felülvizsgálatra. Néhány másodperc, és látod az eredményét a Hirdetések fülön.'
+        : (editing ? 'Mentve.' : 'Közzétéve.'));
     } catch (err) {
       saving = false; draw();
       toast('A mentés nem sikerült. Ellenőrizd az internetkapcsolatot, és próbáld újra.');

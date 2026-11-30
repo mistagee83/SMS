@@ -182,7 +182,7 @@ export function openComposer(ctx, opts = {}) {
       surface: p.surface, kind: p.kind, type: p.kind === 'post' ? p.type : p.kind, text: p.kind === 'story' ? '' : p.text,
       media: needsMedia() ? p.media : [], link: p.surface === 'fb' ? p.link : '', hashtags: p.surface === 'ig' ? p.hashtags : '',
       location: p.location, topic: p.topic, day: p.day, time: p.time, hour: hour(),
-      video: p.kind === 'reels' ? p.video : null, status: sv.dataset.save,
+      video: p.kind === 'reels' ? p.video : null, status: sv.dataset.save, by: ctx.uid,
     };
     try {
       if (existing) await store.update('posts', existing.id, data); else await store.add('posts', data);
