@@ -7,7 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "serve": "node scripts/serve.mjs",
+    "serve": "node scripts/sync-engines.mjs && node scripts/serve.mjs",
     "test": "node --test tests/*.test.mjs",
     "emulators": "node scripts/sync-engines.mjs && firebase emulators:start --only auth,firestore,functions,storage",
     "dev:seed": "node scripts/dev-seed.mjs",

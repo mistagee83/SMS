@@ -13,6 +13,8 @@ import { buildTree, stepsToRun, postsForDay } from './lib/tree.js';
 import { simulateDay, organicDay, dateOf } from './engines/sim/index.js';
 import { communityFactor } from './ai/schemas.js';
 export { onAdWritten, onPostWritten, debrief, onDayCreated, onInboxWritten, generateAssignment } from './ai-functions.js';
+export { createClass, createStudents, resetStudentPassword, deleteStudent, deleteClass, publishAssignment, submitWorkspace } from './teacher.js';
+import { refreshSummary } from './teacher.js';
 
 initializeApp();
 setGlobalOptions({ region: 'europe-west1', maxInstances: 10 });
@@ -57,6 +59,12 @@ export const studentSignIn = onCall(async (req) => {
  * are updated in one transaction, so two members clicking at once cannot run the same day twice.
  */
 export const advanceDay = onCall({ memory: '512MiB', timeoutSeconds: 120 }, async (req) => {
+  const out = await runDays(req);
+  try { await refreshSummary(String(req.data?.workspaceId ?? '')); } catch { /* the teacher's table catches up next time */ }
+  return out;
+});
+
+async function runDays(req) {
   const uid = req.auth?.uid;
   if (!uid || req.auth.token.role !== 'student') refuse('not-allowed');
   const wsId = String(req.data?.workspaceId ?? '');
@@ -115,4 +123,4 @@ export const advanceDay = onCall({ memory: '512MiB', timeoutSeconds: 120 }, asyn
     });
     return { simDay, simDate: dateOf(market, simDay), spent, budgetLeft, ran: n };
   });
-});
+}

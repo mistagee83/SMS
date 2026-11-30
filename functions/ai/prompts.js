@@ -3,7 +3,7 @@
 import { POLICIES } from './policies.js';
 import { SCORE_KEYS, SCORE_LABELS } from './schemas.js';
 
-export const PROMPT_VERSION = 'v3-2026-11-30';
+export const PROMPT_VERSION = 'v4-2026-11-30';
 
 const OBJ = { awareness: 'Ismertség', traffic: 'Forgalom', engagement: 'Interakció', leads: 'Potenciális ügyfelek', app: 'Alkalmazás-promóció', sales: 'Értékesítés' };
 const HU_RULES = 'Write every text field in Hungarian, in plain, friendly sentences a 16-year-old vocational student understands. No emojis, no exclamation marks. Address the student informally (te).';
@@ -104,7 +104,8 @@ export function assignmentRequest({ input }) {
   const system = [
     'You design a realistic practice task for a Hungarian vocational marketing class, set in a fictional country with fictional towns.',
     'Invent a small local business, a short brief (3–4 sentences, what they sell, the goal, the budget and time frame), and the market parameters as asked.',
-    'Town names must be invented Hungarian-sounding names (e.g. Kalászd, Révhalom), never real towns. The business name must be invented.',
+    'Town names must be invented Hungarian-sounding names, never real towns, and new ones each time (do not use Kalászd, Révhalom, Dunavár, Napkút or Tölgyesd). The business name must be invented.',
+    'A local business (shop, salon, restaurant, gym, service) sits in a small or mid-size town: home_region share_percent 3–8, plus one big city of 25–40% and 2–4 other towns. An online or national business (webshop, app, nationwide service) has no strong home: give every town a persona_weight of 6–10.',
     'Give 4–6 towns (home_region is one of them, the business is there), and 10–14 interests: about 6 that fit the business and 4–6 unrelated ones (e.g. football, video games), so students can make targeting mistakes. Give persona_cells for all 12 age × gender groups.',
     'Shares are percentages of the national adult population (an interest typically 3–20%). persona weights: 0–10, how well a group fits the ideal customer. active_hours: 4–8 hours of the day when the audience is online. weekday_conversion_percent: 7 values, Monday first, around 100.',
     HU_RULES,

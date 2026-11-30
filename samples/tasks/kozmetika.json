@@ -1,0 +1,157 @@
+{
+  "id": "kozmetika",
+  "title": "Lilaszín szalon: új vendégek a nyáron",
+  "company": "Lilaszín Szépségszalon",
+  "brief": "A Lilaszín Szépségszalon tisztító és hidratáló arckezeléseket kínál, és az első alkalomra 25 százalékos kedvezményt ad azoknak, akik online foglalnak időpontot. A cél, hogy minél több új érdeklődő kérjen időpontot a weboldalon keresztül, ezért a hirdetésekkel a kedvezményes ajánlatot kell népszerűsíteni. A keretösszeg 50 000 Ft, a kampány 14 napig fut, és a helyi vendégkört kell elsősorban megszólítani.",
+  "goal": "leads",
+  "startDate": "2026-03-09",
+  "budget": 50000,
+  "days": 14,
+  "competition": 1,
+  "season": [],
+  "weekdayConversion": [
+    0.95,
+    1.02,
+    0.98,
+    1.05,
+    1.1,
+    1.2,
+    0.8
+  ],
+  "regions": {
+    "Lábodalmas": 0.146,
+    "Fehérhegyalja": 0.697,
+    "Kisdelőc": 0.085,
+    "Ürmösfalva": 0.072
+  },
+  "population": [
+    {
+      "age": "18-24",
+      "gender": "f",
+      "size": 312000
+    },
+    {
+      "age": "18-24",
+      "gender": "m",
+      "size": 288000
+    },
+    {
+      "age": "25-34",
+      "gender": "f",
+      "size": 572000
+    },
+    {
+      "age": "25-34",
+      "gender": "m",
+      "size": 528000
+    },
+    {
+      "age": "35-44",
+      "gender": "f",
+      "size": 650000
+    },
+    {
+      "age": "35-44",
+      "gender": "m",
+      "size": 600000
+    },
+    {
+      "age": "45-54",
+      "gender": "f",
+      "size": 572000
+    },
+    {
+      "age": "45-54",
+      "gender": "m",
+      "size": 528000
+    },
+    {
+      "age": "55-64",
+      "gender": "f",
+      "size": 494000
+    },
+    {
+      "age": "55-64",
+      "gender": "m",
+      "size": 456000
+    },
+    {
+      "age": "65+",
+      "gender": "f",
+      "size": 560000
+    },
+    {
+      "age": "65+",
+      "gender": "m",
+      "size": 440000
+    }
+  ],
+  "interests": {
+    "arcápolás és bőrápolás": 0.145,
+    "smink": 0.11,
+    "természetes kozmetikumok": 0.062,
+    "wellness és masszázs": 0.098,
+    "szépségápolás a közösségi médiában": 0.075,
+    "körömépítés és manikűr": 0.083,
+    "labdarúgás": 0.12,
+    "videojátékok": 0.095,
+    "motorsport": 0.041,
+    "horgászat": 0.053,
+    "társasjáték": 0.06
+  },
+  "persona": {
+    "cells": {
+      "18-24|f": 0.9,
+      "18-24|m": 0.2,
+      "25-34|f": 1,
+      "25-34|m": 0.3,
+      "35-44|f": 0.9,
+      "35-44|m": 0.2,
+      "45-54|f": 0.8,
+      "45-54|m": 0.2,
+      "55-64|f": 0.6,
+      "55-64|m": 0.1,
+      "65+|f": 0.3,
+      "65+|m": 0
+    },
+    "interests": {
+      "arcápolás és bőrápolás": 0.9,
+      "smink": 0.8,
+      "természetes kozmetikumok": 0.8,
+      "wellness és masszázs": 0.7,
+      "szépségápolás a közösségi médiában": 0.6,
+      "körömépítés és manikűr": 0.6,
+      "labdarúgás": 0.1,
+      "videojátékok": 0,
+      "motorsport": 0.1,
+      "horgászat": 0.1,
+      "társasjáték": 0.2
+    },
+    "regions": {
+      "Lábodalmas": 1,
+      "Fehérhegyalja": 0.6,
+      "Kisdelőc": 0.5,
+      "Ürmösfalva": 0.4
+    }
+  },
+  "product": {
+    "price": 12900,
+    "landingQuality": 0.6,
+    "offerStrength": 0.7
+  },
+  "organic": {
+    "followers": {
+      "fb": 1800,
+      "ig": 2300
+    },
+    "activeHours": [
+      7,
+      12,
+      18,
+      19,
+      20,
+      21
+    ]
+  },
+  "landingUrl": "https://www.lilaszin-szepseg.hu/idopont"
+}

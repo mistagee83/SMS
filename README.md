@@ -9,7 +9,7 @@ Iskolai, nem kereskedelmi használatra. Nem kapcsolódik a Metához, a Facebookh
 
 Élesben: https://smsimulator.web.app (Firebase-projekt `smsimulator`).
 
-Állapot: F5 kész (2026-11-30), következik az F6 (tanári felület).
+Állapot: F6 kész (2026-11-30), következik az F7 (végigpróba egy valódi órán).
 
 MI: Claude Haiku 5.5 (`claude-haiku-5-5`; mérés: `docs/ai-eval/`), kulcs a Secret Managerben (`firebase functions:secrets:set ANTHROPIC_API_KEY`). Emulátorban költség nélkül: `functions/.env.local` → `SMS_FAKE_AI=1`.
 

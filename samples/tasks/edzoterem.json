@@ -1,0 +1,160 @@
+{
+  "id": "edzoterem",
+  "title": "Kőacél Edzőterem leadgyűjtő kampány",
+  "company": "Kőacél Edzőterem",
+  "brief": "A Kőacél Edzőterem új havi bérletet és egy ingyenes első edzést kínál azoknak, akik még nem jártak nála. A cél, hogy minél több érdeklődő hagyja itt az elérhetőségét, vagyis leadeket gyűjts a Facebookon és az Instagramon. A keretünk 60 000 Ft és 14 nap, úgyhogy te döntöd el, kiket és mikor célzol meg.",
+  "goal": "leads",
+  "startDate": "2026-03-09",
+  "budget": 60000,
+  "days": 14,
+  "competition": 1,
+  "season": [],
+  "weekdayConversion": [
+    1.1,
+    0.95,
+    1,
+    1.05,
+    1.15,
+    0.9,
+    0.7
+  ],
+  "regions": {
+    "Lendvárad": 0.694,
+    "Kőrévfalva": 0.122,
+    "Háromkerek": 0.082,
+    "Sárberek": 0.102
+  },
+  "population": [
+    {
+      "age": "18-24",
+      "gender": "f",
+      "size": 312000
+    },
+    {
+      "age": "18-24",
+      "gender": "m",
+      "size": 288000
+    },
+    {
+      "age": "25-34",
+      "gender": "f",
+      "size": 572000
+    },
+    {
+      "age": "25-34",
+      "gender": "m",
+      "size": 528000
+    },
+    {
+      "age": "35-44",
+      "gender": "f",
+      "size": 650000
+    },
+    {
+      "age": "35-44",
+      "gender": "m",
+      "size": 600000
+    },
+    {
+      "age": "45-54",
+      "gender": "f",
+      "size": 572000
+    },
+    {
+      "age": "45-54",
+      "gender": "m",
+      "size": 528000
+    },
+    {
+      "age": "55-64",
+      "gender": "f",
+      "size": 494000
+    },
+    {
+      "age": "55-64",
+      "gender": "m",
+      "size": 456000
+    },
+    {
+      "age": "65+",
+      "gender": "f",
+      "size": 560000
+    },
+    {
+      "age": "65+",
+      "gender": "m",
+      "size": 440000
+    }
+  ],
+  "interests": {
+    "fitneszedzés": 0.12,
+    "súlyzós edzés": 0.08,
+    "futás": 0.09,
+    "táplálkozás és diéta": 0.14,
+    "egészséges életmód": 0.16,
+    "jóga és nyújtás": 0.07,
+    "labdarúgás": 0.18,
+    "videojátékok": 0.15,
+    "online társasjátékok": 0.06,
+    "autós versenyzés": 0.05,
+    "kertészkedés": 0.11,
+    "horgászat": 0.09
+  },
+  "persona": {
+    "cells": {
+      "18-24|f": 0.8,
+      "18-24|m": 0.9,
+      "25-34|f": 0.9,
+      "25-34|m": 0.9,
+      "35-44|f": 0.7,
+      "35-44|m": 0.7,
+      "45-54|f": 0.5,
+      "45-54|m": 0.4,
+      "55-64|f": 0.3,
+      "55-64|m": 0.2,
+      "65+|f": 0.1,
+      "65+|m": 0.1
+    },
+    "interests": {
+      "fitneszedzés": 1,
+      "súlyzós edzés": 0.9,
+      "futás": 0.8,
+      "táplálkozás és diéta": 0.8,
+      "egészséges életmód": 0.7,
+      "jóga és nyújtás": 0.6,
+      "labdarúgás": 0.1,
+      "videojátékok": 0,
+      "online társasjátékok": 0.1,
+      "autós versenyzés": 0.1,
+      "kertészkedés": 0.2,
+      "horgászat": 0.1
+    },
+    "regions": {
+      "Lendvárad": 0.6,
+      "Kőrévfalva": 1,
+      "Háromkerek": 0.8,
+      "Sárberek": 0.7
+    }
+  },
+  "product": {
+    "price": 12990,
+    "landingQuality": 0.6,
+    "offerStrength": 0.7
+  },
+  "organic": {
+    "followers": {
+      "fb": 1800,
+      "ig": 950
+    },
+    "activeHours": [
+      6,
+      7,
+      12,
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  "landingUrl": "https://www.koacel-edzoterem.hu/berlet"
+}

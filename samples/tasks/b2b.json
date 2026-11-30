@@ -1,0 +1,159 @@
+{
+  "id": "b2b",
+  "title": "Havi könyvelési csomag kisvállalkozásoknak: leadgyűjtés 14 nap alatt",
+  "company": "Mérlegpont Könyvelőiroda Bt.",
+  "brief": "A Mérlegpont Könyvelőiroda havi könyvelési csomagot kínál egyéni vállalkozóknak és kft-knek, a bérszámfejtéssel és az adóbevallással együtt. Te a kampányban azt a célt kapod, hogy minél több érdeklődő vállalkozó hagyja meg az elérhetőségét a honlapon egy ingyenes ajánlatkérő űrlapon. A teljes költségkeret 60000 Ft, a kampány 14 napig fut, és a cél kifejezetten a leadek száma. Válaszd ki, kiket célzol meg, és gondold át, melyik városban mennyi érdeklődőre számítasz.",
+  "goal": "leads",
+  "startDate": "2026-03-09",
+  "budget": 60000,
+  "days": 14,
+  "competition": 1,
+  "season": [],
+  "weekdayConversion": [
+    1.08,
+    1.04,
+    1.01,
+    0.97,
+    0.93,
+    0.78,
+    0.62
+  ],
+  "regions": {
+    "Ludasmező": 0.11,
+    "Zöldvásárhely": 0.64,
+    "Bodorfalva": 0.16,
+    "Csillagrét": 0.09
+  },
+  "population": [
+    {
+      "age": "18-24",
+      "gender": "f",
+      "size": 312000
+    },
+    {
+      "age": "18-24",
+      "gender": "m",
+      "size": 288000
+    },
+    {
+      "age": "25-34",
+      "gender": "f",
+      "size": 572000
+    },
+    {
+      "age": "25-34",
+      "gender": "m",
+      "size": 528000
+    },
+    {
+      "age": "35-44",
+      "gender": "f",
+      "size": 650000
+    },
+    {
+      "age": "35-44",
+      "gender": "m",
+      "size": 600000
+    },
+    {
+      "age": "45-54",
+      "gender": "f",
+      "size": 572000
+    },
+    {
+      "age": "45-54",
+      "gender": "m",
+      "size": 528000
+    },
+    {
+      "age": "55-64",
+      "gender": "f",
+      "size": 494000
+    },
+    {
+      "age": "55-64",
+      "gender": "m",
+      "size": 456000
+    },
+    {
+      "age": "65+",
+      "gender": "f",
+      "size": 560000
+    },
+    {
+      "age": "65+",
+      "gender": "m",
+      "size": 440000
+    }
+  ],
+  "interests": {
+    "Kisvállalkozás-vezetés": 0.06,
+    "Adózás és számlázás": 0.09,
+    "Egyéni vállalkozók hírei": 0.04,
+    "Pénzügyi tanácsadás": 0.11,
+    "Üzleti hálózatok és networking": 0.05,
+    "Vállalkozói támogatások és pályázatok": 0.07,
+    "Labdarúgás": 0.18,
+    "Videojátékok": 0.14,
+    "Főzés és receptek": 0.16,
+    "Utazás": 0.12,
+    "Kertészkedés": 0.09,
+    "Divat és ruházat": 0.13
+  },
+  "persona": {
+    "cells": {
+      "18-24|f": 0.1,
+      "18-24|m": 0.1,
+      "25-34|f": 0.6,
+      "25-34|m": 0.7,
+      "35-44|f": 0.8,
+      "35-44|m": 0.9,
+      "45-54|f": 0.9,
+      "45-54|m": 1,
+      "55-64|f": 0.6,
+      "55-64|m": 0.7,
+      "65+|f": 0.2,
+      "65+|m": 0.2
+    },
+    "interests": {
+      "Kisvállalkozás-vezetés": 1,
+      "Adózás és számlázás": 0.9,
+      "Egyéni vállalkozók hírei": 0.9,
+      "Pénzügyi tanácsadás": 0.7,
+      "Üzleti hálózatok és networking": 0.8,
+      "Vállalkozói támogatások és pályázatok": 0.8,
+      "Labdarúgás": 0.1,
+      "Videojátékok": 0,
+      "Főzés és receptek": 0.1,
+      "Utazás": 0.2,
+      "Kertészkedés": 0.1,
+      "Divat és ruházat": 0.2
+    },
+    "regions": {
+      "Ludasmező": 1,
+      "Zöldvásárhely": 0.6,
+      "Bodorfalva": 0.7,
+      "Csillagrét": 0.5
+    }
+  },
+  "product": {
+    "price": 39000,
+    "landingQuality": 0.4,
+    "offerStrength": 0.5
+  },
+  "organic": {
+    "followers": {
+      "fb": 1240,
+      "ig": 315
+    },
+    "activeHours": [
+      7,
+      8,
+      12,
+      13,
+      18,
+      20
+    ]
+  },
+  "landingUrl": "https://www.merlegpont-konyveles.hu/csomagok"
+}

@@ -37,3 +37,4 @@ public/engines/
 
 # Local credentials written by scripts
 *.local.txt
+public/templates/

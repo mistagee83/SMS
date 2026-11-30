@@ -58,8 +58,12 @@ service cloud.firestore {
 
     match /workspaces/{wsId} {
       allow read: if isTeacher() || (isStudent() && request.auth.uid in resource.data.memberUids);
-      allow update: if canEdit(wsId)
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['page', 'updatedAt']);
+      allow update: if (canEdit(wsId)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['page', 'updatedAt']))
+        // The teacher grades and reopens (SPEC 8.3, 9.7).
+        || (isTeacher()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['grade', 'status', 'updatedAt'])
+          && request.resource.data.status in ['active', 'submitted', 'reopened']);
       allow create, delete: if false;
 
       // Posts (SPEC 5.): students write drafts and scheduled posts; advanceDay publishes them and writes the

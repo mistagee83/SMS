@@ -1,0 +1,163 @@
+{
+  "id": "alkalmazas",
+  "title": "Listavarázs app-kampány Gyöngyhércről",
+  "company": "Listavarázs Stúdió Kft.",
+  "brief": "A Listavarázs Stúdió ingyenes bevásárlólista- és receptappot fejleszt, amely a receptekből automatikusan összeállítja a bevásárlólistát, és szól, ha a kedvenc termékei akciósak. Az a céljuk, hogy minél többen telepítsék az appot, ezért app-telepítésekre szóló hirdetéseket szeretnének futtatni. A teljes keretük 60000 Ft, és a kampánynak 14 nap alatt kell lefutnia. Te dolgozd ki, kiknek, hol és mikor mutassuk a hirdetést, hogy a pénz a leginkább érdeklődőkhöz jusson el.",
+  "goal": "app",
+  "startDate": "2026-03-09",
+  "budget": 60000,
+  "days": 14,
+  "competition": 1,
+  "season": [],
+  "weekdayConversion": [
+    1.04,
+    0.98,
+    0.95,
+    1.01,
+    1.08,
+    1.12,
+    0.82
+  ],
+  "regions": {
+    "Szelidvár": 0.653,
+    "Gyöngyhérc": 0.092,
+    "Tóherce": 0.102,
+    "Hárságfalva": 0.071,
+    "Pelsőd": 0.082
+  },
+  "population": [
+    {
+      "age": "18-24",
+      "gender": "f",
+      "size": 312000
+    },
+    {
+      "age": "18-24",
+      "gender": "m",
+      "size": 288000
+    },
+    {
+      "age": "25-34",
+      "gender": "f",
+      "size": 572000
+    },
+    {
+      "age": "25-34",
+      "gender": "m",
+      "size": 528000
+    },
+    {
+      "age": "35-44",
+      "gender": "f",
+      "size": 650000
+    },
+    {
+      "age": "35-44",
+      "gender": "m",
+      "size": 600000
+    },
+    {
+      "age": "45-54",
+      "gender": "f",
+      "size": 572000
+    },
+    {
+      "age": "45-54",
+      "gender": "m",
+      "size": 528000
+    },
+    {
+      "age": "55-64",
+      "gender": "f",
+      "size": 494000
+    },
+    {
+      "age": "55-64",
+      "gender": "m",
+      "size": 456000
+    },
+    {
+      "age": "65+",
+      "gender": "f",
+      "size": 560000
+    },
+    {
+      "age": "65+",
+      "gender": "m",
+      "size": 440000
+    }
+  ],
+  "interests": {
+    "Főzés és receptek": 0.14,
+    "Bevásárlás és akciók": 0.18,
+    "Egészséges életmód": 0.11,
+    "Háztartás és takarítás": 0.09,
+    "Családi szervezés": 0.08,
+    "Konyhai eszközök": 0.06,
+    "Labdarúgás": 0.12,
+    "Videójátékok": 0.1,
+    "Motorsport": 0.05,
+    "Társasjátékok": 0.07,
+    "Kriptovaluta": 0.04,
+    "Horgászat": 0.06
+  },
+  "persona": {
+    "cells": {
+      "18-24|f": 0.5,
+      "18-24|m": 0.2,
+      "25-34|f": 1,
+      "25-34|m": 0.6,
+      "35-44|f": 0.9,
+      "35-44|m": 0.5,
+      "45-54|f": 0.7,
+      "45-54|m": 0.3,
+      "55-64|f": 0.4,
+      "55-64|m": 0.2,
+      "65+|f": 0.2,
+      "65+|m": 0.1
+    },
+    "interests": {
+      "Főzés és receptek": 1,
+      "Bevásárlás és akciók": 0.9,
+      "Egészséges életmód": 0.8,
+      "Háztartás és takarítás": 0.7,
+      "Családi szervezés": 0.9,
+      "Konyhai eszközök": 0.8,
+      "Labdarúgás": 0.1,
+      "Videójátékok": 0,
+      "Motorsport": 0.1,
+      "Társasjátékok": 0.3,
+      "Kriptovaluta": 0.2,
+      "Horgászat": 0.2
+    },
+    "regions": {
+      "Szelidvár": 0.8,
+      "Gyöngyhérc": 1,
+      "Tóherce": 0.9,
+      "Hárságfalva": 0.6,
+      "Pelsőd": 0.7
+    }
+  },
+  "product": {
+    "price": 100,
+    "landingQuality": 0.6,
+    "offerStrength": 0.5
+  },
+  "organic": {
+    "followers": {
+      "fb": 1800,
+      "ig": 950
+    },
+    "activeHours": [
+      7,
+      8,
+      12,
+      13,
+      18,
+      19,
+      20,
+      21
+    ]
+  },
+  "landingUrl": "https://listavarazs.example.hu/app"
+}

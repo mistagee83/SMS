@@ -1,0 +1,159 @@
+{
+  "id": "autoszerviz",
+  "title": "Tavaszi gumicsere és átvizsgálás a Fehér Tengely szervizben",
+  "company": "Fehér Tengely Autószerviz",
+  "brief": "A Fehér Tengely Autószerviz tavasszal a téli gumik nyári gumira cseréléséhez kínál csomagot, amely tartalmazza az átvizsgálást és a futómű ellenőrzését is. A cél, hogy az emberek online foglaljanak időpontot a honlapon keresztül, vagyis érdeklődőket, azaz leadeket szerezzünk. Neked tíz napod és 40 000 forint hirdetési kereted van, amelyet a helyi és a közeli nagyobb városi közönségre kell elosztanod. Gondold végig, kiknek szól a csomag, és melyik korosztály és érdeklődési kör a legvalószínűbb vásárló.",
+  "goal": "leads",
+  "startDate": "2026-03-09",
+  "budget": 40000,
+  "days": 10,
+  "competition": 1,
+  "season": [],
+  "weekdayConversion": [
+    0.96,
+    1.04,
+    1.01,
+    0.98,
+    1.1,
+    0.85,
+    0.72
+  ],
+  "regions": {
+    "Ködmönös": 0.086,
+    "Keszőpalota": 0.486,
+    "Tarnaláp": 0.2,
+    "Mészhegy": 0.129,
+    "Ludvárd": 0.1
+  },
+  "population": [
+    {
+      "age": "18-24",
+      "gender": "f",
+      "size": 312000
+    },
+    {
+      "age": "18-24",
+      "gender": "m",
+      "size": 288000
+    },
+    {
+      "age": "25-34",
+      "gender": "f",
+      "size": 572000
+    },
+    {
+      "age": "25-34",
+      "gender": "m",
+      "size": 528000
+    },
+    {
+      "age": "35-44",
+      "gender": "f",
+      "size": 650000
+    },
+    {
+      "age": "35-44",
+      "gender": "m",
+      "size": 600000
+    },
+    {
+      "age": "45-54",
+      "gender": "f",
+      "size": 572000
+    },
+    {
+      "age": "45-54",
+      "gender": "m",
+      "size": 528000
+    },
+    {
+      "age": "55-64",
+      "gender": "f",
+      "size": 494000
+    },
+    {
+      "age": "55-64",
+      "gender": "m",
+      "size": 456000
+    },
+    {
+      "age": "65+",
+      "gender": "f",
+      "size": 560000
+    },
+    {
+      "age": "65+",
+      "gender": "m",
+      "size": 440000
+    }
+  ],
+  "interests": {
+    "autótulajdonosok": 0.18,
+    "autóápolás és karbantartás": 0.09,
+    "gumiabroncs és téli-nyári gumi": 0.06,
+    "hosszabb autós túrák és utazás": 0.12,
+    "családi autózás": 0.1,
+    "használtautó-vásárlás": 0.08,
+    "labdarúgás": 0.16,
+    "videojátékok": 0.11,
+    "könyvolvasás": 0.07,
+    "főzés és sütés": 0.13,
+    "jóga": 0.04
+  },
+  "persona": {
+    "cells": {
+      "18-24|f": 0.2,
+      "18-24|m": 0.4,
+      "25-34|f": 0.5,
+      "25-34|m": 0.8,
+      "35-44|f": 0.6,
+      "35-44|m": 1,
+      "45-54|f": 0.6,
+      "45-54|m": 0.9,
+      "55-64|f": 0.4,
+      "55-64|m": 0.6,
+      "65+|f": 0.2,
+      "65+|m": 0.3
+    },
+    "interests": {
+      "autótulajdonosok": 1,
+      "autóápolás és karbantartás": 0.9,
+      "gumiabroncs és téli-nyári gumi": 0.9,
+      "hosszabb autós túrák és utazás": 0.6,
+      "családi autózás": 0.7,
+      "használtautó-vásárlás": 0.6,
+      "labdarúgás": 0.1,
+      "videojátékok": 0,
+      "könyvolvasás": 0.1,
+      "főzés és sütés": 0.1,
+      "jóga": 0
+    },
+    "regions": {
+      "Ködmönös": 1,
+      "Keszőpalota": 0.7,
+      "Tarnaláp": 0.5,
+      "Mészhegy": 0.4,
+      "Ludvárd": 0.3
+    }
+  },
+  "product": {
+    "price": 14900,
+    "landingQuality": 0.6,
+    "offerStrength": 0.7
+  },
+  "organic": {
+    "followers": {
+      "fb": 1800,
+      "ig": 650
+    },
+    "activeHours": [
+      7,
+      8,
+      12,
+      17,
+      18,
+      20
+    ]
+  },
+  "landingUrl": "https://www.feherTengelyszerviz.hu/idopontfoglalas"
+}

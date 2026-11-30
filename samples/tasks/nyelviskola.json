@@ -1,0 +1,163 @@
+{
+  "id": "nyelviskola",
+  "title": "Angol nyelvtanfolyam felnőtteknek Tarnaszélen",
+  "company": "Szitakötő Nyelviskola",
+  "brief": "A Szitakötő Nyelviskola új angol nyelvtanfolyamokat indít felnőtteknek, és az ingyenes szintfelmérőre szeretné csalogatni az érdeklődőket. A célod a minél több jelentkező, vagyis az ajánlatot kérők száma. A hirdetésre 60 000 forint áll rendelkezésed, a kampány 14 napig fut. Te döntöd el, melyik régiókat, csoportokat és érdeklődési köröket célozod meg.",
+  "goal": "leads",
+  "startDate": "2026-03-09",
+  "budget": 60000,
+  "days": 14,
+  "competition": 1,
+  "season": [],
+  "weekdayConversion": [
+    1.05,
+    1.02,
+    1,
+    0.98,
+    0.95,
+    0.9,
+    0.88
+  ],
+  "regions": {
+    "Tarnaszél": 0.125,
+    "Kőrösvár": 0.667,
+    "Mikelény": 0.083,
+    "Ferencsalja": 0.073,
+    "Hegyesd": 0.052
+  },
+  "population": [
+    {
+      "age": "18-24",
+      "gender": "f",
+      "size": 312000
+    },
+    {
+      "age": "18-24",
+      "gender": "m",
+      "size": 288000
+    },
+    {
+      "age": "25-34",
+      "gender": "f",
+      "size": 572000
+    },
+    {
+      "age": "25-34",
+      "gender": "m",
+      "size": 528000
+    },
+    {
+      "age": "35-44",
+      "gender": "f",
+      "size": 650000
+    },
+    {
+      "age": "35-44",
+      "gender": "m",
+      "size": 600000
+    },
+    {
+      "age": "45-54",
+      "gender": "f",
+      "size": 572000
+    },
+    {
+      "age": "45-54",
+      "gender": "m",
+      "size": 528000
+    },
+    {
+      "age": "55-64",
+      "gender": "f",
+      "size": 494000
+    },
+    {
+      "age": "55-64",
+      "gender": "m",
+      "size": 456000
+    },
+    {
+      "age": "65+",
+      "gender": "f",
+      "size": 560000
+    },
+    {
+      "age": "65+",
+      "gender": "m",
+      "size": 440000
+    }
+  ],
+  "interests": {
+    "nyelvtanulás": 0.12,
+    "külföldi utazás": 0.18,
+    "önfejlesztés": 0.1,
+    "munkahelyi karrierfejlesztés": 0.09,
+    "angol nyelvű filmek és sorozatok": 0.14,
+    "nemzetközi munkavégzés": 0.05,
+    "labdarúgás": 0.16,
+    "videójátékok": 0.11,
+    "horgászat": 0.07,
+    "kertészkedés": 0.13,
+    "főzés": 0.15,
+    "kutyatartás": 0.08
+  },
+  "persona": {
+    "cells": {
+      "18-24|f": 0.4,
+      "18-24|m": 0.3,
+      "25-34|f": 0.9,
+      "25-34|m": 0.6,
+      "35-44|f": 1,
+      "35-44|m": 0.7,
+      "45-54|f": 0.8,
+      "45-54|m": 0.5,
+      "55-64|f": 0.5,
+      "55-64|m": 0.3,
+      "65+|f": 0.2,
+      "65+|m": 0.1
+    },
+    "interests": {
+      "nyelvtanulás": 0.9,
+      "külföldi utazás": 0.8,
+      "önfejlesztés": 0.7,
+      "munkahelyi karrierfejlesztés": 0.8,
+      "angol nyelvű filmek és sorozatok": 0.6,
+      "nemzetközi munkavégzés": 0.7,
+      "labdarúgás": 0,
+      "videójátékok": 0.1,
+      "horgászat": 0,
+      "kertészkedés": 0.1,
+      "főzés": 0.2,
+      "kutyatartás": 0.1
+    },
+    "regions": {
+      "Tarnaszél": 1,
+      "Kőrösvár": 0.7,
+      "Mikelény": 0.5,
+      "Ferencsalja": 0.4,
+      "Hegyesd": 0.3
+    }
+  },
+  "product": {
+    "price": 42000,
+    "landingQuality": 0.7,
+    "offerStrength": 0.8
+  },
+  "organic": {
+    "followers": {
+      "fb": 1200,
+      "ig": 450
+    },
+    "activeHours": [
+      7,
+      8,
+      12,
+      13,
+      18,
+      19,
+      20,
+      21
+    ]
+  },
+  "landingUrl": "https://www.szitakoto-nyelviskola.hu/szintfelmeres"
+}

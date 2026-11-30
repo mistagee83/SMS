@@ -15,6 +15,7 @@ import { openWizard } from './pages/wizard.js';
 import { renderHome, renderAudiences, renderSettings, renderGlossary } from './pages/other.js';
 import { renderContent, renderPlanner, renderInsights } from './pages/organic.js';
 import { renderInbox } from './pages/inbox.js';
+import { renderTasks } from './pages/tasks.js';
 
 const user = await currentUser();
 const role = await roleOf(user);
@@ -32,7 +33,7 @@ async function start() {
   const VIEWS = {
     kezdolap: renderHome, hirdeteskezelo: renderAdsManager, kozonsegek: renderAudiences,
     beallitasok: renderSettings, fogalomtar: renderGlossary,
-    tartalom: renderContent, tervezo: renderPlanner, statisztikak: renderInsights, uzenetek: renderInbox,
+    tartalom: renderContent, tervezo: renderPlanner, statisztikak: renderInsights, uzenetek: renderInbox, feladatok: renderTasks,
   };
   const ctx = {
     store,
@@ -69,7 +70,7 @@ async function start() {
     const days = a.days ?? 14;
     const simDay = s.ws.simDay ?? 0;
     const done = simDay >= days;
-    shell.setWorkspace(s.ws.page?.name || a.company?.name || 'Munkaterület', a.title ?? '');
+    shell.setWorkspace(s.ws.page?.name || a.company?.name || 'Munkaterület', `${a.title ?? ''}${s.ws.status === 'submitted' ? ' · beadva, csak olvasható' : ''}${s.workspaces.length > 1 ? ' · váltás: Feladatok' : ''}`);
     const spentPct = a.budget ? Math.min(100, Math.round(((a.budget - (s.ws.budgetLeft ?? a.budget)) / a.budget) * 100)) : 0;
     const can = store.canEdit() && !done && !busy;
     shell.topExtra.innerHTML = `<div class="day-controls">

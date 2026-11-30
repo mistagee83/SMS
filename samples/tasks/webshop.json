@@ -1,0 +1,158 @@
+{
+  "id": "webshop",
+  "title": "Fenntartható pólók és pulóverek online eladása",
+  "company": "Fonalas Zöld Ruházat Kft.",
+  "brief": "A cég fenntartható pamut pólókat és pulóvereket árul a saját webshopján, és az országos házhozszállítást is vállalja. A cél most az eladások növelése, a kampány 14 napig fut és 80000 forint a teljes keretösszeg. Te dolgozod ki a célcsoportot, a hirdetési beállításokat és a költségbeosztást, hogy a pénz a legjobb vásárlókhoz jusson el.",
+  "goal": "sales",
+  "startDate": "2026-03-09",
+  "budget": 80000,
+  "days": 14,
+  "competition": 1,
+  "season": [],
+  "weekdayConversion": [
+    0.95,
+    0.97,
+    0.99,
+    1.02,
+    1.04,
+    1.1,
+    0.93
+  ],
+  "regions": {
+    "Szilvásköz": 0.077,
+    "Ménesvár": 0.523,
+    "Ékesliget": 0.185,
+    "Fenyőbánya": 0.123,
+    "Bocskorvár": 0.092
+  },
+  "population": [
+    {
+      "age": "18-24",
+      "gender": "f",
+      "size": 312000
+    },
+    {
+      "age": "18-24",
+      "gender": "m",
+      "size": 288000
+    },
+    {
+      "age": "25-34",
+      "gender": "f",
+      "size": 572000
+    },
+    {
+      "age": "25-34",
+      "gender": "m",
+      "size": 528000
+    },
+    {
+      "age": "35-44",
+      "gender": "f",
+      "size": 650000
+    },
+    {
+      "age": "35-44",
+      "gender": "m",
+      "size": 600000
+    },
+    {
+      "age": "45-54",
+      "gender": "f",
+      "size": 572000
+    },
+    {
+      "age": "45-54",
+      "gender": "m",
+      "size": 528000
+    },
+    {
+      "age": "55-64",
+      "gender": "f",
+      "size": 494000
+    },
+    {
+      "age": "55-64",
+      "gender": "m",
+      "size": 456000
+    },
+    {
+      "age": "65+",
+      "gender": "f",
+      "size": 560000
+    },
+    {
+      "age": "65+",
+      "gender": "m",
+      "size": 440000
+    }
+  ],
+  "interests": {
+    "Fenntartható divat": 0.085,
+    "Környezetbarát életmód": 0.11,
+    "Online ruhavásárlás": 0.14,
+    "Outdoor túrázás": 0.09,
+    "Kerékpározás": 0.07,
+    "Jóga és pilates": 0.06,
+    "Labdarúgás": 0.12,
+    "Videojátékok": 0.15,
+    "Autós hobbi": 0.08,
+    "Társasjátékok": 0.05
+  },
+  "persona": {
+    "cells": {
+      "18-24|f": 0.8,
+      "18-24|m": 0.5,
+      "25-34|f": 0.9,
+      "25-34|m": 0.6,
+      "35-44|f": 0.9,
+      "35-44|m": 0.6,
+      "45-54|f": 0.7,
+      "45-54|m": 0.4,
+      "55-64|f": 0.5,
+      "55-64|m": 0.3,
+      "65+|f": 0.3,
+      "65+|m": 0.2
+    },
+    "interests": {
+      "Fenntartható divat": 1,
+      "Környezetbarát életmód": 0.9,
+      "Online ruhavásárlás": 0.9,
+      "Outdoor túrázás": 0.7,
+      "Kerékpározás": 0.6,
+      "Jóga és pilates": 0.6,
+      "Labdarúgás": 0.2,
+      "Videojátékok": 0.1,
+      "Autós hobbi": 0.1,
+      "Társasjátékok": 0.2
+    },
+    "regions": {
+      "Szilvásköz": 1,
+      "Ménesvár": 0.8,
+      "Ékesliget": 0.7,
+      "Fenyőbánya": 0.6,
+      "Bocskorvár": 0.9
+    }
+  },
+  "product": {
+    "price": 8990,
+    "landingQuality": 0.6,
+    "offerStrength": 0.7
+  },
+  "organic": {
+    "followers": {
+      "fb": 4200,
+      "ig": 9800
+    },
+    "activeHours": [
+      7,
+      12,
+      18,
+      19,
+      20,
+      21,
+      22
+    ]
+  },
+  "landingUrl": "https://www.fonalas-zold.example.hu/polok"
+}

@@ -1,0 +1,157 @@
+{
+  "id": "etterem",
+  "title": "Hétvégi brunch menü kampány",
+  "company": "Muskátli Bisztró",
+  "brief": "A Muskátli Bisztró új hétvégi brunch menüt indít, amely szombaton és vasárnap 9 és 13 óra között várja a vendégeket, asztalfoglalási lehetőséggel. A kampány célja, hogy minél több ember keresse fel a honlapot és a foglalási oldalt, vagyis forgalmat hozzon a weboldalra. A keretösszeg 40000 Ft, a kampány futamideje pedig 10 nap, ezalatt kell eldöntened, hol és kinek hirdetsz.",
+  "goal": "traffic",
+  "startDate": "2026-03-09",
+  "budget": 40000,
+  "days": 10,
+  "competition": 1,
+  "season": [],
+  "weekdayConversion": [
+    0.92,
+    0.95,
+    0.98,
+    1,
+    1.08,
+    1.15,
+    1.12
+  ],
+  "regions": {
+    "Vadorcsfalva": 0.122,
+    "Hollóvölgy": 0.711,
+    "Bánfalvi": 0.089,
+    "Csertó": 0.078
+  },
+  "population": [
+    {
+      "age": "18-24",
+      "gender": "f",
+      "size": 312000
+    },
+    {
+      "age": "18-24",
+      "gender": "m",
+      "size": 288000
+    },
+    {
+      "age": "25-34",
+      "gender": "f",
+      "size": 572000
+    },
+    {
+      "age": "25-34",
+      "gender": "m",
+      "size": 528000
+    },
+    {
+      "age": "35-44",
+      "gender": "f",
+      "size": 650000
+    },
+    {
+      "age": "35-44",
+      "gender": "m",
+      "size": 600000
+    },
+    {
+      "age": "45-54",
+      "gender": "f",
+      "size": 572000
+    },
+    {
+      "age": "45-54",
+      "gender": "m",
+      "size": 528000
+    },
+    {
+      "age": "55-64",
+      "gender": "f",
+      "size": 494000
+    },
+    {
+      "age": "55-64",
+      "gender": "m",
+      "size": 456000
+    },
+    {
+      "age": "65+",
+      "gender": "f",
+      "size": 560000
+    },
+    {
+      "age": "65+",
+      "gender": "m",
+      "size": 440000
+    }
+  ],
+  "interests": {
+    "Éttermek és vendéglátás": 0.14,
+    "Brunch és reggeliző helyek": 0.06,
+    "Kávé és specialty kávé": 0.09,
+    "Főzés és receptek": 0.12,
+    "Családi kirándulások": 0.08,
+    "Ünnepi vacsorák és rendezvények": 0.05,
+    "Labdarúgás": 0.18,
+    "Videojátékok": 0.11,
+    "Motorsport": 0.04,
+    "Horgászat": 0.07,
+    "Kriptovaluta": 0.03
+  },
+  "persona": {
+    "cells": {
+      "18-24|f": 0.7,
+      "18-24|m": 0.3,
+      "25-34|f": 1,
+      "25-34|m": 0.5,
+      "35-44|f": 0.9,
+      "35-44|m": 0.5,
+      "45-54|f": 0.8,
+      "45-54|m": 0.4,
+      "55-64|f": 0.6,
+      "55-64|m": 0.3,
+      "65+|f": 0.4,
+      "65+|m": 0.2
+    },
+    "interests": {
+      "Éttermek és vendéglátás": 0.9,
+      "Brunch és reggeliző helyek": 1,
+      "Kávé és specialty kávé": 0.8,
+      "Főzés és receptek": 0.7,
+      "Családi kirándulások": 0.6,
+      "Ünnepi vacsorák és rendezvények": 0.7,
+      "Labdarúgás": 0.1,
+      "Videojátékok": 0,
+      "Motorsport": 0.1,
+      "Horgászat": 0.2,
+      "Kriptovaluta": 0
+    },
+    "regions": {
+      "Vadorcsfalva": 1,
+      "Hollóvölgy": 0.8,
+      "Bánfalvi": 0.6,
+      "Csertó": 0.5
+    }
+  },
+  "product": {
+    "price": 100,
+    "landingQuality": 0.3,
+    "offerStrength": 0.4
+  },
+  "organic": {
+    "followers": {
+      "fb": 1200,
+      "ig": 800
+    },
+    "activeHours": [
+      8,
+      9,
+      10,
+      11,
+      18,
+      20
+    ]
+  },
+  "landingUrl": "https://brunch.vadorcsfalva-etterem.hu"
+}

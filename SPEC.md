@@ -1,6 +1,6 @@
 # SMS – Social Marketing Simulator · Specifikáció
 
-Állapot: **F5 kész (2026-11-30)** – élesben: https://smsimulator.web.app; következik az F6. Minden döntés itt van; a `CLAUDE.md` csak a munkaszabályokat rögzíti.
+Állapot: **F6 kész (2026-11-30)** – élesben: https://smsimulator.web.app; következik az F7 (végigpróba). Minden döntés itt van; a `CLAUDE.md` csak a munkaszabályokat rögzíti.
 A még *(javaslat)* jelölésű két apró pont (4.3 hasonmás közönség, 11. adatmegőrzés) a saját fázisában dől el.
 
 ---
@@ -265,6 +265,7 @@ Nincs kredit, de van napi korlát: diákonként napi N MI-hívás (alap: 40), os
 
 - Feladat = kitalált cég + brief + piac (6.2) + keretek: **cél** (pl. „100 lead 30 nap alatt”), **költségkeret** (Ft), **futamidő** (szimulált nap), **kötelező elemek** (pl. legalább 2 hirdetéssorozat, A/B teszt, 8 ütemezett poszt), **határidő** (valós dátum), engedélyezett gombok (6.1), felülvizsgálat be/ki.
 - Forrás: **sablonkönyvtár** (a repóban 8–10 kész feladat: pékség, edzőterem, webshop, autószerviz, nyelviskola, rendezvény, helyi étterem, kozmetika, B2B szolgáltatás, alkalmazás), **MI-generálás** (7.5), vagy kézi.
+- Megvalósítás (F6): a munkaterületek **kiadáskor** jönnek létre (`publishAssignment`), nem a diák első megnyitásakor – csoportmunkánál így egyszerű, és a tanár látja, ki nem kezdte el; újrafuttatva csak a még feladat nélküli diákok kapnak munkaterületet. Kötelező elem-típusok: legalább N hirdetéssorozat, legalább N hirdetés, A/B teszt, legalább N megjelent poszt, legalább N megválaszolt hozzászólás, kampányértékelés kérése; opcionális célszám a fő mutatóra. A sablonkönyvtár (`samples/tasks/`, 10 feladat) a `scripts/gen-templates.mjs`-szel készült (Haiku, kézzel átnézve), a hosting `public/templates/`-ből szolgálja.
 - Kiadás osztálynak vagy kijelölt diákoknak; **egyéni vagy csoportos (2–3 fős) munka** – csoportosnál a tanár állítja össze a csoportokat, a csapat egy közös munkaterületen dolgozik, bármelyik tag léptethet és beadhat (a léptetést és a módosításokat a napló tagonként rögzíti).
 
 ### 8.3 Eredmények
@@ -297,8 +298,8 @@ Saját, új Firebase-projekt (András döntése, 2026-11-30): elkülönül a ker
 - `settings/sim`: a modell alapparaméterei (6.2), tanár írja
 - `classes/{classId}`: teacherUid, name, year, code, archived, createdAt
 - `students/{uid}`: classId, username, displayName, createdAt – csak function írja (fiók-létrehozás custom tokennel, jelszó hash a function oldalán: `studentSecrets/{uid}`, kliensről tiltva)
-- `assignments/{id}`: teacherUid, classId, targets[], title, company{}, brief (md), market{} (6.2), goals{}, requirements[], budget, days, deadline, options{}, status (draft|published|closed), createdAt
-- `workspaces/{id}`: assignmentId, memberUids[] (1–3), log[] (ki mit léptetett/módosított), simDay (a következő lefuttatandó nap indexe), simDate, page{name, category, bio, profile{path,url}, cover{path,url}}, budgetLeft, status (active|submitted|reopened), submission{text, at}, grade{score, comment, rubric{}}
+- `assignments/{id}`: classId, title, company{name, description}, brief, goal, target{value}?, market{} (6.2), requirements[{type, n?}], rubric[{key, label, weight}], budget, days, deadline (ISO dátum), mode (individual|group), options{allowRunToEnd, review}, status (draft|published|closed), createdAt
+- `workspaces/{id}`: assignmentId, classId, memberUids[] (1–3), summary{spend, impressions, clicks, …, metric, result, cpr, roas, campaigns, adsets, ads, abTests, posts, replies, comments, debriefs, avgQ} (a tanári táblához, `advanceDay` és a beadás frissíti), log[] (ki mit léptetett/módosított), simDay (a következő lefuttatandó nap indexe), simDate, page{name, category, bio, profile{path,url}, cover{path,url}}, budgetLeft, status (active|submitted|reopened), submission{text, at}, grade{score, comment, rubric{}}
 - `workspaces/{id}.followers`: { fb, ig } – a követők száma, a feladat `market.organic.followers`-éből indul, csak function írja
 - `workspaces/{id}/sim/state`: a motor állapota (tanulás, kumulált megjelenítések, előző napi eredmények) – csak function írja
 - `workspaces/{id}/posts/{postId}`: surface (fb|ig), kind (post|story|reels), type (image|carousel|text|story|reels), text, media[{path,url}], link, hashtags, location, topic, day (napindex), time ("18:00"), hour, video{length, note}, status (draft|scheduled|published), publishedDay, q, qDetail{}, organic{reach, engagements, reactions, comments, shares, saves, newFollowers} – a `published` állapotot, a `publishedDay`-t és az `organic`-ot csak `advanceDay` írja; közzétett poszt nem szerkeszthető

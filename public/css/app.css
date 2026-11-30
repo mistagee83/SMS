@@ -234,3 +234,30 @@ textarea.input { min-height: 84px; resize: vertical; line-height: 1.45; }
   .wiz-main { padding: 16px; }
   .drawer-body { padding: 16px; }
 }
+
+/* ---------- teacher: login slips, print, ranking ---------- */
+.slips { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+.slip { border: 1px dashed var(--sms-line); border-radius: var(--sms-r-input); padding: 12px; display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; background: var(--sms-surface); }
+.slip b { font-size: 15px; }
+.print-sheet { display: none; }
+@media print {
+  body > *:not(.print-sheet) { display: none !important; }
+  .print-sheet { display: block; padding: 0; }
+  .print-sheet h1 { font-size: 16px; margin-bottom: 10px; }
+  .print-sheet .slips { grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .print-sheet .slip { border: 1px dashed #888; border-radius: 0; break-inside: avoid; }
+}
+.rank-screen { position: fixed; inset: 0; z-index: 70; background: var(--sms-side); color: var(--sms-side-active-fg); padding: 32px max(24px, env(safe-area-inset-left, 0px)); overflow-y: auto; display: flex; flex-direction: column; gap: 24px; }
+.rank-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.rank-head h2 { font-size: 28px; margin-right: auto; }
+.rank-screen .seg { background: transparent; border-color: var(--sms-side-active); }
+.rank-screen .seg button { color: var(--sms-side-fg); }
+.rank-screen .seg button[aria-pressed="true"] { background: var(--sms-side-active); color: var(--sms-side-active-fg); }
+.rank-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.rank-list li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto auto; gap: 24px; align-items: center; padding: 16px 20px; border-radius: var(--sms-r-card); background: var(--sms-side-active); font-size: 22px; }
+.rank-list li:first-child { background: var(--sms-accent); color: var(--sms-ink); }
+.rank-pos { font-family: var(--sms-mono); font-size: 28px; }
+.rank-name { font-weight: 600; overflow-wrap: anywhere; }
+.rank-val { text-align: right; font-size: 24px; }
+.rank-val small { display: block; font-family: var(--sms-font); font-size: 12px; opacity: 0.75; }
+@media (max-width: 700px) { .rank-list li { grid-template-columns: 40px minmax(0, 1fr); font-size: 17px; } .rank-val { grid-column: 2; text-align: left; } }
