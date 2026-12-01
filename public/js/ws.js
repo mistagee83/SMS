@@ -1,7 +1,7 @@
 // The student's workspace in the browser: the workspace document, its task, and live lists of campaigns,
 // ad sets, ads, audiences and simulated days (SPEC 10.). Views subscribe with onChange().
 import {
-  collection, doc, onSnapshot, query, where, orderBy, addDoc, updateDoc, deleteDoc, getDoc, serverTimestamp,
+  collection, doc, onSnapshot, query, where, orderBy, addDoc, updateDoc, deleteDoc, getDoc, serverTimestamp, arrayUnion,
 } from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js';
 import { db, call } from './firebase.js';
 
@@ -38,12 +38,20 @@ export function createStore(uid) {
     emit();
   };
 
-  // All workspaces of this student; the first active one opens (the task switcher picks another, F6).
+  // All workspaces of this student; the first active one opens (the task switcher picks another, F6). A task from
+  // the teacher comes before an intro mission (SPEC 8.4); a mission just started opens as soon as it arrives.
+  let pendingOpen = null;
   onSnapshot(query(collection(db, 'workspaces'), where('memberUids', 'array-contains', uid)), (q) => {
     s.workspaces = q.docs.map((d) => ({ id: d.id, ...d.data() }));
     s.loading = false;
+    const wanted = pendingOpen && s.workspaces.find((w) => w.id === pendingOpen);
+    if (wanted) { pendingOpen = null; open(wanted); return; }
     if (!s.ws || !s.workspaces.some((w) => w.id === s.ws.id)) {
-      const pick = s.workspaces.find((w) => w.status === 'active' || w.status === 'reopened') ?? s.workspaces[0] ?? null;
+      const activeOf = (list) => list.find((w) => w.status === 'active' || w.status === 'reopened');
+      const tasks = s.workspaces.filter((w) => !w.tutorial);
+      const missions = s.workspaces.filter((w) => w.tutorial).sort((a, b) => a.tutorial.mission - b.tutorial.mission);
+      const unfinished = missions.filter((w) => !(w.tutorial.seen ?? []).includes('complete'));
+      const pick = activeOf(tasks) ?? activeOf(unfinished) ?? tasks[0] ?? missions[missions.length - 1] ?? null;
       open(pick);
     } else emit();
   }, (e) => { s.loading = false; s.error = e; emit(); });
@@ -64,6 +72,21 @@ export function createStore(uid) {
     advance: (steps) => call('advanceDay', { workspaceId: s.ws.id, steps }),
     reply: (id, reply) => updateDoc(doc(db, path('inbox'), id), { reply }),
     debrief: (campaignId) => call('debrief', { workspaceId: s.ws.id, campaignId }),
+    /** Intro missions (SPEC 8.4): start (or restart) mission n and open it once it arrives. */
+    async startMission(n, restart = false) {
+      const r = await call('startMission', { n, restart });
+      // The new (or recreated) workspace may already be in the list before the call returns.
+      const found = s.workspaces.find((w) => w.id === r.id);
+      if (found) await open(found); else pendingOpen = r.id;
+      return r;
+    },
+    /** Records something the page saw (opened the report, a term…) on the open mission workspace. */
+    markSeen(key) {
+      const t = s.ws?.tutorial;
+      if (!t || (t.seen ?? []).includes(key)) return;
+      t.seen = [...(t.seen ?? []), key];
+      updateDoc(doc(db, `workspaces/${s.ws.id}`), { 'tutorial.seen': arrayUnion(key), updatedAt: serverTimestamp() }).catch(() => {});
+    },
     uid,
   };
 }

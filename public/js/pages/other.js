@@ -22,11 +22,15 @@ export function renderHome(el, ctx) {
   const simDay = state.ws.simDay ?? 0;
   const published = state.campaigns.filter((c) => c.status === 'published');
   const todo = [];
-  if (!state.ws.page?.bio) todo.push(['Állítsd be az oldaladat: bemutatkozás, profilkép, borítókép.', 'beallitasok', 'Beállítások']);
-  if (!state.campaigns.length) todo.push(['Hozd létre az első kampányt.', 'hirdeteskezelo', 'Hirdetéskezelő']);
-  else if (!published.length) todo.push(['A kampányod még piszkozat. Tedd közzé, hogy fusson.', 'hirdeteskezelo', 'Hirdetéskezelő']);
-  if (published.length && simDay < days) todo.push([`Léptesd a szimulációt: még ${days - simDay} nap van hátra.`, null, null]);
-  if (simDay >= days) todo.push(['A feladat ideje lejárt. Nézd meg a jelentést és a „Miért?” magyarázatokat.', 'hirdeteskezelo', 'Jelentés']);
+  // In an intro mission the step panel is the to-do list (SPEC 8.4).
+  if (state.ws.tutorial) todo.push(['A küldetés lépéseit a jobb oldali panel mutatja. A „Mutasd” gomb megmutatja, hová kattints.', 'feladatok', 'Küldetések']);
+  else {
+    if (!state.ws.page?.bio) todo.push(['Állítsd be az oldaladat: bemutatkozás, profilkép, borítókép.', 'beallitasok', 'Beállítások']);
+    if (!state.campaigns.length) todo.push(['Hozd létre az első kampányt.', 'hirdeteskezelo', 'Hirdetéskezelő']);
+    else if (!published.length) todo.push(['A kampányod még piszkozat. Tedd közzé, hogy fusson.', 'hirdeteskezelo', 'Hirdetéskezelő']);
+    if (published.length && simDay < days) todo.push([`Léptesd a szimulációt: még ${days - simDay} nap van hátra.`, null, null]);
+    if (simDay >= days) todo.push(['A feladat ideje lejárt. Nézd meg a jelentést és a „Miért?” magyarázatokat.', 'hirdeteskezelo', 'Jelentés']);
+  }
   const goal = OBJECTIVES[a.goal]?.label;
 
   el.innerHTML = `

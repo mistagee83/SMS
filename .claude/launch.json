@@ -3,8 +3,8 @@
   "configurations": [
     {
       "name": "sms-emulators",
-      "runtimeExecutable": "firebase",
-      "runtimeArgs": ["emulators:start", "--only", "auth,firestore,functions,storage", "--project", "smsimulator"],
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "node scripts/sync-engines.mjs && set JAVA_TOOL_OPTIONS=-Djdk.net.unixdomain.tmpdir=C:/Temp/jdk && firebase emulators:start --only auth,firestore,functions,storage --project smsimulator"],
       "port": 4010
     },
     {

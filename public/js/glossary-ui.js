@@ -50,6 +50,7 @@ export function wireGlossary(getTotals = () => null) {
   }
   const show = (btn) => {
     current = btn;
+    document.dispatchEvent(new CustomEvent('sms:seen', { detail: 'glossary' }));
     pop.innerHTML = termCard(btn.dataset.term, getTotals());
     pop.hidden = false;
     btn.setAttribute('aria-describedby', 'glossary-tip');

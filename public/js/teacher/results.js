@@ -71,6 +71,7 @@ export function renderResults(el, ctx) {
 
 /* ---------- read-only workspace view + grading ---------- */
 async function openWorkspace(ctx, a, w) {
+  document.dispatchEvent(new CustomEvent('sms:seen', { detail: 'results' }));
   const { body } = openDrawer(names(ctx, w));
   body.innerHTML = '<p class="muted">Betöltés…</p>';
   const data = await ctx.store.readWorkspace(w.id);

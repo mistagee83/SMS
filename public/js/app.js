@@ -16,6 +16,7 @@ import { renderHome, renderAudiences, renderSettings, renderGlossary } from './p
 import { renderContent, renderPlanner, renderInsights } from './pages/organic.js';
 import { renderInbox } from './pages/inbox.js';
 import { renderTasks } from './pages/tasks.js';
+import { mountMissionPanel } from './tutorial-ui.js';
 
 const user = await currentUser();
 const role = await roleOf(user);
@@ -52,6 +53,7 @@ async function start() {
     user: { name: me.displayName || me.username || 'Diák', sub: me.username ? `@${me.username}` : '' },
     renderPage: (entry, el) => {
       totals = null;
+      store.markSeen(`route:${entry.id}`);
       if (store.state.loading) { el.innerHTML = '<p class="muted">Betöltés…</p>'; return; }
       if (VIEWS[entry.id]) VIEWS[entry.id](el, ctx); else renderPlaceholder(entry, el);
     },
@@ -74,7 +76,7 @@ async function start() {
     const spentPct = a.budget ? Math.min(100, Math.round(((a.budget - (s.ws.budgetLeft ?? a.budget)) / a.budget) * 100)) : 0;
     const can = store.canEdit() && !done && !busy;
     shell.topExtra.innerHTML = `<div class="day-controls">
-      <div class="budget-meter" title="Elköltött keret"><span>Keret: <b class="num">${fmt.ft(s.ws.budgetLeft ?? 0)}</b> maradt</span><span class="bar"><i style="width:${spentPct}%"></i></span></div>
+      ${a.budget ? `<div class="budget-meter" title="Elköltött keret"><span>Keret: <b class="num">${fmt.ft(s.ws.budgetLeft ?? 0)}</b> maradt</span><span class="bar"><i style="width:${spentPct}%"></i></span></div>` : ''}
       <span class="simday">${done ? 'A feladat ideje lejárt' : `Szimulált nap: <strong class="num">${huDate(s.ws.simDate)}</strong> · ${simDay + 1}/${days}`}</span>
       <button class="btn btn-primary btn-sm" type="button" data-step="1"${can ? '' : ' disabled'}>${icon('play')}<span>Következő nap</span></button>
       <button class="btn btn-secondary btn-sm" type="button" data-step="7"${can ? '' : ' disabled'}>+7 nap</button>
@@ -97,8 +99,19 @@ async function start() {
     } finally { busy = false; drawTop(); }
   });
 
+  // Intro missions (SPEC 8.4): the step panel, and what the pages report (report opened, a term, …).
+  const updateMission = mountMissionPanel(ctx);
+  document.addEventListener('sms:seen', (e) => store.markSeen(e.detail));
+  // A new student with nothing yet starts at Feladatok, where the intro missions are.
+  let greeted = false;
+
   let last = 0;
   store.onChange(() => {
+    if (!greeted && !store.state.loading) {
+      greeted = true;
+      if (!store.state.workspaces.length && !location.hash) location.hash = 'feladatok';
+    }
+    updateMission();
     drawTop();
     // Re-render the view on data changes, but not while the user is typing in it.
     const now = Date.now();

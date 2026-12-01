@@ -2,6 +2,7 @@
 // archive and delete.
 import { icon } from '../icons.js';
 import { esc, toast, confirmDialog, openDrawer } from '../ui.js';
+import { MISSIONS } from '/engines/tutorial/index.js';
 
 const view = { classId: null };
 
@@ -19,9 +20,10 @@ export function renderClasses(el, ctx) {
       <button class="btn btn-primary" type="button" id="add">${icon('plus')}<span>Diákok hozzáadása</span></button></div>
     <p class="page-lead">Osztálykód: <b class="num">${esc(cls.code)}</b> · ${esc(cls.year ?? '')} · ${students.length} diák. A felhasználónév formája: <span class="num">${esc(cls.code)}-keresztnév</span>. A jelszót csak létrehozáskor és új jelszó kérésekor látod: nyomtasd ki vagy add át rögtön.</p>
     <section class="panel table-wrap">
-      ${students.length ? `<table class="data"><thead><tr><th>Név</th><th>Felhasználónév</th><th>Utolsó belépés</th><th></th></tr></thead><tbody>
+      ${students.length ? `<table class="data"><thead><tr><th>Név</th><th>Felhasználónév</th><th>Utolsó belépés</th><th>Bevezető</th><th></th></tr></thead><tbody>
         ${students.map((s) => `<tr><td><b>${esc(s.displayName)}</b></td><td class="num">${esc(s.username)}</td>
           <td>${s.lastLoginAt ? new Date(s.lastLoginAt.seconds * 1000).toLocaleString('hu-HU') : '<span class="muted">Még nem lépett be</span>'}</td>
+          <td>${introText(state, s.id)}</td>
           <td class="r" style="white-space:nowrap"><button class="btn btn-text btn-sm" type="button" data-reset="${s.id}">Új jelszó</button>
           <button class="btn btn-text btn-sm" type="button" data-del="${s.id}" aria-label="${esc(s.displayName)} törlése">${icon('trash')}</button></td></tr>`).join('')}
       </tbody></table>` : '<div class="empty-row"><b>Még nincs diák az osztályban</b>A „Diákok hozzáadása” gombbal illeszd be a névsort.</div>'}
@@ -115,8 +117,19 @@ function addStudents(ctx, cls) {
   });
 }
 
+/** A student's intro missions (SPEC 8.4): „2/3 kész · 3. folyamatban”. */
+function introText(state, uid) {
+  const mine = state.introWorkspaces.filter((w) => (w.memberUids ?? []).includes(uid));
+  if (!mine.length) return '<span class="muted">Nem kezdte el</span>';
+  const done = mine.filter((w) => (w.tutorial?.seen ?? []).includes('complete')).length;
+  const open = mine.filter((w) => !(w.tutorial?.seen ?? []).includes('complete')).map((w) => w.tutorial.mission);
+  const chip = done === MISSIONS.length ? 'chip-ok' : 'chip-learn';
+  return `<span class="chip ${chip}">${done}/${MISSIONS.length} kész</span>${open.length ? ` <span class="help">${open.join(', ')}. folyamatban</span>` : ''}`;
+}
+
 /** Login slips: shown once, printable (one card per student, cut along the lines). */
-function printSlips(cls, rows) {
+export function printSlips(cls, rows) {
+  document.dispatchEvent(new CustomEvent('sms:seen', { detail: 'slips' }));
   const { body } = openDrawer(`Belépési adatok – ${cls.name}`);
   body.innerHTML = `
     <p class="alert alert-warn">A jelszavakat most látod utoljára. Nyomtasd ki vagy másold ki, mielőtt bezárod.</p>

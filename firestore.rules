@@ -20,6 +20,10 @@ service cloud.firestore {
         && request.auth.token.email == resource.data.email;
       allow write: if false;
     }
+    // settings/teacherTutorial: the teacher's intro panel (SPEC 8.4) – closed or not, what was opened.
+    match /settings/teacherTutorial {
+      allow read, write: if isTeacher();
+    }
     // settings/sim: model parameters (SPEC 6.2) – everyone signed in reads, the teacher writes.
     match /settings/sim {
       allow read: if signedIn();
@@ -60,6 +64,12 @@ service cloud.firestore {
       allow read: if isTeacher() || (isStudent() && request.auth.uid in resource.data.memberUids);
       allow update: if (canEdit(wsId)
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['page', 'updatedAt']))
+        // Intro missions (SPEC 8.4): the page reports what data can't show (opened the report, a term…).
+        || (isMember(wsId) && resource.data.tutorial != null
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['tutorial', 'updatedAt'])
+          && request.resource.data.tutorial.keys().hasOnly(['mission', 'seen'])
+          && request.resource.data.tutorial.mission == resource.data.tutorial.mission
+          && request.resource.data.tutorial.seen is list && request.resource.data.tutorial.seen.size() <= 40)
         // The teacher grades and reopens (SPEC 8.3, 9.7).
         || (isTeacher()
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['grade', 'status', 'updatedAt'])

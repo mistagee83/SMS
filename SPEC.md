@@ -1,6 +1,6 @@
 # SMS – Social Marketing Simulator · Specifikáció
 
-Állapot: **F6 kész (2026-11-30)** – élesben: https://smsimulator.web.app; következik az F7 (végigpróba). Minden döntés itt van; a `CLAUDE.md` csak a munkaszabályokat rögzíti.
+Állapot: **F6b kész (2026-12-01)** – élesben: https://smsimulator.web.app (az F6b még nincs telepítve); következik az F7 (végigpróba). Minden döntés itt van; a `CLAUDE.md` csak a munkaszabályokat rögzíti.
 A még *(javaslat)* jelölésű két apró pont (4.3 hasonmás közönség, 11. adatmegőrzés) a saját fázisában dől el.
 
 ---
@@ -276,6 +276,37 @@ Nincs kredit, de van napi korlát: diákonként napi N MI-hívás (alap: 40), os
 - Belenézés bármelyik diák munkaterületébe csak olvasásra; szöveges értékelés és pontszám a beadásra, amelyet a diák lát.
 - Értékelési szempontrács feladatonként (pl. célválasztás, célzás, kreatív, optimalizálás, eredmény – súlyokkal), az MI-debrief javaslatot tesz, a tanár dönt.
 
+### 8.4 Bevezető küldetések (oktatómód) – András döntése, 2026-12-01
+
+Nem klasszikus „kattints ide” túra, hanem rövid, valódi feladatok: a diák a szimulátort használva tanulja meg a felületet. Megvalósítva az F6b-ben (2026-12-01); a részleteket András jóváhagyta.
+
+**Diák – 3 küldetés**, minden diáknak automatikusan, kiadás nélkül, a **Feladatok** lista tetején, „Bevezető” csoportban.
+
+| # | Küldetés | Cég, keret | Amit megtanul (lépések) |
+|---|---|---|---|
+| 1 | **Első posztjaid** | Morzsa Pékség, 5 nap, nincs hirdetési keret | oldal beállítása (név, profilkép, bemutatkozás) → poszt képpel „Közzététel ma” → 2 poszt ütemezése a Tervezőben (az egyik a „legjobb időpontra”) → 3 nap léptetése → Statisztikák: melyik poszt ért el többet → válasz egy hozzászólásra (Beérkezett üzenetek) |
+| 2 | **Első hirdetésed** | Morzsa Pékség, 7 nap, 20 000 Ft | kampány létrehozása céllal → hirdetéssorozat (közönség, keret, elhelyezés) → hirdetés (kép, szöveg, gomb) → közzététel, felülvizsgálat → 3 nap léptetése → jelentés megnyitása → „Miért?” elolvasása → egy fogalom (ⓘ) megnyitása → futtatás a végéig |
+| 3 | **Mentsd meg a kampányt** | Morzsa Pékség, 10 nap, 40 000 Ft | a munkaterület egy **előre elrontott** kampánnyal indul, 3 nap már lefutott (országos közönség, rossz cél, gyenge kreatív – a `samples/campaigns/morzsa-mistakes.json` mintájára) → lebontás megnézése (kor, elhelyezés) → közönség javítása → új kreatív → A/B teszt → maradék keret elosztása → futtatás a végéig → kampányértékelés kérése → beadás önértékeléssel |
+
+- **Feloldás:** a küldetések sorban nyílnak; a következőt akkor lehet elindítani, ha az előző minden lépése kész (a szerver ellenőrzi). Bármelyik **újrakezdhető** (a munkaterület nullázódik); egy már elkezdett küldetés nem zárolódik vissza.
+- **Küldetés-panel:** a jobb szélen összecsukható panel a lépéslistával (1100 px alatt alulról felhúzható sáv, alapból összecsukva; „Mutasd”-ra összecsukódik, hogy ne takarja a kiemelést). Lépésenként cím, 1–2 mondat „miért fontos”, és **„Mutasd”** gomb: átvisz a megfelelő oldalra, és borostyán keretes kiemeléssel + rövid buborékkal megmutatja, hová kell kattintani. A lépések **sorrendje ajánlott, nem kötelező**; a következő teendő kiemelve. A panel minden menüpontnál látszik, amíg a küldetés munkaterülete van nyitva.
+- **Automatikus pipa:** a lépés akkor kész, ha a munkaterület adataiból teljesül (pl. van ütemezett poszt, van közzétett hirdetés, `simDay ≥ 3`). Ami adatból nem látszik (pl. „Miért?” vagy fogalom megnyitása), azt a kliens rögzíti a munkaterület `tutorial.seen` mezőjében. A lépések és ellenőrzéseik egy közös modulban vannak (`engines/tutorial/`), tesztelve.
+- **Küldetés vége:** rövid összefoglaló („Ezt tanultad: …”, a fogalmak linkjeivel), gomb a következő küldetésre. A 3. küldetés beadással zárul, a tanár látja, de nem kell értékelnie.
+- A küldetések MI-hívásai a napi keretbe számítanak (7.6). Küldetésben a Kezdőlap teendőlistája a panelre mutat, és hirdetési keret nélkül a felső sávban nincs keretmérő.
+
+**Tanár – bevezető**, a `/tanar` oldalon ugyanilyen panellel, amíg be nem zárja (később a súgó menüből újranyitható):
+1. **Próbaosztály** létrehozása egy gombbal a panelen („Próbaosztály”, kód `proba`, foglaltság esetén `proba2`…, 1 próbadiák) – a belépőcédula azonnal megnyílik a jelszóval, hogy egy privát ablakban diákként is kipróbálhassa.
+2. Belépőcédulák megnyitása.
+3. Feladat a sablonkönyvtárból → szerkesztés (cél, keret, napok, kötelező elemek, szempontrács).
+4. Kiadás a próbaosztálynak.
+5. (Diákként belépve 1–2 nap futtatás – ezt a panel csak javasolja.)
+6. Eredmények: belenézés, értékelés, összehasonlítás, rangsor.
+7. Próbaosztály törlése (vagy megtartása).
+
+A pipák itt is adatból jönnek (van osztály, van diák, van kiadott feladat, van értékelés).
+
+**Tanári rálátás:** az Eredmények / Áttekintés mutatja diákonként a bevezető haladását (pl. „2/3 küldetés, 5/9 lépés”).
+
 ---
 
 ## 9. Feladat-életciklus a diáknál
@@ -311,6 +342,7 @@ Saját, új Firebase-projekt (András döntése, 2026-11-30): elkülönül a ker
 - `creativeScores/{hash}`: q, detail{}, promptVersion, createdAt – csak function
 - `aiUsage/{uid}_{yyyy-mm-dd}` és `aiUsage/class_{classId}_{yyyy-mm-dd}`: count – a napi MI-keret (7.6), csak function
 - `loginAttempts/{username}`: failures[] (időbélyegek), updatedAt – a diákbelépés zárolása (11.), csak function
+- Bevezető (8.4): a küldetések leírása, lépései és ellenőrzései a repóban vannak (`engines/tutorial/`, a böngésző és a functions közösen használja). A `startMission({ n, restart })` callable osztályonként egy feladatdokumentumot ír belőlük (`assignments/bevezeto-{n}-{classId}`, `tutorial: n` jelöléssel – a tanári listák kiszűrik), és a diáknak egy rendes munkaterületet ad (`workspaces/bevezeto-{n}-{uid}`, `tutorial{mission, seen[]}`); így az `advanceDay`, a felülvizsgálat és az összesítő változatlanul működik. A 3. küldetés munkaterülete az elrontott kampánnyal (`seed-campaign`, `seed-adset`, `seed-ad`) és 3 lefutott nappal indul. A diák csak a `tutorial.seen`-t írhatja (max. 40 elem): oldalmegnyitások (`route:…`), `report`, `breakdown`, `glossary`, és a kész küldetés jele (`complete`). Tanári bevezető: `settings/teacherTutorial` {closed, seen[]}, csak a tanár írja és olvassa.
 - Storage: `workspaces/{id}/media/…` (feltöltött képek, WebP-re konvertálva, max. 2 MB), `templates/…` (képtár)
 
 Rules: diák csak a saját munkaterületét olvassa és a beállításait írja (kampány, poszt, közönség), a számokat (`days`, `q`, `review`, `inbox` generált részei) nem; tanár a saját osztályainak munkaterületét olvassa, a `grade`-et írja.
@@ -384,6 +416,7 @@ Rules: diák csak a saját munkaterületét olvassa és a beállításait írja 
 - **F4 – Organikus rész:** Tartalom, Tervező, Statisztikák, organikus modell.
 - **F5 – MI:** kreatív-értékelés, felülvizsgálat, debrief, kommentek és üzenetek, feladat-generálás, napi korlát.
 - **F6 – Tanári felület:** osztályok, diákfiókok, feladatok és sablonkönyvtár, eredmények, összehasonlítás, rangsor, értékelés.
+- **F6b – Bevezető küldetések** (8.4): 3 diák-küldetés, küldetés-panel „Mutasd” kiemeléssel, tanári bevezető próbaosztállyal, haladás a tanári oldalon.
 - **F7 – Végigpróba:** egy valódi órán (vagy kollégákkal) végigjátszott feladat, hangolás, telefonos nézet, adatkezelési tájékoztató.
 
 ---

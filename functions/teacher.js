@@ -87,7 +87,7 @@ async function removeStudent(uid) {
   try { await getAuth().deleteUser(uid); } catch { /* never signed in */ }
 }
 
-async function deleteWorkspace(wsId) {
+export async function deleteWorkspace(wsId) {
   await db().recursiveDelete(db().doc(`workspaces/${wsId}`));
   try { await getStorage().bucket().deleteFiles({ prefix: `workspaces/${wsId}/` }); } catch (e) { logger.warn('storage cleanup', { wsId, message: e.message }); }
 }

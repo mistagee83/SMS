@@ -334,6 +334,7 @@ function openReport(ctx, level, id, focusBreakdown = false) {
   const adsetIds = level === 'campaigns' ? state.adsets.filter((s) => s.campaignId === id).map((s) => s.id)
     : level === 'adsets' ? [id] : [item.adsetId];
   let dim = 'age';
+  document.dispatchEvent(new CustomEvent('sms:seen', { detail: focusBreakdown ? 'breakdown' : 'report' }));
 
   const { body } = openDrawer(item.name || 'Jelentés');
   const draw = () => {
@@ -400,7 +401,7 @@ function openReport(ctx, level, id, focusBreakdown = false) {
         btn.disabled = false; btn.querySelector('span').textContent = 'Kampányértékelés kérése';
       }
     });
-    body.querySelectorAll('[data-dim]').forEach((b) => b.addEventListener('click', () => { dim = b.dataset.dim; draw(); body.querySelector('#bd')?.scrollIntoView({ block: 'nearest' }); }));
+    body.querySelectorAll('[data-dim]').forEach((b) => b.addEventListener('click', () => { document.dispatchEvent(new CustomEvent('sms:seen', { detail: 'breakdown' })); dim = b.dataset.dim; draw(); body.querySelector('#bd')?.scrollIntoView({ block: 'nearest' }); }));
     body.querySelector('#csv')?.addEventListener('click', () => {
       const rows = [['Nap', 'Megjelenítések', 'Elérés', 'Kattintások', 'Interakciók', 'Eredmények', 'Elköltött összeg (Ft)', 'Bevétel (Ft)']];
       for (const d of daily) rows.push([d.date, d.r?.impressions ?? 0, d.r?.reach ?? '', d.r?.clicks ?? 0, d.r?.engagements ?? 0, d.r?.result ?? 0, d.r?.spend ?? 0, d.r?.revenue ?? 0]);
